@@ -1,0 +1,3 @@
+import { ImageResponse } from "next/og";
+export const dynamic = "force-static";
+export function GET(){return new ImageResponse({type:"div",props:{style:{width:"100%",height:"100%",display:"flex",background:"#181818",alignItems:"center",justifyContent:"center",flexDirection:"column",color:"#f5efe3",fontSize:100,fontWeight:700},children:[{type:"div",props:{children:"ctrl+"}},{type:"div",props:{style:{color:"#ff5748",fontSize:150},children:"♥"}}]}},{width:512,height:512});}
