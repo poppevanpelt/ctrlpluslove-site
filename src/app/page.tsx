@@ -231,7 +231,7 @@ export default function Home() {
       <section className={styles.section} id="cases">
         <div className={styles.kicker}>Field work</div>
         <h2>The instruments have left the lab.</h2>
-        <p className={styles.instrumentInvite}><strong>Clients</strong> · Comfora · Suki · <span style={{ whiteSpace: "nowrap" }}>Luther Museum</span> · Impala · SIRE</p>
+        <div className={styles.instrumentInvite} aria-label="Clients"><strong>GOOD COMPANY.</strong><ul style={{display:"flex",flexWrap:"wrap",gap:"0.5rem 1.5rem",listStyle:"none",padding:0,margin:"0.75rem 0",fontSize:"clamp(1.25rem, 2.5vw, 2rem)",fontWeight:700}}>{["Comfora","BridgeFund","Holy Fools","SIRE","Luther Museum","Suki","Impala"].map(client => <li key={client}>{client}</li>)}</ul><em>More to come.</em></div>
         <div className={styles.cases}>
           <article className={styles.caseHero}>
             <div className={styles.caseCopy}>
