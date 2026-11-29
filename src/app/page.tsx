@@ -211,7 +211,7 @@ export default function Home() {
           <div className={styles.peoplePanel}>
             <div className={styles.peoplePanelHeading}>
               <span>01 / OBSERVED INTELLIGENCE</span>
-              <h3>36 perspectives. Meet six.</h3>
+              <h3>65+ personas. Meet six.</h3>
               <p>Built from observation, not a demographic dropdown. Each has a particular memory, bias, instinct and something worth challenging.</p>
             </div>
             <div className={styles.peoplePortraits}>
@@ -222,10 +222,10 @@ export default function Home() {
                 </a>
               ))}
             </div>
-            <a className={styles.peopleAction} href="/room/">Meet all 36 perspectives ↗</a>
+            <a className={styles.peopleAction} href="/room/">Explore the persona faculty ↗</a>
           </div>
         </div>
-        <p className={styles.peopleClosing}>Designed perspectives to challenge the obvious. Human judgment stays in charge.</p>
+        <aside style={{display:"flex",alignItems:"center",gap:"20px",marginTop:"24px",padding:"16px",border:"1px solid currentColor"}}><img src="/ambassadors/portraits/010-flip-portrait-live-20260712.jpeg" alt="Flip, signal scout" loading="lazy" style={{width:"clamp(96px, 18vw, 180px)",aspectRatio:"1",objectFit:"cover"}} /><div><strong>Flip</strong><p>Signal scout · A real-world perspective, not a synthetic persona.</p></div></aside><p className={styles.peopleClosing}>Designed perspectives to challenge the obvious. Human judgment stays in charge.</p>
       </section>
 
       <section className={styles.section} id="cases">
