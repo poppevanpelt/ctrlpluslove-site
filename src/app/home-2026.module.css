@@ -327,3 +327,14 @@
 .instrumentVisual.photographicInstrument img{width:100%;height:100%;object-fit:contain}
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:clamp(48px,8vw,80px);max-width:18ch}.heroCopyRight{max-width:620px}}
 @media(max-width:650px){.hero h1{font-size:clamp(36px,9vw,58px)}.instruments{grid-template-columns:minmax(0,1fr)}.instrumentVisual.photographicInstrument{height:180px}}
+
+/* Restore the richer industrial palette and give the signal scout room. */
+.heroVeil{background:linear-gradient(90deg,rgba(231,220,198,.72) 0%,rgba(231,220,198,.44) 48%,rgba(231,220,198,.10) 100%)}
+.heroCopyRight{background:rgba(232,220,196,.96)}
+.ballStage{background:radial-gradient(ellipse at 50% 42%,#a7a49a 0%,#77786f 55%,#494d49 100%)}
+.pedestal img{filter:drop-shadow(0 20px 22px rgba(0,0,0,.35))}
+.flowIntro{background:#e4d5b9}
+.stage.observe{background:#b5cdd6}.stage.analyse{background:#e5c47e}.stage.accelerate{background:#c8b79b}
+.flipInsert{width:min(48%,260px);z-index:2;background:#e4d5b9}
+.flipInsert img{object-position:center;aspect-ratio:1/1;object-fit:cover}
+@media(max-width:650px){.heroVeil{background:linear-gradient(180deg,rgba(231,220,198,.80),rgba(231,220,198,.48))}.heroCopyRight{background:#e8dcc4}.flipInsert{width:48%}}
