@@ -89,7 +89,7 @@ export default function RoomPage() {
           <h1 id="meet-the-room">Meet the Room</h1>
           <strong>Not one AI pretending to be certain.</strong>
           <span>
-            A faculty of 36 synthetic perspectives — with distinct
+            A growing faculty of synthetic perspectives — with distinct
             biases and reasons to disagree before your decision hardens.
           </span>
         </div>
@@ -115,7 +115,7 @@ export default function RoomPage() {
         </div>
 
         <div className={showcase.signalBar} aria-label="Room system">
-          <span><b>36 faculty perspectives</b>Small teams, selected for each decision.</span>
+          <span><b>{allRoomPersonas.length} recovered faculty profiles</b>Small teams, selected for each decision.</span>
           <span><b>Designed opposition</b>Agreement is not the default.</span>
           <span><b>Evidence first</b>Observed ≠ assumed.</span>
           <span><b>One decision</b>Then the Room changes.</span>
