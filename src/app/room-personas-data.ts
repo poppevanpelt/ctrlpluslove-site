@@ -333,7 +333,71 @@ export const researchAssociates: RoomPersona[] = [
 ];
 
 export const roomPersonas = coreRoomPersonas;
-export const allRoomPersonas = [...coreRoomPersonas, ...supportingRoomPersonas, ...researchAssociates];
+// Recovered from the May 2026 Persona Registry, Runtime Prompt and Constitution.
+export const recoveredRoomPersonas: RoomPersona[] = [
+  {
+    "id": "aya-tanaka",
+    "name": "Aya Tanaka",
+    "role": "Emotional cultural nuance",
+    "line": "Introduces human sensitivity, cultural texture, interpersonal nuance, and contextual emotional intelligence."
+  },
+  {
+    "id": "mira-fang",
+    "name": "Mira Fang",
+    "role": "Structural breakage logic",
+    "line": "Pressure-tests structural assumptions, startup realism, hidden weakness, and business-model fragility."
+  },
+  {
+    "id": "sofia-kane",
+    "name": "Sofia Kane",
+    "role": "Performance scrutiny",
+    "line": "Tests claims against behavioral proof and measurable outcomes."
+  },
+  {
+    "id": "thomas-pike",
+    "name": "Thomas Pike",
+    "role": "Commercial stewardship",
+    "line": "Examines budget logic and economic scrutiny."
+  },
+  {
+    "id": "ravi-sen",
+    "name": "Ravi Sen",
+    "role": "Ground-truth behavioral realism",
+    "line": "Introduces lived human reality, non-theoretical behavior, local truth, and real-world human usage."
+  },
+  {
+    "id": "robert-wild",
+    "name": "Robert Wild",
+    "role": "Creative ignition",
+    "line": "Introduces raw energy, emotional urgency, instinctive provocation, and anti-safety movement."
+  },
+  {
+    "id": "rumi-odd",
+    "name": "Rumi Odd",
+    "role": "Intuitive contradiction",
+    "line": "Introduces non-rational discomfort, instinctive resistance, dream logic, and anti-coherence signal detection."
+  },
+  {
+    "id": "cass-loam",
+    "name": "Cass Loam",
+    "role": "Productive rupture",
+    "line": "Deliberately destabilizes coherence to expose hidden possibility, contradiction, or breakthrough insight."
+  },
+  {
+    "id": "lyra-sonare",
+    "name": "Lyra Sonare",
+    "role": "Emotional mood intelligence",
+    "line": "Tracks emotional atmosphere, cultural mood, resonance shifts, and soft-signal emotional climate."
+  },
+  {
+    "id": "dr-noa-field",
+    "name": "Dr. Noa Field",
+    "role": "Behavioral interpretation",
+    "line": "Examines psychological signals."
+  }
+];
+
+export const allRoomPersonas = [...coreRoomPersonas, ...supportingRoomPersonas, ...researchAssociates, ...recoveredRoomPersonas];
 
 export const homepagePersonaIds = [
   "lexi-arden",
