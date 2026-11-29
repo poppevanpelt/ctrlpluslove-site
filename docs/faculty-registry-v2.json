@@ -1,0 +1,108 @@
+{
+  "version": "2.0.0",
+  "historicalFacultyMinimum": 65,
+  "sourceOfIdentity": "src/app/room-personas-data.ts",
+  "confirmedDirectoryIds": [
+    "maya-elise-harper",
+    "simon-cross",
+    "nick-deckman",
+    "lexi-arden",
+    "akiko-hayashi",
+    "adrian-mbeki",
+    "the-customer",
+    "charles-whitmore",
+    "clare-mercer",
+    "judy-law",
+    "grace-holloway",
+    "brigitte-brussels",
+    "sandra-soskic",
+    "vera-elise-hartmann",
+    "dr-mara-veld",
+    "dr-lila-voss",
+    "wade-ellison",
+    "johan-cruyff",
+    "ines-valera",
+    "otto-rehm",
+    "nina-bell",
+    "arthur-pike",
+    "miriam-finch",
+    "elias-stern",
+    "noor-haddad",
+    "greta-lund",
+    "mateo-rivas",
+    "celine-morin",
+    "felix-owusu",
+    "beatrice-shaw",
+    "kenji-sato",
+    "ada-kessler",
+    "rosa-bakker",
+    "samir-desai",
+    "edith-cole",
+    "hugo-march",
+    "aya-tanaka",
+    "mira-fang",
+    "sofia-kane",
+    "thomas-pike",
+    "ravi-sen",
+    "robert-wild",
+    "rumi-odd",
+    "cass-loam",
+    "lyra-sonare",
+    "dr-noa-field"
+  ],
+  "sources": {
+    "registry": "https://docs.google.com/document/d/1qPAozJcRC_SVmz_7zLeXq8oPVS9A5tWlOArpaPLuVbw/edit",
+    "behavioralSignatures": "https://docs.google.com/document/d/1GWezS1jJIj6x8Egkqj4n4sN8nTDgMGSezZ6yXdwQkRM/edit",
+    "portraits": "https://drive.google.com/drive/folders/1lJUznTU36K5EG4zpFp7yyM1q0U2HP1H_"
+  },
+  "originalPortraitsLocated": {
+    "aya-tanaka": "1RLgnGhiNqAw5t5uGZOMBF289hKYBR4nX",
+    "mira-fang": "14E5E5_ASBDsMSGlwhygpg7yT-ZhbAT8s",
+    "sofia-kane": "1abkt4suO5Hu6R51f01_Yf9VK621_fSdE",
+    "thomas-pike": "1SZk7lDRoHVaiF0YXzIjtsa6kIfsUWkjO",
+    "ravi-sen": "1oinNv_o3A2o-nVLOz48YM1MjIPm-sVMm",
+    "robert-wild": "1r16thjqEKiAYbaMPFICE3_HkZGQb3gzS",
+    "rumi-odd": "1BacyuvvjjkOEHrHbh9M7N7uCip3-KN9I",
+    "dr-noa-field": "1YezEC4_54ceJuuXTQkXaHLVFAHoEQcfL"
+  },
+  "operators": [
+    {
+      "id": "alex-vale",
+      "name": "Alex Vale",
+      "role": "Single-Agent Intelligence Baseline",
+      "status": "confirmed outside Room"
+    },
+    {
+      "id": "savannah",
+      "name": "Savannah",
+      "role": "Interface operator",
+      "status": "separate operator"
+    },
+    {
+      "id": "flip",
+      "name": "Flip",
+      "role": "Signal Scout",
+      "status": "real-world observer"
+    }
+  ],
+  "unresolved": [
+    {
+      "name": "Claire Morton",
+      "status": "original signature found; reconcile with Clare Mercer"
+    },
+    {
+      "name": "Laura",
+      "status": "portrait filename only"
+    },
+    {
+      "name": "Cas",
+      "status": "pair dynamics reference; reconcile with Cass Loam"
+    }
+  ],
+  "policy": [
+    "Never invent missing identities to meet a count.",
+    "Preserve original IDs and source wording; archive rather than delete.",
+    "Do not overwrite behavioral signatures without explicit versioning.",
+    "Distinguish historical roster claims from currently recovered directory entries."
+  ]
+}
