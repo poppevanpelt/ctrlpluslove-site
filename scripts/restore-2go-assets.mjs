@@ -60,3 +60,21 @@ while (offset + 30 <= archive.length && archive.readUInt32LE(offset) === 0x04034
 }
 if (restored !== 23) throw new Error("Expected 23 faculty and instrument assets, restored " + restored);
 console.log("Restored all 23 faculty and instrument photographs");
+
+
+// ctrl+guard: verify local media references after archive extraction, before next build.
+const guardedSources = ["src/app/page.tsx", "src/app/SavannahIntro.tsx", "src/app/room-personas-data.ts"];
+const { stat } = await import("node:fs/promises");
+const missingAssets = [];
+let checkedAssets = 0;
+for (const source of guardedSources) {
+  const code = await readFile(path.join(process.cwd(), source), "utf8");
+  const refs = new Set([...code.matchAll(/["'](\/[^"'\s]+\.(?:jpg|jpeg|webp|png|svg|mp4))["']/gi)].map(match => match[1]));
+  for (const ref of refs) {
+    checkedAssets++;
+    const info = await stat(path.join(process.cwd(), "public", ref.slice(1))).catch(() => null);
+    if (!info?.isFile() || info.size === 0) missingAssets.push(source + ": " + ref);
+  }
+}
+if (missingAssets.length) throw new Error("ctrl+guard: missing media\n" + missingAssets.join("\n"));
+console.log("ctrl+guard: verified " + checkedAssets + " local media references");
