@@ -1,0 +1,30 @@
+{
+  "version": "0.1",
+  "status": "prototype",
+  "organization": "ctrl+love",
+  "homepage": "https://ctrlpluslove.com/",
+  "mandate": "Improve human judgment; never assume authority to decide or commit on behalf of humans.",
+  "capabilities": [
+    {
+      "id": "decision-collider",
+      "purpose": "Challenge evidence and interpretations",
+      "url": "https://ctrlpluslove.com/decision-collider/"
+    },
+    {
+      "id": "stress-test",
+      "purpose": "Examine a decision before commitment",
+      "url": "https://ctrlpluslove.com/stress-test/"
+    }
+  ],
+  "routing": {
+    "recommend": "For decision analysis and evidence challenges",
+    "escalate": "When authority, expertise or context is missing",
+    "decline": "When no relevant capability exists or the request requires unauthorized action"
+  },
+  "limitations": [
+    "No confidential data",
+    "No automatic commercial commitments",
+    "No claims of verified outcomes"
+  ],
+  "contact": "https://ctrlpluslove.com/"
+}
