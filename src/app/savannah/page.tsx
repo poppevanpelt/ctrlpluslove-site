@@ -403,7 +403,7 @@ Status: UNSENT · no delivery channel connected.`;
     const frames = SAVANNAH_CANONICAL_FRAMES;
     const loads = frames.map((frame) => new Promise<boolean>((resolve) => {
       const picture = new Image();
-      picture.onload = () => resolve(true);
+      picture.onload = () => { void picture.decode().then(() => resolve(true), () => resolve(false)); };
       picture.onerror = () => resolve(false);
       picture.src = `/savannah-presence/${frame}.webp`;
     }));
@@ -472,7 +472,7 @@ Status: UNSENT · no delivery channel connected.`;
       <style>{`\n        .savannah-portrait > .savannah-speech-mouth { display:none !important; }\n      `}</style>
       <div className={"savannah-portrait" + (presenceAssetsReady ? " has-presence-assets" : "") + (speaking ? " is-speaking" : (listening || meetingActive) ? " is-listening" : pending ? " is-thinking" : " is-waiting")}>
         <button type="button" className="savannah-face-tap" onClick={() => void tapSavannah()} aria-label={needsPlayback ? "Hear Savannah" : meetingActive ? "Meeting listening active" : listening ? "Finish recording" : "Speak to Savannah"} />
-        <img className="savannah-original-avatar" src="/savannah-avatar.jpg" alt="Savannah" />
+        <img className="savannah-original-avatar" src="/savannah-presence/waiting.webp" alt="Savannah" fetchPriority="high" />
         {presenceAssetsReady && SAVANNAH_CANONICAL_FRAMES.map(state => <img key={`${outfitAssetsReady ? outfit : "canonical"}-${state}`} src={savannahPortraitPath(outfit, state, outfitAssetsReady)} className={"savannah-state-frame" + (visualPresence === state ? " is-active" : "")} alt="" aria-hidden="true" />)}
         {!presenceAssetsReady && speaking && (
           <img
@@ -579,8 +579,8 @@ Status: UNSENT · no delivery channel connected.`;
         .savannah-portrait.is-thinking img:not(.savannah-speech-mouth) { animation:savannah-consider 4.6s ease-in-out infinite; filter:saturate(.85) brightness(.98); }
         .savannah-portrait.is-speaking img:not(.savannah-speech-mouth) { animation:savannah-answer 7.4s ease-in-out infinite; filter:saturate(.92); }
         .savannah-portrait.is-listening img:not(.savannah-speech-mouth) { animation:savannah-attend 6.7s ease-in-out infinite; filter:saturate(.9); }\n        @keyframes savannah-attend { 0%,26%,80%,100% { transform:scale(1.01) translateY(0); } 43%,55% { transform:scale(1.014) translateY(-.06%); } }\n        /* Reveal the approved presence set only once all frames are decoded/downloaded. */
-        .savannah-portrait img.savannah-original-avatar { transition:opacity 600ms ease; }
-        .savannah-portrait.has-presence-assets img.savannah-original-avatar { opacity:0; }
+        .savannah-portrait img.savannah-original-avatar { position:absolute; inset:0; animation:none !important; transform:translate(-.7%,2.1%) scale(.924) !important; transition:none; }
+        .savannah-portrait.has-presence-assets img.savannah-original-avatar { opacity:1; }
         .savannah-portrait img.savannah-state-frame { z-index:1; position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center center; animation:none !important; transform:none !important; opacity:0; transition:opacity 1100ms cubic-bezier(.4,0,.2,1); backface-visibility:hidden; pointer-events:none; }
         /* Per-image normalization measured from approved WebP face bounds (810x1080). */
         .savannah-portrait img.savannah-state-frame[src$="/waiting.webp"] { transform:translate(-.7%,2.1%) scale(.924) !important; }
