@@ -338,3 +338,52 @@
 .flipInsert{width:min(48%,260px);z-index:2;background:#e4d5b9}
 .flipInsert img{object-position:center;aspect-ratio:1/1;object-fit:cover}
 @media(max-width:650px){.heroVeil{background:linear-gradient(180deg,rgba(231,220,198,.80),rgba(231,220,198,.48))}.heroCopyRight{background:#e8dcc4}.flipInsert{width:48%}}
+
+
+/* Precision Edition 01 — restrained materials and purposeful feedback. */
+.page{--bg:#eeece5;--paper:#f8f6f0;--ink:#20221f;--line:#b8b9b0;background:var(--bg)}
+.page .nav{background:rgba(248,246,240,.97);backdrop-filter:none;border-color:var(--line)}
+.page .heroCopyRight{background:var(--paper);backdrop-filter:none;box-shadow:none;border-color:var(--line)}
+.page .hero h1,.page .section h2,.page .final h2{line-height:.94;letter-spacing:-.055em}
+.page .section{padding-top:clamp(64px,8vw,126px);padding-bottom:clamp(64px,8vw,126px);border-color:var(--line)}
+.page .stage{background:var(--paper);transition:background 240ms ease;box-shadow:none}
+.page .stage:before,.page .stage:after{content:none}
+.page .stage:hover{transform:none;box-shadow:none;background:#e4e5dc}
+.page .stageSequence i{transition:transform 240ms ease}
+.page .stage:hover .stageSequence i.active,.page .stage:focus-visible .stageSequence i.active{transform:scaleY(1.5)}
+.page .instrument[data-family]{border-top-width:4px}
+.page .instrument[data-family] .instrumentCopy{background:var(--paper);padding:clamp(20px,2.4vw,36px)}
+.page .instrumentVisual img,.page .peoplePortrait img{transition:transform 450ms cubic-bezier(.22,.75,.22,1),filter 450ms ease}
+.page .peoplePortrait{overflow:hidden}
+.page .instrument:hover .instrumentVisual img,.page .instrument:focus-visible .instrumentVisual img{transform:scale(1.025)}
+.page .peoplePortrait:hover img,.page .peoplePortrait:focus-visible img{filter:saturate(1)}
+.page .navlinks a{position:relative;padding-block:10px}
+.page .navlinks a:after{content:"";position:absolute;bottom:2px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 240ms ease}
+.page .navlinks a:hover:after,.page .navlinks a:focus-visible:after{transform:scaleX(1)}
+.page a:focus-visible,.page button:focus-visible{outline:2px solid #536044;outline-offset:4px}
+.page .final a,.page .cabinetLink{transition:background 120ms ease,color 120ms ease,transform 120ms ease}
+.page .final a:active,.page .cabinetLink:active{transform:translateY(1px)}
+.page .ballStage{background:#e5e4dc}
+.page .pedestal img{transition:transform 850ms cubic-bezier(.22,.75,.22,1)}
+@media(hover:hover) and (pointer:fine){.page .ballStage:hover .pedestal img{transform:translateX(12px)}}
+@media(prefers-reduced-motion:reduce){.page .stage,.page .stageSequence i,.page .instrumentVisual img,.page .peoplePortrait img,.page .navlinks a:after,.page .final a,.page .cabinetLink,.page .pedestal img{transition:none!important}.page .instrument:hover .instrumentVisual img,.page .ballStage:hover .pedestal img,.page .stage:hover .stageSequence i.active{transform:none}}
+
+/* The existing links remain the controls; the ball mirrors focus or hover. */
+.page .ballStage .pedestal img{transform:translateX(0)}
+.page #work:has(.stage:nth-child(1):is(:hover,:focus-visible)) .pedestal img{transform:translateX(-12%)}
+.page #work:has(.stage:nth-child(2):is(:hover,:focus-visible)) .pedestal img{transform:translateX(0)}
+.page #work:has(.stage:nth-child(3):is(:hover,:focus-visible)) .pedestal img{transform:translateX(12%)}
+.page .stage:focus-visible{background:#e4e5dc}
+.page .stageSequence i.active{transform-origin:center}
+@media(max-width:1000px){.page #work:has(.stage:is(:hover,:focus-visible)) .pedestal img{transform:none}}
+@media(prefers-reduced-motion:reduce){.page #work:has(.stage:is(:hover,:focus-visible)) .pedestal img{transform:none;transition:none}}
+
+/* Instrument-derived editorial colour fields. */
+.page{--instrument-blue:#b4ced9;--instrument-yellow:#efc574;--instrument-bronze:#b6a48b;--instrument-red:#a44735}
+.page #difference{background:var(--instrument-blue)}
+.page #dispatches{background:var(--instrument-yellow)}
+.page #difference .compare article{background:#f8f6f0;color:#20221f}
+.page #difference .compare article.persona{background:#e5ded0}
+.page #dispatches .cabinetLink{background:#20221f;color:#f8f6f0}
+.page #dispatches .cabinetLink:hover{background:#343832}
+.page .section{padding-block:clamp(48px,5.6vw,90px)}
