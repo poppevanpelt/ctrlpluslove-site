@@ -410,6 +410,14 @@ export const homepagePersonaIds = [
   "dr-lila-voss",
   "simon-cross",
   "the-customer",
+  "clare-mercer",
+  "grace-holloway",
+  "dr-mara-veld",
+  "sandra-soskic",
+  "ines-valera",
+  "greta-lund",
+  "beatrice-shaw",
+  "nina-bell",
 ] as const;
 
 export const HOMEPAGE_PORTRAIT_REVISION = "20260922-adrian-restored";
