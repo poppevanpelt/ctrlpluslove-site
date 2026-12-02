@@ -99,7 +99,7 @@ export default function Home() {
       <nav className={styles.nav}>
         <a className={styles.logo} href="#">ctrl+love</a>
         <div className={styles.navlinks}>
-          <a href="#work">What we do</a><a href="#instruments">Try</a><a href="#people">People</a><a href="#cases">Proof</a><a href="/dispatches/">Dispatches</a><a href="/press/">Press</a><a href="/pricing/">Pricing</a>
+          <a href="#work">What we do</a><a href="#instruments">Try</a><a href="#people">People</a><a href="#cases">Proof</a><a href="/dispatches/">Ideas</a><a href="/press/">Press</a><a href="/pricing/">Pricing</a>
         </div>
       </nav>
 
@@ -211,11 +211,11 @@ export default function Home() {
           <div className={styles.peoplePanel}>
             <div className={styles.peoplePanelHeading}>
               <span>01 / OBSERVED INTELLIGENCE</span>
-              <h3>65+ personas. Meet six.</h3>
+              <h3>65+ personas. Meet 18.</h3>
               <p>Built from observation, not a demographic dropdown. Each has a particular memory, bias, instinct and something worth challenging.</p>
             </div>
             <div className={styles.peoplePortraits}>
-              {homepageRoomPersonas.slice(0, 6).map((person) => (
+              {homepageRoomPersonas.slice(0, 18).map((person) => (
                 <a className={styles.peoplePortrait} key={person.id} href={`/room/${person.id}/`} style={{textDecoration:"none",color:"inherit"}}>
                   {person.portrait ? <img src={person.portrait} alt={person.name} loading="lazy" style={{objectPosition: person.portraitPosition || "center"}} /> : <span className={styles.facultyPending} aria-label="Portrait pending">{person.name.split(" ").map(part => part[0]).join("")}</span>}
                   <div><strong>{person.name}</strong><span>{person.role}</span></div>
@@ -266,7 +266,7 @@ export default function Home() {
 
             <article className={styles.caseSmall}>
               <span className={styles.num}>03 / FITZROY / COLLABORATION</span>
-              <h3>The steel ball left the lab.</h3>
+              <h3>The steel ball crossed over.</h3>
               <p><b>Fitzroy’s Mischa used the steel-ball language to invite ctrl+love into a collaboration.</b></p>
               <p>The relationship was already there. <b>Then the object crossed over too.</b></p>
               <strong className={styles.impact}>Adoption, not applause.</strong>
@@ -297,9 +297,9 @@ export default function Home() {
 
       <section className={styles.section} id="dispatches">
         <div className={styles.kicker}>Ideas tested in public</div>
-        <h2>Dispatches.</h2>
+        <h2>Ideas.</h2>
         <p className={styles.instrumentInvite}>The ideas worth following, connected to the questions that made them matter.</p>
-        <a className={styles.cabinetLink} href="/dispatches/">Explore the four dispatches ↗</a>
+        <a className={styles.cabinetLink} href="/dispatches/">Explore our ideas ↗</a>
       </section>
 
       <section className={styles.final}>
