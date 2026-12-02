@@ -367,3 +367,13 @@
 .page .pedestal img{transition:transform 850ms cubic-bezier(.22,.75,.22,1)}
 @media(hover:hover) and (pointer:fine){.page .ballStage:hover .pedestal img{transform:translateX(12px)}}
 @media(prefers-reduced-motion:reduce){.page .stage,.page .stageSequence i,.page .instrumentVisual img,.page .peoplePortrait img,.page .navlinks a:after,.page .final a,.page .cabinetLink,.page .pedestal img{transition:none!important}.page .instrument:hover .instrumentVisual img,.page .ballStage:hover .pedestal img,.page .stage:hover .stageSequence i.active{transform:none}}
+
+/* The existing links remain the controls; the ball mirrors focus or hover. */
+.page .ballStage .pedestal img{transform:translateX(0)}
+.page #work:has(.stage:nth-child(1):is(:hover,:focus-visible)) .pedestal img{transform:translateX(-12%)}
+.page #work:has(.stage:nth-child(2):is(:hover,:focus-visible)) .pedestal img{transform:translateX(0)}
+.page #work:has(.stage:nth-child(3):is(:hover,:focus-visible)) .pedestal img{transform:translateX(12%)}
+.page .stage:focus-visible{background:#e4e5dc}
+.page .stageSequence i.active{transform-origin:center}
+@media(max-width:1000px){.page #work:has(.stage:is(:hover,:focus-visible)) .pedestal img{transform:none}}
+@media(prefers-reduced-motion:reduce){.page #work:has(.stage:is(:hover,:focus-visible)) .pedestal img{transform:none;transition:none}}
