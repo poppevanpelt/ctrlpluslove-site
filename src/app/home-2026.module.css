@@ -377,3 +377,13 @@
 .page .stageSequence i.active{transform-origin:center}
 @media(max-width:1000px){.page #work:has(.stage:is(:hover,:focus-visible)) .pedestal img{transform:none}}
 @media(prefers-reduced-motion:reduce){.page #work:has(.stage:is(:hover,:focus-visible)) .pedestal img{transform:none;transition:none}}
+
+/* Instrument-derived editorial colour fields. */
+.page{--instrument-blue:#b4ced9;--instrument-yellow:#efc574;--instrument-bronze:#b6a48b;--instrument-red:#a44735}
+.page #difference{background:var(--instrument-blue)}
+.page #dispatches{background:var(--instrument-yellow)}
+.page #difference .compare article{background:#f8f6f0;color:#20221f}
+.page #difference .compare article.persona{background:#e5ded0}
+.page #dispatches .cabinetLink{background:#20221f;color:#f8f6f0}
+.page #dispatches .cabinetLink:hover{background:#343832}
+.page .section{padding-block:clamp(48px,5.6vw,90px)}
