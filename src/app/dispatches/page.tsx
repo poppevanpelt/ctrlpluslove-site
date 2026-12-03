@@ -3,6 +3,15 @@ import styles from "./dispatches.module.css";
 
 const dispatches = [
   {
+    number: "05",
+    label: "CTRL+PLUS LOVE LETTERS / 002 / 03.12.26",
+    title: "Here’s to the doubtful ones.",
+    dek: "(We think.)",
+    body: "In 1997, Apple asked us to Think Different. Twenty-nine years later, we're still resisting the urge to add an ‘ly’. Anyway. Apple celebrated the courage to think differently. Perhaps it's time to celebrate the courage to reconsider. We are building machines that are exceptionally good at sounding certain. But what if the most valuable thing AI could give us isn't a better answer, but a better doubt? At ctrl+love, we're exploring two fundamentally different possibilities. AI can improve your decision. Or AI can improve your ability to make decisions. The difference becomes apparent when you switch off the machine. Think of a navigation system that gets you everywhere but gradually erodes your sense of direction. Could we be doing something similar to human judgment? We're exploring something we call Judgment Residue: what remains of the machine's contribution when the machine is no longer there? We don't know the answer yet. And that's rather the point. Here's to those who challenge their own conclusions. Who welcome inconvenient evidence. Who change their minds without losing their identity. Because in a world increasingly populated by artificial certainty, the ability to reconsider might become one of our most valuable human qualities.",
+    note: "P.S. Next week: what if the most intelligent thing an AI could occasionally do was absolutely nothing?",
+    className: "lead",
+  },
+  {
     number: "01",
     label: "THE COMMERCIAL PROPOSITION",
     title: "CULTURAL BRAND VAULT™",
@@ -60,7 +69,7 @@ export default function DispatchesPage() {
     <main className={styles.page} id="main-content">
       <header className={styles.topline}>
         <Link href="/" className={styles.wordmark}>ctrl+love</Link>
-        <span>FIELD NOTES / 001—004</span>
+        <span>FIELD NOTES / 001—005</span>
       </header>
 
       <section className={styles.intro}>
