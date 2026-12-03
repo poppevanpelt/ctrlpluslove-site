@@ -165,7 +165,7 @@ export default function Home() {
       <section className={styles.section} id="instruments">
         <div className={styles.kicker}>A few instruments inside the machine</div>
         <h2>Pressure, not prompts.</h2>
-        <p className={styles.instrumentInvite}>Three ways in: save time, explore a decision, or notice a signal.</p>
+        <p className={styles.instrumentInvite}>Three ways in: save time, explore a decision, or notice a signal.</p><div className={styles.instrumentQuickstart}><a href="/stress-test/" data-family="analyse"><span>01 / BEFORE YOU COMMIT</span><strong>Everyone agrees on a major initiative.</strong><p>Challenge the assumptions before committing resources.</p></a><a href="/radar/" data-family="observe"><span>02 / BEFORE IT BECOMES OBVIOUS</span><strong>Your market is changing faster than your reports.</strong><p>Explore emerging signals and decide which deserve attention.</p></a><a href="/meeting-filter/" data-family="accelerate"><span>03 / BEFORE THE MEETING</span><strong>Eight people are about to spend an hour in a room.</strong><p>Test whether the meeting needs to happen at all.</p></a></div>
         <div className={styles.instruments}>
           {instruments.filter(([no]) => ["02", "13", "12"].includes(no)).map(([no,name,line,kind,href,action]) => (
             <a className={styles.instrument} href={href} key={no} data-family={instrumentFamilies[no]} aria-label={`${action}: ${name}`}>
@@ -211,11 +211,11 @@ export default function Home() {
           <div className={styles.peoplePanel}>
             <div className={styles.peoplePanelHeading}>
               <span>01 / OBSERVED INTELLIGENCE</span>
-              <h3>65+ personas. Meet six.</h3>
+              <h3>65+ personas. Meet {Math.min(18, homepageRoomPersonas.length)}.</h3>
               <p>Built from observation, not a demographic dropdown. Each has a particular memory, bias, instinct and something worth challenging.</p>
             </div>
             <div className={styles.peoplePortraits}>
-              {homepageRoomPersonas.slice(0, 6).map((person) => (
+              {homepageRoomPersonas.slice(0, 18).map((person) => (
                 <a className={styles.peoplePortrait} key={person.id} href={`/room/${person.id}/`} style={{textDecoration:"none",color:"inherit"}}>
                   {person.portrait ? <img src={person.portrait} alt={person.name} loading="lazy" style={{objectPosition: person.portraitPosition || "center"}} /> : <span className={styles.facultyPending} aria-label="Portrait pending">{person.name.split(" ").map(part => part[0]).join("")}</span>}
                   <div><strong>{person.name}</strong><span>{person.role}</span></div>
@@ -252,19 +252,6 @@ export default function Home() {
 
           <div className={styles.casePair}>
             <article className={styles.caseSmall}>
-              <span className={styles.num}>02 / LUTHER MUSEUM / IN DEVELOPMENT</span>
-              <h3>“Hier sta ik.<br/>Ik kan niet anders.”</h3>
-              <p>A sentence became a living installation. Then the installation became a voice.</p>
-              <p>Luther can respond to visitors in the museum, enter live discussions on social media, comment on the world around him — and even suggest where to have lunch nearby.</p>
-              <p><b>The museum no longer only tells Luther’s story. Luther starts participating in it.</b></p>
-              <strong className={styles.impact}>Sentence → live installation → social voice → museum character → travelling exhibition.</strong>
-              <div className={styles.lutherVisual}>
-                <img src="/home/luther-installation.webp" alt="Luther Museum installation concept" />
-                <span>LIVE / MUSEUM / SOCIAL</span>
-              </div>
-            </article>
-
-            <article className={styles.caseSmall}>
               <span className={styles.num}>03 / FITZROY / COLLABORATION</span>
               <h3>The steel ball left the lab.</h3>
               <p><b>Fitzroy’s Mischa used the steel-ball language to invite ctrl+love into a collaboration.</b></p>
@@ -299,9 +286,10 @@ export default function Home() {
         <div className={styles.kicker}>Ideas tested in public</div>
         <h2>Dispatches.</h2>
         <p className={styles.instrumentInvite}>The ideas worth following, connected to the questions that made them matter.</p>
-        <a className={styles.cabinetLink} href="/dispatches/">Explore the four dispatches ↗</a>
+        <a className={styles.cabinetLink} href="/dispatches/">Read the dispatches ↗</a>
       </section>
 
+      <section className={styles.section} id="press"><div className={styles.kicker}>In the media</div><h2>Press.</h2><a className={styles.cabinetLink} href="/press/">Explore press coverage ↗</a></section>
       <section className={styles.final}>
         <div className={styles.kicker}>Enough explaining</div>
         <h2>Bring us something that matters.</h2>
