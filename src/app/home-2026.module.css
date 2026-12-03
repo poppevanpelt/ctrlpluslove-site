@@ -387,3 +387,22 @@
 .page #dispatches .cabinetLink{background:#20221f;color:#f8f6f0}
 .page #dispatches .cabinetLink:hover{background:#343832}
 .page .section{padding-block:clamp(48px,5.6vw,90px)}
+
+
+/* Cheryl pass: restrained interaction, accessible motion and editorial accents. */
+.instrumentQuickstart{margin:0 0 28px}
+.instrumentQuickstart a p{margin:0;line-height:1.4}
+.instrumentQuickstart a strong{font-size:clamp(22px,2.4vw,36px);line-height:1.05;letter-spacing:-.035em}
+.instrumentQuickstart a span{font-size:11px;font-weight:800;letter-spacing:.08em}
+.compare article:nth-child(1){border-top:5px solid #f2ca77}
+.compare article:nth-child(2){border-top:5px solid #b8d7e7}
+.compare article:nth-child(3){border-top:5px solid #ef9e86}
+.peoplePortrait img,.instrumentVisual img{transition:filter 200ms ease,transform 220ms ease}
+.peoplePortrait:focus-visible,.instrument:focus-visible,.instrumentQuickstart a:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.peoplePortrait:hover img{filter:saturate(1)}
+.instrument:hover .instrumentVisual img{transform:scale(1.025)}
+}
+@media(min-width:1001px){.peoplePortraits{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1000px){.nav{flex-wrap:wrap}.navlinks{display:flex;flex-wrap:wrap;gap:12px;padding:8px 0}.navlinks a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.page *,.page *::before,.page *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
