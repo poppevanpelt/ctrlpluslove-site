@@ -167,7 +167,7 @@ export default function Home() {
         <h2>Pressure, not prompts.</h2>
         <p className={styles.instrumentInvite}>Three ways in: save time, explore a decision, or notice a signal.</p><div className={styles.instrumentQuickstart}><a href="/stress-test/" data-family="analyse"><span>01 / BEFORE YOU COMMIT</span><strong>Everyone agrees on a major initiative.</strong><p>Challenge the assumptions before committing resources.</p></a><a href="/radar/" data-family="observe"><span>02 / BEFORE IT BECOMES OBVIOUS</span><strong>Your market is changing faster than your reports.</strong><p>Explore emerging signals and decide which deserve attention.</p></a><a href="/meeting-filter/" data-family="accelerate"><span>03 / BEFORE THE MEETING</span><strong>Eight people are about to spend an hour in a room.</strong><p>Test whether the meeting needs to happen at all.</p></a></div>
         <div className={styles.instruments}>
-          {instruments.filter(([no]) => ["02", "13", "12"].includes(no)).map(([no,name,line,kind,href,action]) => (
+          {instruments.filter(([no]) => ["01", "02", "06", "07", "12", "13"].includes(no)).map(([no,name,line,kind,href,action]) => (
             <a className={styles.instrument} href={href} key={no} data-family={instrumentFamilies[no]} aria-label={`${action}: ${name}`}>
               <div className={`${styles.instrumentVisual} ${styles[kind]} ${instrumentImages[no] && no !== "04" ? styles.photographicInstrument : ""}`} aria-hidden="true">
                 {instrumentImages[no] ? <img src={instrumentImages[no]} alt="" loading="lazy" /> : <InstrumentArtwork no={no} />}
@@ -231,7 +231,7 @@ export default function Home() {
       <section className={styles.section} id="cases">
         <div className={styles.kicker}>Field work</div>
         <h2>The instruments have left the lab.</h2>
-        <div className={styles.instrumentInvite} aria-label="Clients"><strong>GOOD COMPANY.</strong><ul style={{display:"flex",flexWrap:"wrap",gap:"0.5rem 1.5rem",listStyle:"none",padding:0,margin:"0.75rem 0",fontSize:"clamp(1.25rem, 2.5vw, 2rem)",fontWeight:700}}>{["Comfora","BridgeFund","Holy Fools","SIRE","Luther Museum","Suki","Impala"].map(client => <li key={client}>{client}</li>)}</ul><em>More to come.</em></div>
+        <div className={styles.instrumentInvite} aria-label="Clients"><strong>GOOD COMPANY.</strong><ul style={{display:"flex",flexWrap:"wrap",gap:"0.5rem 1.5rem",listStyle:"none",padding:0,margin:"0.75rem 0",fontSize:"clamp(1.25rem, 2.5vw, 2rem)",fontWeight:700}}>{([["Comfora","https://comfora.nl/"],["BridgeFund","https://www.bridgefund.nl/"],["Holy Fools","https://holyfools.nl/"],["SIRE","https://sire.nl/"],["Luther Museum","https://luthermuseum.nl/"],["Suki",""],["Impala","https://www.impalastudios.com/"]] as const).map(([client,url]) => <li key={client}>{url ? <a href={url} target="_blank" rel="noopener noreferrer" style={{textDecoration:"underline",textUnderlineOffset:4}}>{client} ↗</a> : client}</li>)}</ul><em>More to come.</em></div>
         <div className={styles.cases}>
           <article className={styles.caseHero}>
             <div className={styles.caseCopy}>
@@ -251,6 +251,13 @@ export default function Home() {
           </article>
 
           <div className={styles.casePair}>
+            <article className={styles.caseSmall} style={{background:"#ef9e86"}}>
+              <span className={styles.num}>02 / HOLY FOOLS / CREATIVE TECHNOLOGY</span>
+              <h3>Technology in the hands of storytellers.</h3>
+              <p>Creative production is not just about finding faster ways to make things. It is also about asking better questions before making them.</p>
+              <p>Holy Fools explores the intersection of storytelling, AI and VFX through its in-house Holy Tools studio.</p>
+              <a className={styles.cabinetLink} href="https://holyfools.nl/holy-tools/" target="_blank" rel="noopener noreferrer">Explore Holy Tools ↗</a>
+            </article>
             <article className={styles.caseSmall}>
               <span className={styles.num}>03 / FITZROY / COLLABORATION</span>
               <h3>The steel ball left the lab.</h3>
@@ -289,7 +296,7 @@ export default function Home() {
         <a className={styles.cabinetLink} href="/dispatches/">Read the dispatches ↗</a>
       </section>
 
-      <section className={styles.section} id="press"><div className={styles.kicker}>In the media</div><h2>Press.</h2><a className={styles.cabinetLink} href="/press/">Explore press coverage ↗</a></section>
+      <section className={styles.section} id="press"><div className={styles.kicker}>Press office / editorial enquiries</div><h2>Press.</h2><div className={styles.pressPreview}><a href="/press/"><small>01 / THE PRACTICE</small><strong>What happens when we stop asking AI for more answers?</strong><span>Story angle ↗</span></a><a href="/press/"><small>02 / THE PERSON</small><strong>From advertising to instruments for human judgment.</strong><span>Founder profile ↗</span></a><a href="/press/"><small>03 / THE EXPERIMENT</small><strong>Meet Savannah. An AI colleague in development.</strong><span>Story angle ↗</span></a></div><p>Editorial story ideas and press materials, not published coverage.</p><a className={styles.cabinetLink} href="/press/">Explore the press office ↗</a></section>
       <section className={styles.final}>
         <div className={styles.kicker}>Enough explaining</div>
         <h2>Bring us something that matters.</h2>
