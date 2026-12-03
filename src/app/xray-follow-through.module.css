@@ -20,3 +20,5 @@
 .status{border-left:4px solid #b54b20;padding-left:16px;font-size:16px;line-height:1.5}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.actions{flex-direction:column}.action{width:100%;box-sizing:border-box}.page{padding:32px 18px}}
 @media print{.page .editor,.page .actions,.page .navigation{display:none!important}.page .panel{border:0;margin:0;padding:12px 0}.page{padding:0}.page h1{font-size:36px}.receipt{font-size:12px}}
+
+.contactPortrait{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;margin-bottom:16px;background:#d8d0c1}
