@@ -9,9 +9,9 @@ import { homepageRoomPersonas } from "./room-personas-data";
 
 
 const stages = [
-  { no:"01", verb:"OBSERVE.", name:"ctrl+live", line:"Watch what is actually changing before deciding what it means.", detail:"Signals, movement, patterns and anomalies — kept alive instead of frozen into another report.", price:"Ongoing watch", href:"mailto:poppevanpelt@gmail.com?subject=Show%20me%20ctrl%2Blive", kind:"observe" },
-  { no:"02", verb:"ANALYSE.", name:"Decision Stress-Test + Synthetic Audience Test", line:"Put what you think you know under pressure.", detail:"Contradiction, opposition, evidence and consequences — before reality does the expensive version.", price:"From €4,500 · tests scoped separately", href:"/stress-test/", kind:"analyse" },
-  { no:"03", verb:"ACCELERATE.", name:"ctrl+2go", line:"Turn the useful signal into movement.", detail:"A few days of us. A working prototype, instrument or little machine that stays behind.", price:"A few days · the system stays", href:"/2go/", kind:"accelerate" },
+  { no:"01", verb:"OBSERVE.", name:"ctrl+live", line:"Your market is changing faster than your monthly research reports can tell you.", detail:"Notice what matters before it becomes obvious.", price:"Ongoing watch", href:"mailto:poppevanpelt@gmail.com?subject=Show%20me%20ctrl%2Blive", kind:"observe" },
+  { no:"02", verb:"ANALYSE.", name:"Decision Stress-Test + Synthetic Audience Test", line:"You're about to approve a €250,000 initiative. Everyone agrees. Nobody has seriously challenged the underlying assumptions.", detail:"Before you commit, make the decision defend itself.", price:"From €4,500 · tests scoped separately", href:"/stress-test/", kind:"analyse" },
+  { no:"03", verb:"ACCELERATE.", name:"ctrl+2go", line:"Eight expensive people are about to spend an hour discussing something that might not require a meeting.", detail:"Find out before they enter the room. Then turn useful findings into a working prototype, instrument or system.", price:"A few days · the system stays", href:"/2go/", kind:"accelerate" },
 ] as const;
 
 const instruments = [
@@ -99,7 +99,7 @@ export default function Home() {
       <nav className={styles.nav}>
         <a className={styles.logo} href="#">ctrl+love</a>
         <div className={styles.navlinks}>
-          <a href="#work">What we do</a><a href="#instruments">Try</a><a href="#people">People</a><a href="#cases">Proof</a><a href="/dispatches/">Dispatches</a><a href="/press/">Press</a><a href="/pricing/">Pricing</a>
+          <a href="#work">What we do</a><a href="#instruments">Try</a><a href="#people">People</a><a href="#cases">Proof</a><a href="/dispatches/">Notes</a><a href="/press/">Press</a><a href="/pricing/">Pricing</a>
         </div>
       </nav>
 
@@ -165,9 +165,9 @@ export default function Home() {
       <section className={styles.section} id="instruments">
         <div className={styles.kicker}>A few instruments inside the machine</div>
         <h2>Pressure, not prompts.</h2>
-        <p className={styles.instrumentInvite}>Three ways in: save time, explore a decision, or notice a signal.</p><div className={styles.instrumentQuickstart}><a href="/stress-test/" data-family="analyse"><span>01 / BEFORE YOU COMMIT</span><strong>Everyone agrees on a major initiative.</strong><p>Challenge the assumptions before committing resources.</p></a><a href="/radar/" data-family="observe"><span>02 / BEFORE IT BECOMES OBVIOUS</span><strong>Your market is changing faster than your reports.</strong><p>Explore emerging signals and decide which deserve attention.</p></a><a href="/meeting-filter/" data-family="accelerate"><span>03 / BEFORE THE MEETING</span><strong>Eight people are about to spend an hour in a room.</strong><p>Test whether the meeting needs to happen at all.</p></a></div>
+        <p className={styles.instrumentInvite}>Three ways in: save time, explore a decision, or notice a signal.</p><div className={styles.instrumentQuickstart}><a href="/stress-test/" data-family="analyse"><span>01 / BEFORE YOU COMMIT</span><strong>Everyone agrees on a €250,000 initiative.</strong><p>Challenge the assumptions before committing resources.</p></a><a href="/radar/" data-family="observe"><span>02 / BEFORE IT BECOMES OBVIOUS</span><strong>Your market is changing faster than your reports.</strong><p>Explore emerging signals and decide which deserve attention.</p></a><a href="/meeting-filter/" data-family="accelerate"><span>03 / BEFORE THE MEETING</span><strong>Eight people are about to spend an hour in a room.</strong><p>Test whether the meeting needs to happen at all.</p></a></div>
         <div className={styles.instruments}>
-          {instruments.filter(([no]) => ["01", "02", "06", "07", "12", "13"].includes(no)).map(([no,name,line,kind,href,action]) => (
+          {instruments.filter(([no]) => ["01", "02", "03", "04", "05", "06", "07", "12", "13"].includes(no)).map(([no,name,line,kind,href,action]) => (
             <a className={styles.instrument} href={href} key={no} data-family={instrumentFamilies[no]} aria-label={`${action}: ${name}`}>
               <div className={`${styles.instrumentVisual} ${styles[kind]} ${instrumentImages[no] && no !== "04" ? styles.photographicInstrument : ""}`} aria-hidden="true">
                 {instrumentImages[no] ? <img src={instrumentImages[no]} alt="" loading="lazy" /> : <InstrumentArtwork no={no} />}
@@ -291,9 +291,9 @@ export default function Home() {
 
       <section className={styles.section} id="dispatches">
         <div className={styles.kicker}>Ideas tested in public</div>
-        <h2>Dispatches.</h2>
+        <h2>Notes.</h2>
         <p className={styles.instrumentInvite}>The ideas worth following, connected to the questions that made them matter.</p>
-        <a className={styles.cabinetLink} href="/dispatches/">Read the dispatches ↗</a>
+        <a className={styles.cabinetLink} href="/dispatches/">Read the notes ↗</a>
       </section>
 
       <section className={styles.section} id="press"><div className={styles.kicker}>Press office / editorial enquiries</div><h2>Press.</h2><div className={styles.pressPreview}><a href="/press/"><small>01 / THE PRACTICE</small><strong>What happens when we stop asking AI for more answers?</strong><span>Story angle ↗</span></a><a href="/press/"><small>02 / THE PERSON</small><strong>From advertising to instruments for human judgment.</strong><span>Founder profile ↗</span></a><a href="/press/"><small>03 / THE EXPERIMENT</small><strong>Meet Savannah. An AI colleague in development.</strong><span>Story angle ↗</span></a></div><p>Editorial story ideas and press materials, not published coverage.</p><a className={styles.cabinetLink} href="/press/">Explore the press office ↗</a></section>
