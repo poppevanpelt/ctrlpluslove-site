@@ -423,3 +423,8 @@
 @keyframes editorialBall{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
 @keyframes editorialPilot{0%,100%{opacity:.55}50%{opacity:1}}
 @media(prefers-reduced-motion:no-preference){.pedestal img{animation:editorialBall 5s ease-in-out infinite}.instrumentPilot{animation:editorialPilot 2.8s ease-in-out infinite}.heroTry span{transition:transform .2s ease}.heroTry:hover span{transform:translate(3px,3px)}}
+
+/* Client-first service panels: override precision-edition neutral background. */
+.page .stage.observe{background:#b8d7e7}.page .stage.analyse{background:#f2ca77}.page .stage.accelerate{background:#ef9e86}
+.page .stage.observe:is(:hover,:focus-visible){background:#a9cddd}.page .stage.analyse:is(:hover,:focus-visible){background:#edbd62}.page .stage.accelerate:is(:hover,:focus-visible){background:#e99077}
+.page .stage p{font-size:clamp(19px,2vw,26px);font-weight:650;line-height:1.22}.page .stage small{font-size:15px;line-height:1.45;color:#292721}.page .stagePrice{margin-top:auto}
