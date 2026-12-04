@@ -3,6 +3,7 @@
 import { applySavannahClientAvailability, HOLY_FOOLS_SAVANNAH_PAUSED, isHolyFoolsPath } from "./savannah-client-availability";
 import { SavannahPaused } from "./SavannahPaused";
 import Vapi from "@vapi-ai/web";
+import { SAVANNAH_PRESENCE_POSTER } from "./savannah-portrait";
 import { SavannahPerformance } from "./SavannahPerformance";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -22,7 +23,6 @@ import {
   type SavannahFieldNote,
 } from "./savannah-field-notes";
 
-const SAVANNAH_AVATAR = "/savannah-avatar.jpg?v=20261002-4";
 // Host redeploy trigger: Savannah voice lifecycle fix - 2026-10-07
 
 const SAVANNAH_BRIEFING = applySavannahClientAvailability(BASE_SAVANNAH_BRIEFING);
@@ -863,7 +863,7 @@ Text delivery: this visitor is typing. Reply as Savannah in short, natural writt
           background:"#151515",color:"#f5f1e7",padding:"9px 15px 9px 9px",
           borderRadius:32,textDecoration:"none",fontSize:13,fontWeight:700,
           boxShadow:"0 8px 28px rgba(0,0,0,.22)"}}>
-        <img src={SAVANNAH_AVATAR} onError={(event) => { const img = event.currentTarget; img.style.visibility = "hidden"; }} alt="" style={{width:34,height:34,borderRadius:"50%",objectFit:"cover"}} />
+        <img src={SAVANNAH_PRESENCE_POSTER} onError={(event) => { const img = event.currentTarget; img.style.visibility = "hidden"; }} alt="" style={{width:34,height:34,borderRadius:"50%",objectFit:"cover"}} />
         Talk to Savannah <span aria-hidden="true">↗</span>
       </a>
     );
@@ -903,7 +903,7 @@ Text delivery: this visitor is typing. Reply as Savannah in short, natural writt
           boxShadow: "0 12px 30px rgba(0,0,0,.14)",
         }}
       >
-        <img src={SAVANNAH_AVATAR} onError={(event) => { const img = event.currentTarget; img.style.visibility = "hidden"; }} alt="" style={{width:28,height:28,objectFit:"cover",borderRadius:"50%",verticalAlign:"middle",marginRight:9}} />
+        <img src={SAVANNAH_PRESENCE_POSTER} onError={(event) => { const img = event.currentTarget; img.style.visibility = "hidden"; }} alt="" style={{width:28,height:28,objectFit:"cover",borderRadius:"50%",verticalAlign:"middle",marginRight:9}} />
         Savannah · Talk / Type
       </button>
     );
@@ -988,7 +988,7 @@ Text delivery: this visitor is typing. Reply as Savannah in short, natural writt
         >
           <img
             className="savannah-live-face"
-            src={SAVANNAH_AVATAR}
+            src={SAVANNAH_PRESENCE_POSTER}
             alt="Savannah"
             onError={(event) => {
               const img = event.currentTarget;
@@ -1015,7 +1015,7 @@ Text delivery: this visitor is typing. Reply as Savannah in short, natural writt
             <>
               <img
                 className="savannah-live-mouth"
-                src={SAVANNAH_AVATAR}
+                src={SAVANNAH_PRESENCE_POSTER}
                 alt=""
                 aria-hidden="true"
                 width={176}

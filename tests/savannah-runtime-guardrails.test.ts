@@ -54,9 +54,9 @@ test("Savannah page lock cleanup removes every global lock class", () => {
   assert.deepEqual(removed, [...SAVANNAH_PAGE_LOCK_CLASSES]);
 });
 
-test("Savannah credit guards stay deliberately short", () => {
+test("Savannah credit guards enforce the voice cap and inactivity limits", () => {
   assert.equal(SAVANNAH_TEXT_BURST_TIMEOUT_MS, 45_000);
-  assert.equal(SAVANNAH_VOICE_MAX_DURATION_MS, 300_000);
+  assert.equal(SAVANNAH_VOICE_MAX_DURATION_MS, 600_000);
   assert.equal(SAVANNAH_HIDDEN_TAB_GRACE_MS, 30_000);
   assert.ok(SAVANNAH_TEXT_BURST_TIMEOUT_MS < SAVANNAH_VOICE_MAX_DURATION_MS);
 });

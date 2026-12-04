@@ -2,7 +2,7 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type CSSProperties } from "react";
 
-const PRESENCE = "/savannah-presence/savannah-motion.mp4";
+import { SAVANNAH_PRESENCE_VIDEO } from "./savannah-portrait";
 const SOURCE = "https://d8j0ntlcm91z4.cloudfront.net/user_3KNACbddGNvgqJBvAUAT5DoeYO3/hf_20261010_195143_7a75e120-da0a-4031-adc6-6ff467062f1c.mp4";
 export type SavannahPerformanceHandle = { greet: () => Promise<boolean>; stop: () => void };
 type Props = { phase: "waiting" | "listening" | "thinking" | "speaking"; onGreetingChange?: (active: boolean) => void };
@@ -117,7 +117,7 @@ export const SavannahPerformance = forwardRef<SavannahPerformanceHandle, Props>(
     void player.play().then(() => { setMotionBlocked(false); nextMove.current = 0; }).catch(() => setMotionBlocked(true));
   }
   return <>
-    {!presenceFailed && <video ref={presence} src={PRESENCE} muted autoPlay playsInline preload="auto" aria-label="Savannah" onLoadedData={() => setPresenceReady(true)} onCanPlay={() => setPresenceReady(true)} onError={() => setPresenceFailed(true)} style={{ ...style, opacity: presenceReady ? 1 : 0 }} />}
+    {!presenceFailed && <video ref={presence} src={SAVANNAH_PRESENCE_VIDEO} muted autoPlay playsInline preload="auto" aria-label="Savannah" onLoadedData={() => setPresenceReady(true)} onCanPlay={() => setPresenceReady(true)} onError={() => setPresenceFailed(true)} style={{ ...style, opacity: presenceReady ? 1 : 0 }} />}
     {!failed && <video ref={video} src={SOURCE} muted playsInline preload="auto" aria-label="Savannah greeting" onLoadedData={() => { if (!greeting.current && video.current) video.current.currentTime = 3.92; setReady(true); }} onEnded={() => stop(true)} onError={() => { stop(); setFailed(true); }} style={{ ...style, zIndex: 4, opacity: ready && (greetingVisible || !presenceReady || presenceFailed) ? 1 : 0, transition: "opacity 180ms ease" }} />}
     {(motionBlocked || reducedMotion) && <button type="button" onClick={event => { event.stopPropagation(); startMovement(); }} style={{ position: "absolute", bottom: 12, left: 12, zIndex: 6, border: "1px solid #ffffff66", borderRadius: 20, padding: "8px 12px", background: "#272421cc", color: "white", cursor: "pointer", fontSize: 12 }}>Start movement</button>}
   </>;

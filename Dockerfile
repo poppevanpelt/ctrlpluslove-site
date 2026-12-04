@@ -6,6 +6,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
+ARG NEXT_PUBLIC_CONTACT_BUSINESS_NUMBER
 RUN npm run build
 
 ENV NODE_ENV=production

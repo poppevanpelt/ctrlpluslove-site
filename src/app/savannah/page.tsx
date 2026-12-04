@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { SavannahPerformance, type SavannahPerformanceHandle } from "../SavannahPerformance";
 import { primeSavannahAudio, resumeSavannahAudio, speakSavannahLocally, speakSavannahNeurally, stopSavannahLocalVoice } from "../savannah-local-voice";
+import { SAVANNAH_PRESENCE_POSTER } from "../savannah-portrait";
 import { selectSavannahOutfit, savannahOutfitAssetsReady, savannahPortraitPath, SAVANNAH_CANONICAL_FRAMES } from "../savannah-wardrobe";
 
 import MeetingListener from "./MeetingListener";
@@ -424,6 +425,7 @@ Status: UNSENT · no delivery channel connected.`;
     return () => window.clearTimeout(timer);
   }, [pending]);
   const visualPresence = speaking ? "bridge" : listening ? "listening" : pending ? (thinkingLater ? "thinking-2" : "thinking-1") : reaction ? "reaction" : "waiting";
+  const showArrivalPortrait = !started && visualPresence === "waiting";
 
   return (
     <main id="main-content" className="savannah-shell" data-savannah-outfit={outfit}>
@@ -472,8 +474,8 @@ Status: UNSENT · no delivery channel connected.`;
       <style>{`\n        .savannah-portrait > .savannah-speech-mouth { display:none !important; }\n      `}</style>
       <div className={"savannah-portrait" + (presenceAssetsReady ? " has-presence-assets" : "") + (speaking ? " is-speaking" : (listening || meetingActive) ? " is-listening" : pending ? " is-thinking" : " is-waiting")}>
         <button type="button" className="savannah-face-tap" onClick={() => void tapSavannah()} aria-label={needsPlayback ? "Hear Savannah" : meetingActive ? "Meeting listening active" : listening ? "Finish recording" : "Speak to Savannah"} />
-        <img className="savannah-original-avatar" src="/savannah-presence/waiting.webp" alt="Savannah" fetchPriority="high" />
-        {presenceAssetsReady && SAVANNAH_CANONICAL_FRAMES.map(state => <img key={`${outfitAssetsReady ? outfit : "canonical"}-${state}`} src={savannahPortraitPath(outfit, state, outfitAssetsReady)} className={"savannah-state-frame" + (visualPresence === state ? " is-active" : "")} alt="" aria-hidden="true" />)}
+        <img className="savannah-original-avatar" src={showArrivalPortrait ? SAVANNAH_PRESENCE_POSTER : "/savannah-presence/waiting.webp"} alt="Savannah" fetchPriority="high" />
+        {presenceAssetsReady && SAVANNAH_CANONICAL_FRAMES.map(state => <img key={`${outfitAssetsReady ? outfit : "canonical"}-${state}`} src={savannahPortraitPath(outfit, state, outfitAssetsReady)} className={"savannah-state-frame" + (!showArrivalPortrait && visualPresence === state ? " is-active" : "")} alt="" aria-hidden="true" />)}
         {!presenceAssetsReady && speaking && (
           <img
             src="/savannah-avatar.jpg"

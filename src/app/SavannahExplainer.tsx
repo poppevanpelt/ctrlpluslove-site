@@ -18,7 +18,7 @@ export default function SavannahExplainer() {
         </div>
         <div className={styles.savannahExplainerAction}>
           <p>The experiment: how much of your working life can an AI colleague give back?</p>
-          <ContactChoice />
+          <ContactChoice standaloneSavannah />
         </div>
       </div>
     </section>
