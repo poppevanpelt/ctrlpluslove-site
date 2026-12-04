@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { SAVANNAH_PRESENCE_POSTER, SAVANNAH_PRESENCE_VIDEO } from "./savannah-portrait";
+import { SAVANNAH_CALM_PRESENCE, SAVANNAH_PRESENCE_POSTER, SAVANNAH_PRESENCE_VIDEO } from "./savannah-portrait";
 import styles from "./xray-follow-through.module.css";
 
 export default function ContactChoice({ standaloneSavannah = false }: { standaloneSavannah?: boolean }) {
@@ -45,7 +45,7 @@ export default function ContactChoice({ standaloneSavannah = false }: { standalo
           <video
             ref={portrait}
             className={styles.contactPortraitVideo}
-            src={`${SAVANNAH_PRESENCE_VIDEO}#t=0,4.5`}
+            src={`${SAVANNAH_PRESENCE_VIDEO}#t=${SAVANNAH_CALM_PRESENCE.join(",")}`}
             poster={SAVANNAH_PRESENCE_POSTER}
             preload="none"
             muted

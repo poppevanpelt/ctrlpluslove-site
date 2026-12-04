@@ -27,9 +27,10 @@
 .contactPortraitFrame{position:relative;overflow:hidden;aspect-ratio:4/3;margin-bottom:16px;background:#d8d0c1}
 .contactPortraitFrame .contactPortrait{height:100%;margin:0}
 .contactPortraitVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;pointer-events:none}
-.contactPortraitDrift{animation:contactPortraitDrift 12s ease-in-out infinite alternate;transform-origin:50% 35%}
-@keyframes contactPortraitDrift{from{transform:scale(1)}to{transform:scale(1.035)}}
+.contactPortraitDrift{animation:contactPortraitDrift 7s ease-in-out infinite alternate;transform-origin:50% 35%}
+@keyframes contactPortraitDrift{from{transform:scale(1)}to{transform:scale(1.055)}}
 .contactActions{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
-.contactActions .action{flex:1 1 140px;text-align:center;transition:background-color .18s ease,color .18s ease}
+.contactActions .action{flex:1 1 140px;text-align:center;transition:background-color .18s ease,color .18s ease,transform .18s ease}
+@media(prefers-reduced-motion:no-preference){.contactActions .action:is(:hover,:focus-visible){transform:translateY(-2px)}.contactActions .action:active{transform:translateY(0)}}
 @media(max-width:700px){.contactActions .action{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.contactPortraitVideo{visibility:hidden}.contactPortraitDrift{animation:none}.contactActions .action{transition:none}}

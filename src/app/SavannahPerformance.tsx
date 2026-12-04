@@ -2,14 +2,14 @@
 
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type CSSProperties } from "react";
 
-import { SAVANNAH_PRESENCE_VIDEO } from "./savannah-portrait";
+import { SAVANNAH_CALM_PRESENCE, SAVANNAH_PRESENCE_POSTER, SAVANNAH_PRESENCE_VIDEO } from "./savannah-portrait";
 const SOURCE = "https://d8j0ntlcm91z4.cloudfront.net/user_3KNACbddGNvgqJBvAUAT5DoeYO3/hf_20261010_195143_7a75e120-da0a-4031-adc6-6ff467062f1c.mp4";
 export type SavannahPerformanceHandle = { greet: () => Promise<boolean>; stop: () => void };
 type Props = { phase: "waiting" | "listening" | "thinking" | "speaking"; onGreetingChange?: (active: boolean) => void };
 
 // Reuse the silent performance for presence. The recorded greeting keeps its
 // own audio; fresh voice replies never borrow recorded talking mouth movements.
-// Stop at 6s, before the silent source starts opening her mouth.
+// Use the same quiet beat as the contact portrait, before she starts speaking.
 export const SavannahPerformance = forwardRef<SavannahPerformanceHandle, Props>(function SavannahPerformance({ phase, onGreetingChange }, ref) {
   const video = useRef<HTMLVideoElement>(null);
   const presence = useRef<HTMLVideoElement>(null);
@@ -69,15 +69,14 @@ export const SavannahPerformance = forwardRef<SavannahPerformanceHandle, Props>(
     let frame = 0;
     let playing = false;
     let pendingPlay = false;
-    let cursor = 0;
-    const windows = presenceFailed ? [[3.92, 4.92]] : [[0, 1.95], [1.95, 3.9], [3.9, 6]];
+    const [startTime, endTime] = presenceFailed ? [3.92, 4.92] : SAVANNAH_CALM_PRESENCE;
     const schedule = () => {
       const active = latestPhase.current === "listening" || latestPhase.current === "thinking";
       nextMove.current = performance.now() + (active ? 700 : 2400) + Math.random() * (active ? 1200 : 2800);
     };
     // Start only once media is ready. State changes don't seek mid-gesture.
     player.muted = true;
-    if (!greeting.current) player.currentTime = windows[0][0];
+    if (!greeting.current) player.currentTime = startTime;
     nextMove.current = 0;
     const tick = () => {
       if (document.hidden || (preference.matches && !manualMotion.current) || greeting.current) {
@@ -89,11 +88,9 @@ export const SavannahPerformance = forwardRef<SavannahPerformanceHandle, Props>(
         playing = false;
         schedule();
       } else if (!playing && !pendingPlay && performance.now() >= nextMove.current) {
-        const window = windows[cursor % windows.length];
-        cursor += 1;
         player.muted = true;
-        player.currentTime = window[0];
-        end.current = window[1];
+        player.currentTime = startTime;
+        end.current = endTime;
         pendingPlay = true;
         void player.play().then(() => { if (!cancelled) { pendingPlay = false; playing = true; setMotionBlocked(false); } }).catch(() => { if (!cancelled) { pendingPlay = false; playing = false; setMotionBlocked(true); schedule(); } });
       }
@@ -117,7 +114,7 @@ export const SavannahPerformance = forwardRef<SavannahPerformanceHandle, Props>(
     void player.play().then(() => { setMotionBlocked(false); nextMove.current = 0; }).catch(() => setMotionBlocked(true));
   }
   return <>
-    {!presenceFailed && <video ref={presence} src={SAVANNAH_PRESENCE_VIDEO} muted autoPlay playsInline preload="auto" aria-label="Savannah" onLoadedData={() => setPresenceReady(true)} onCanPlay={() => setPresenceReady(true)} onError={() => setPresenceFailed(true)} style={{ ...style, opacity: presenceReady ? 1 : 0 }} />}
+    {!presenceFailed && <video ref={presence} src={SAVANNAH_PRESENCE_VIDEO} muted playsInline preload="auto" poster={SAVANNAH_PRESENCE_POSTER} aria-label="Savannah" onLoadedData={event => { event.currentTarget.currentTime = SAVANNAH_CALM_PRESENCE[0]; }} onSeeked={() => setPresenceReady(true)} onError={() => setPresenceFailed(true)} style={{ ...style, opacity: presenceReady ? 1 : 0 }} />}
     {!failed && <video ref={video} src={SOURCE} muted playsInline preload="auto" aria-label="Savannah greeting" onLoadedData={() => { if (!greeting.current && video.current) video.current.currentTime = 3.92; setReady(true); }} onEnded={() => stop(true)} onError={() => { stop(); setFailed(true); }} style={{ ...style, zIndex: 4, opacity: ready && (greetingVisible || !presenceReady || presenceFailed) ? 1 : 0, transition: "opacity 180ms ease" }} />}
     {(motionBlocked || reducedMotion) && <button type="button" onClick={event => { event.stopPropagation(); startMovement(); }} style={{ position: "absolute", bottom: 12, left: 12, zIndex: 6, border: "1px solid #ffffff66", borderRadius: 20, padding: "8px 12px", background: "#272421cc", color: "white", cursor: "pointer", fontSize: 12 }}>Start movement</button>}
   </>;
