@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SAVANNAH_CALM_PRESENCE, SAVANNAH_PRESENCE_POSTER, SAVANNAH_PRESENCE_VIDEO } from "./savannah-portrait";
 import styles from "./xray-follow-through.module.css";
 
 export default function ContactChoice({ standaloneSavannah = false }: { standaloneSavannah?: boolean }) {
   const portrait = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const player = portrait.current;
@@ -45,6 +46,10 @@ export default function ContactChoice({ standaloneSavannah = false }: { standalo
           <video
             ref={portrait}
             className={styles.contactPortraitVideo}
+            style={{ opacity: playing ? 1 : 0, transition: "opacity 220ms ease" }}
+            onPlaying={() => setPlaying(true)}
+            onEnded={() => setPlaying(false)}
+            onError={() => setPlaying(false)}
             src={`${SAVANNAH_PRESENCE_VIDEO}#t=${SAVANNAH_CALM_PRESENCE.join(",")}`}
             poster={SAVANNAH_PRESENCE_POSTER}
             preload="none"
