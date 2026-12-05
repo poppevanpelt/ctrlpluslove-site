@@ -229,9 +229,9 @@ export default function Home() {
       </section>
 
       <section className={styles.section} id="cases">
-        <div className={styles.kicker}>Field work</div>
-        <h2>The instruments have left the lab.</h2>
-        <div className={styles.instrumentInvite} aria-label="Clients"><strong>GOOD COMPANY.</strong><ul style={{display:"flex",flexWrap:"wrap",gap:"0.5rem 1.5rem",listStyle:"none",padding:0,margin:"0.75rem 0",fontSize:"clamp(1.25rem, 2.5vw, 2rem)",fontWeight:700}}>{([["Comfora","https://comfora.nl/"],["BridgeFund","https://www.bridgefund.nl/"],["Holy Fools","https://holyfools.nl/"],["SIRE","https://sire.nl/"],["Luther Museum","https://luthermuseum.nl/"],["Suki",""],["Impala","https://www.impalastudios.com/"]] as const).map(([client,url]) => <li key={client}>{url ? <a href={url} target="_blank" rel="noopener noreferrer" style={{textDecoration:"underline",textUnderlineOffset:4}}>{client} ↗</a> : client}</li>)}</ul><em>More to come.</em></div>
+        <div className={styles.kicker}>In practice</div>
+        <h2>Out in the real world.</h2>
+        <div className={styles.instrumentInvite} aria-label="Clients"><strong>GOOD COMPANY.</strong><ul style={{display:"flex",flexWrap:"wrap",gap:"0.5rem 1.5rem",listStyle:"none",padding:0,margin:"0.75rem 0",fontSize:"clamp(1.25rem, 2.5vw, 2rem)",fontWeight:700}}>{([["Comfora","https://comfora.nl/"],["BridgeFund","https://www.bridgefund.nl/"],["Holy Fools","https://holyfools.nl/"],["SIRE","https://sire.nl/"],["Luther Museum","https://luthermuseum.nl/"],["Impala","https://www.impalastudios.com/"]] as const).map(([client,url]) => <li key={client}>{url ? <a href={url} target="_blank" rel="noopener noreferrer" style={{textDecoration:"underline",textUnderlineOffset:4}}>{client} ↗</a> : client}</li>)}</ul><em>More to come.</em></div>
         <div className={styles.cases}>
           <article className={styles.caseHero}>
             <div className={styles.caseCopy}>
@@ -260,7 +260,7 @@ export default function Home() {
             </article>
             <article className={styles.caseSmall}>
               <span className={styles.num}>03 / FITZROY / COLLABORATION</span>
-              <h3>The steel ball left the lab.</h3>
+              <h3>An object became an invitation.</h3>
               <p><b>Fitzroy’s Mischa used the steel-ball language to invite ctrl+love into a collaboration.</b></p>
               <p>The relationship was already there. <b>Then the object crossed over too.</b></p>
               <strong className={styles.impact}>Adoption, not applause.</strong>
