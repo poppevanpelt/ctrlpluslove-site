@@ -439,3 +439,12 @@
   }
 }
 @keyframes aboutPortraitArrival{from{transform:scale(1.06)}to{transform:scale(1)}}
+
+/* Holy Fools: public-facing instrument showcase, not a link into the private workbench. */
+.holyShowcase{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.holyTool{display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid var(--ink);color:#171717}
+.holyToolIndex{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.06em}
+.holyToolIndex span:last-child{font-size:24px;line-height:1}
+.holyTool h4{font-size:clamp(16px,2vw,24px);line-height:1.04;letter-spacing:-.025em;margin:12px 0 6px;overflow-wrap:anywhere}
+.holyTool p{font-size:14px;line-height:1.4;margin:0}
+@media(max-width:420px){.holyShowcase{grid-template-columns:minmax(0,1fr)}}
