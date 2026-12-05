@@ -448,3 +448,16 @@
 .holyTool h4{font-size:clamp(16px,2vw,24px);line-height:1.04;letter-spacing:-.025em;margin:12px 0 6px;overflow-wrap:anywhere}
 .holyTool p{font-size:14px;line-height:1.4;margin:0}
 @media(max-width:420px){.holyShowcase{grid-template-columns:minmax(0,1fr)}}
+
+/* Mobile finishing: motion visible without hover; preserve reduced-motion preferences. */
+@keyframes closingBallRoll{0%,100%{transform:translateX(0) rotate(0)}45%,55%{transform:translateX(-22px) rotate(-12deg)}}
+@keyframes instrumentPresence{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes instrumentLightSweep{0%,18%{background-position:150% 0}72%,100%{background-position:-100% 0}}
+@media(prefers-reduced-motion:no-preference){
+ .finalBall{animation:closingBallRoll 5.5s ease-in-out infinite}
+ .page .instrumentVisual img{animation:instrumentPresence 5s ease-in-out infinite}
+ .page .instrument:nth-child(3n+2) .instrumentVisual img{animation-delay:-1.6s}
+ .page .instrument:nth-child(3n) .instrumentVisual img{animation-delay:-3.2s}
+ .instrumentVisual.photographicInstrument:after{background:linear-gradient(115deg,transparent 35%,#ffffff38 49%,transparent 63%);background-size:250% 100%;animation:instrumentLightSweep 6s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.finalBall,.page .instrumentVisual img,.instrumentVisual.photographicInstrument:after{animation:none!important}}
