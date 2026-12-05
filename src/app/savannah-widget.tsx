@@ -857,14 +857,14 @@ Text delivery: this visitor is typing. Reply as Savannah in short, natural writt
     // the canonical mic, text and spoken-reply lifecycle.
     if (introActive) return null;
     return (
-      <a href="/savannah" aria-label="Talk to Savannah"
+      <a href="/savannah" aria-label="Talk to Savannah" className="savannah-home-launcher"
         style={{position:"fixed",right:14,bottom:"max(16px, env(safe-area-inset-bottom))",
           zIndex:2147483001,display:"flex",alignItems:"center",gap:10,
           background:"#151515",color:"#f5f1e7",padding:"9px 15px 9px 9px",
           borderRadius:32,textDecoration:"none",fontSize:13,fontWeight:700,
           boxShadow:"0 8px 28px rgba(0,0,0,.22)"}}>
         <img src={SAVANNAH_PRESENCE_POSTER} onError={(event) => { const img = event.currentTarget; img.style.visibility = "hidden"; }} alt="" style={{width:34,height:34,borderRadius:"50%",objectFit:"cover"}} />
-        Talk to Savannah <span aria-hidden="true">↗</span>
+        <span className="savannah-home-launcher-label">Talk to Savannah</span> <span className="savannah-home-launcher-arrow" aria-hidden="true">↗</span>
       </a>
     );
   }
