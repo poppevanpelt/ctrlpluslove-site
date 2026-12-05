@@ -253,9 +253,23 @@ export default function Home() {
           <div className={styles.casePair}>
             <article className={styles.caseSmall} style={{background:"#ef9e86"}}>
               <span className={styles.num}>02 / HOLY FOOLS / CREATIVE TECHNOLOGY</span>
-              <h3>Technology in the hands of storytellers.</h3>
-              <p>Creative production is not just about finding faster ways to make things. It is also about asking better questions before making them.</p>
-              <p>Holy Fools explores the intersection of storytelling, AI and VFX through its in-house Holy Tools studio.</p>
+              <h3>We didn’t make a campaign for Holy Fools. We made a creative capability.</h3>
+              <p><b>Ten instruments. One production company. A different way of working.</b></p>
+              <div className={styles.holyShowcase} aria-label="Four featured Holy Fools instruments">
+                {([
+                  ["01","DIRECTOR SEARCH","Find the person you didn’t know you were looking for.","#ef9e86","◎"],
+                  ["02","HOLY DRIPPER","One interesting thing in. A month of useful trouble out.","#e4d6a4","⋮"],
+                  ["03","HOLY SHIT!","A radar for cultural absurdities worth turning into work.","#d0d9e7","◉"],
+                  ["04","WRONG DEPARTMENT™","Ask the wrong people. Discover unexpected creative possibilities.","#c6d6bd","↗"]
+                ] as const).map(([number,name,description,color,symbol]) => (
+                  <div className={styles.holyTool} key={name} style={{background:color}}>
+                    <span className={styles.holyToolIndex}><span>{number} / HOLY TOOLS</span><span aria-hidden="true">{symbol}</span></span>
+                    <h4>{name}</h4>
+                    <p>{description}</p>
+                  </div>
+                ))}
+              </div>
+              <p>People direct. Machines generate. Four examples from a toolkit built with Holy Fools.</p>
               <a className={styles.cabinetLink} href="https://holyfools.nl/holy-tools/" target="_blank" rel="noopener noreferrer">Explore Holy Tools ↗</a>
             </article>
             <article className={styles.caseSmall}>
