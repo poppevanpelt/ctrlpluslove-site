@@ -16103,3 +16103,10 @@ vapi-widget {
     width: 100%;
   }
 }
+
+/* Compact home launcher on touch-sized screens. Preserve a 48px tap target and accessible name. */
+@media (max-width: 650px) {
+  .savannah-home-launcher { width:48px !important; height:48px !important; padding:5px !important; box-sizing:border-box; justify-content:center; gap:0 !important; right:10px !important; bottom:max(10px, env(safe-area-inset-bottom)) !important; }
+  .savannah-home-launcher img { width:38px !important; height:38px !important; }
+  .savannah-home-launcher-label,.savannah-home-launcher-arrow { display:none; }
+}
