@@ -229,9 +229,9 @@ export default function Home() {
       </section>
 
       <section className={styles.section} id="cases">
-        <div className={styles.kicker}>Field work</div>
-        <h2>The instruments have left the lab.</h2>
-        <div className={styles.instrumentInvite} aria-label="Clients"><strong>GOOD COMPANY.</strong><ul style={{display:"flex",flexWrap:"wrap",gap:"0.5rem 1.5rem",listStyle:"none",padding:0,margin:"0.75rem 0",fontSize:"clamp(1.25rem, 2.5vw, 2rem)",fontWeight:700}}>{([["Comfora","https://comfora.nl/"],["BridgeFund","https://www.bridgefund.nl/"],["Holy Fools","https://holyfools.nl/"],["SIRE","https://sire.nl/"],["Luther Museum","https://luthermuseum.nl/"],["Suki",""],["Impala","https://www.impalastudios.com/"]] as const).map(([client,url]) => <li key={client}>{url ? <a href={url} target="_blank" rel="noopener noreferrer" style={{textDecoration:"underline",textUnderlineOffset:4}}>{client} ↗</a> : client}</li>)}</ul><em>More to come.</em></div>
+        <div className={styles.kicker}>In practice</div>
+        <h2>Out in the real world.</h2>
+        <div className={styles.instrumentInvite} aria-label="Clients"><strong>GOOD COMPANY.</strong><ul style={{display:"flex",flexWrap:"wrap",gap:"0.5rem 1.5rem",listStyle:"none",padding:0,margin:"0.75rem 0",fontSize:"clamp(1.25rem, 2.5vw, 2rem)",fontWeight:700}}>{([["Comfora","https://comfora.nl/"],["BridgeFund","https://www.bridgefund.nl/"],["Holy Fools","https://holyfools.nl/"],["SIRE","https://sire.nl/"],["Luther Museum","https://luthermuseum.nl/"],["Impala","https://www.impalastudios.com/"]] as const).map(([client,url]) => <li key={client}>{url ? <a href={url} target="_blank" rel="noopener noreferrer" style={{textDecoration:"underline",textUnderlineOffset:4}}>{client} ↗</a> : client}</li>)}</ul><em>More to come.</em></div>
         <div className={styles.cases}>
           <article className={styles.caseHero}>
             <div className={styles.caseCopy}>
@@ -253,14 +253,28 @@ export default function Home() {
           <div className={styles.casePair}>
             <article className={styles.caseSmall} style={{background:"#ef9e86"}}>
               <span className={styles.num}>02 / HOLY FOOLS / CREATIVE TECHNOLOGY</span>
-              <h3>Technology in the hands of storytellers.</h3>
-              <p>Creative production is not just about finding faster ways to make things. It is also about asking better questions before making them.</p>
-              <p>Holy Fools explores the intersection of storytelling, AI and VFX through its in-house Holy Tools studio.</p>
+              <h3>We didn’t make a campaign for Holy Fools. We made tools for making campaigns.</h3>
+              <p><b>Ten instruments. One production company. A different way of working.</b></p>
+              <div className={styles.holyShowcase} aria-label="Four featured Holy Fools instruments">
+                {([
+                  ["01","DIRECTOR SEARCH","Find the person you didn’t know you were looking for.","#ef9e86","◎"],
+                  ["02","HOLY DRIPPER","One interesting thing in. A month of useful trouble out.","#e4d6a4","⋮"],
+                  ["03","HOLY SHIT!","A radar for cultural absurdities worth turning into work.","#d0d9e7","◉"],
+                  ["04","WRONG DEPARTMENT™","Ask the wrong people. Discover unexpected creative possibilities.","#c6d6bd","↗"]
+                ] as const).map(([number,name,description,color,symbol]) => (
+                  <div className={styles.holyTool} key={name} style={{background:color}}>
+                    <span className={styles.holyToolIndex}><span>{number} / HOLY TOOLS</span><span aria-hidden="true">{symbol}</span></span>
+                    <h4>{name}</h4>
+                    <p>{description}</p>
+                  </div>
+                ))}
+              </div>
+              <p>People direct. Machines generate. Four examples from a toolkit built with Holy Fools.</p>
               <a className={styles.cabinetLink} href="https://holyfools.nl/holy-tools/" target="_blank" rel="noopener noreferrer">Explore Holy Tools ↗</a>
             </article>
             <article className={styles.caseSmall}>
               <span className={styles.num}>03 / FITZROY / COLLABORATION</span>
-              <h3>The steel ball left the lab.</h3>
+              <h3>An object became an invitation.</h3>
               <p><b>Fitzroy’s Mischa used the steel-ball language to invite ctrl+love into a collaboration.</b></p>
               <p>The relationship was already there. <b>Then the object crossed over too.</b></p>
               <strong className={styles.impact}>Adoption, not applause.</strong>
