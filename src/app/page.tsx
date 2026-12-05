@@ -253,7 +253,7 @@ export default function Home() {
           <div className={styles.casePair}>
             <article className={styles.caseSmall} style={{background:"#ef9e86"}}>
               <span className={styles.num}>02 / HOLY FOOLS / CREATIVE TECHNOLOGY</span>
-              <h3>We didn’t make a campaign for Holy Fools. We made a creative capability.</h3>
+              <h3>We didn’t make a campaign for Holy Fools. We made tools for making campaigns.</h3>
               <p><b>Ten instruments. One production company. A different way of working.</b></p>
               <div className={styles.holyShowcase} aria-label="Four featured Holy Fools instruments">
                 {([
