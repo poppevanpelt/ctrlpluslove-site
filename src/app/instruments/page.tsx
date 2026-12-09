@@ -38,7 +38,7 @@ const instruments: readonly Instrument[] = [
   { no: "014", name: "OPPOSITION SEAT", state: "WORKING", family: "TEST", line: "Pay someone to disagree.", why: "Makes dissent structural instead of depending on bravery in the room." },
   { no: "015", name: "BLIND TRIAL", state: "WORKING", family: "TEST", line: "Remove the label before judging the thing.", why: "Separates the work from status, authorship and expectation." },
   { no: "016", name: "EVIDENCE TAGGER", state: "PROTOTYPE", family: "SEE", line: "Observed is not the same as assumed.", why: "Makes the source of confidence visible: Observed / Inferred / Assumed / Tested / Proven." },
-  { no: "017", name: "MISSING SEAT", state: "PROTOTYPE", family: "SEE", line: "Who lives with the decision but is absent from it?", why: "Surfaces constituencies who inherit the consequences without shaping the choice." },
+  { no: "017", name: "THE EMPTY SEAT / MISSING SEAT", state: "PROTOTYPE", family: "SEE", line: "Who lives with the decision but is absent from it?", why: "Surfaces constituencies who inherit the consequences without shaping the choice.", href: "/empty-seat.html", action: "RUN INSTRUMENT" },
   { no: "018", name: "CONFLICT CAMERA", state: "IN DEVELOPMENT", family: "SEE", line: "Point it at the disagreement, not the people.", why: "An experimental interface for making competing forces visible in ordinary situations." },
   { no: "019", name: "DECISION IN A BOX", state: "PROTOTYPE", family: "ARTIFACT", line: "Five options enter. One imperfect object leaves.", why: "Turns an abstract decision into something that can be handled, compared and committed to." },
   { no: "020", name: "PURGE", state: "PROTOTYPE", family: "MOVE", line: "Cut the fat. Keep the organ.", why: "A subtraction instrument for seeing exactly what can be removed without damaging the thing that matters.", href: "/purge/", action: "START PURGE" },
@@ -49,6 +49,9 @@ const instruments: readonly Instrument[] = [
   { no: "025", name: "CTRL+DOSE", state: "FIELD TEST", family: "SEE", line: "The right amount of you for this particular human.", why: "Built because useful enthusiasm can still become overload when production velocity outruns someone else’s processing velocity.", href: "/dose/", action: "RUN DOSE CHECK" },
   { no: "026", name: "DECISION ACCELERATOR", state: "WORKING", family: "MOVE", line: "Puts better judgment into motion.", why: "Turns a decision into a useful next move.", href: "/decision-accelerator/", action: "RUN INSTRUMENT" },
   { no: "027", name: "TABLE OF INDECISIVE ELEMENTS", state: "PROTOTYPE", family: "TEST", line: "Explore the forces shaping a human decision.", why: "Makes competing decision forces visible.", href: "/table-of-indecisive-elements/", action: "EXPLORE TABLE" },
+  { no: "028", name: "REPUTATION PARALLAX", state: "PROTOTYPE", family: "TEST", line: "One statement. Seven audiences. Seven realities.", why: "Surfaces alternative stakeholder readings and five reputation tests before publication.", href: "/reputation-parallax.html", action: "RUN PARALLAX" },
+  { no: "029", name: "THE COUNTERVOICE", state: "PROTOTYPE", family: "TEST", line: "Challenge your favourite strategy.", why: "A human-led protocol for credible dissent and falsification.", href: "/countervoice.html", action: "RUN COUNTERVOICE" },
+  { no: "030", name: "THE FRICTION MACHINE", state: "FIELD TEST", family: "SEE", line: "Where corporate intention meets human experience.", why: "Records customer effort and remaining intention.", href: "/friction-machine.html", action: "RUN FIELD TEST" },
 ];
 
 const specimenPhotos: Record<string, string> = {
