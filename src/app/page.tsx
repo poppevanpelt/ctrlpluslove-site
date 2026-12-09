@@ -163,9 +163,9 @@ export default function Home() {
       </section>
 
       <section className={styles.section} id="instruments">
-        <div className={styles.kicker}>A few instruments inside the machine</div>
-        <h2>Pressure, not prompts.</h2>
-        <p className={styles.instrumentInvite}>Three ways in: save time, explore a decision, or notice a signal.</p><div className={styles.instrumentQuickstart}><a href="/stress-test/" data-family="analyse"><span>01 / BEFORE YOU COMMIT</span><strong>Everyone agrees on a €250,000 initiative.</strong><p>Challenge the assumptions before committing resources.</p></a><a href="/radar/" data-family="observe"><span>02 / BEFORE IT BECOMES OBVIOUS</span><strong>Your market is changing faster than your reports.</strong><p>Explore emerging signals and decide which deserve attention.</p></a><a href="/meeting-filter/" data-family="accelerate"><span>03 / BEFORE THE MEETING</span><strong>Eight people are about to spend an hour in a room.</strong><p>Test whether the meeting needs to happen at all.</p></a></div>
+        <div className={styles.kicker}>Pressure, not prompts.</div>
+        <h2>Man-made machines.</h2>
+        <p className={styles.instrumentInvite}>Born from human observations. Built to explore them. Contains traces of real life.</p><div className={styles.instrumentQuickstart}><a href="/stress-test/" data-family="analyse"><span>01 / BEFORE YOU COMMIT</span><strong>Everyone agrees on a €250,000 initiative.</strong><p>Challenge the assumptions before committing resources.</p></a><a href="/radar/" data-family="observe"><span>02 / BEFORE IT BECOMES OBVIOUS</span><strong>Your market is changing faster than your reports.</strong><p>Explore emerging signals and decide which deserve attention.</p></a><a href="/meeting-filter/" data-family="accelerate"><span>03 / BEFORE THE MEETING</span><strong>Eight people are about to spend an hour in a room.</strong><p>Test whether the meeting needs to happen at all.</p></a></div>
         <div className={styles.instruments}>
           {instruments.filter(([no]) => ["01", "02", "03", "04", "05", "06", "07", "12", "13"].includes(no)).map(([no,name,line,kind,href,action]) => (
             <a className={styles.instrument} href={href} key={no} data-family={instrumentFamilies[no]} aria-label={`${action}: ${name}`}>
@@ -181,6 +181,7 @@ export default function Home() {
             </a>
           ))}
         </div>
+        <div className={styles.instrumentInvite}><p><strong>The Empty Seat.</strong> Ever left a meeting wondering whose perspective was missing? We did. So we started exploring it. <a href="/instruments/">Explore the Missing Seat prototype ↗</a></p><p><strong>The Click-o-Meter.</strong> That inexplicable moment when everything comes together. We wanted to understand it. <a href="/click-o-meter/">Try the instrument ↗</a></p><p><strong>The Silence Machine.</strong> Ever felt that one more opinion would make things worse? So did we. Sometimes the most useful contribution is none at all.</p></div>
         <a className={styles.cabinetLink} href="/instruments/">Explore the full instrument list</a>
       </section>
 
