@@ -8,7 +8,7 @@ import { MeetingQueue } from "./meeting-queue";
 const SEGMENT_MS = 20000;
 const MAX_PENDING = 6;
 const MEETING_DRAFT_KEY = 'savannah-meeting-transcript-v1';
-type Props = { unavailable: boolean; speaking: boolean; onTranscript: (text: string) => void; onFlag: (text: string) => void; onActive: (active: boolean) => void };
+type Props = { unavailable: boolean; speaking: boolean; onTranscript: (text: string) => void; onRecall: (text: string) => void; onFlag: (text: string) => void; onActive: (active: boolean) => void };
 
 export default function MeetingListener(props: Props) {
   const callbacks = useRef(props);
@@ -24,6 +24,7 @@ export default function MeetingListener(props: Props) {
   const [wordsReady, setWordsReady] = useState(false);
   const [preview, setPreview] = useState("");
   const [consent, setConsent] = useState(false);
+  const [recallEnabled, setRecallEnabled] = useState(false);
   const [handoffStatus, setHandoffStatus] = useState("");
   const [saveStatus, setSaveStatus] = useState("Transcript not yet saved.");
   useEffect(() => {
@@ -84,6 +85,7 @@ export default function MeetingListener(props: Props) {
 
   async function start() {
     if (opening || active || finishing || control.current || props.unavailable || !consent) return;
+    callbacks.current.onRecall(""); setRecallEnabled(false); setConsent(false);
     setOpening(true);
     callbacks.current.onActive(true);
     setRetry(false);
@@ -216,6 +218,7 @@ export default function MeetingListener(props: Props) {
           if (ended && !queue.pending && valid()) { sayStatus("Meeting ended. Transcript complete."); control.current = null; setFinishing(false); callbacks.current.onActive(false); }
         };
         segment.start();
+        finalSegmentPending = true;
         boundaryTimer = window.setTimeout(() => { if (segment.state === "recording") segment.stop(); }, SEGMENT_MS);
       }
       function stop() {
@@ -277,13 +280,15 @@ export default function MeetingListener(props: Props) {
     <div><button type="button" onClick={() => active ? control.current?.stop() : void start()} disabled={opening || (!active && (props.unavailable || finishing || !consent))}>{opening ? "OPENING…" : active ? "END MEETING & SAVE" : finishing ? "SAVING…" : "START MEETING"}</button>
       {retry && <button type="button" onClick={() => control.current?.retry()}>RETRY CONNECTION</button>}
       {wordsReady && <button type="button" onClick={downloadTranscript}>DOWNLOAD TRANSCRIPT</button>}
+      {!active && !opening && !finishing && wordsReady && <button type="button" onClick={() => { const enable = !recallEnabled; callbacks.current.onRecall(enable ? meetingWords.current.join("\n") : ""); setRecallEnabled(enable); }}>{recallEnabled ? "REMOVE MEETING CONTEXT" : "USE MEETING IN CHAT"}</button>}
       {!opening && !active && !finishing && wordsReady && <button type="button" onClick={performAutopsy}>PERFORM AUTOPSY ↗</button>}
       {!opening && !active && !finishing && wordsReady && <button type="button" onClick={() => {
         if (!window.confirm("Delete the recovered meeting transcript from this device? Download it first.")) return;
-        meetingWords.current = []; setWordsReady(false); setPreview("");
+        meetingWords.current = []; setWordsReady(false); setPreview(""); callbacks.current.onRecall(""); setRecallEnabled(false);
         window.localStorage.removeItem(MEETING_DRAFT_KEY);
         setSaveStatus("Previous transcript cleared.");
       }}>CLEAR TRANSCRIPT</button>}</div>
+    {recallEnabled && <p role="status">Recent transcript excerpt will be sent with your next chat requests. Remove context to stop.</p>}
     {handoffStatus && <p role="status">{handoffStatus}</p>}
     <p role="status">{status}</p>
     <p role="status">{saveStatus}</p>
