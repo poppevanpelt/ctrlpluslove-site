@@ -22,6 +22,8 @@ export default function MeetingListener(props: Props) {
   const meetingId = useRef<string>("");
   const startedAt = useRef<string>("");
   const [wordsReady, setWordsReady] = useState(false);
+  const [preview, setPreview] = useState("");
+  const [consent, setConsent] = useState(false);
   const [handoffStatus, setHandoffStatus] = useState("");
   const [saveStatus, setSaveStatus] = useState("Transcript not yet saved.");
   useEffect(() => {
@@ -35,6 +37,7 @@ export default function MeetingListener(props: Props) {
       meetingId.current = data.id || "legacy";
       startedAt.current = data.startedAt || "";
       setWordsReady(words.length > 0);
+      setPreview(words.join("\n"));
       if (words.length) setSaveStatus("Recovered transcript from this device.");
     } catch { setSaveStatus("Saved transcript could not be read. Do not clear browser data."); }
   }, []);
@@ -42,7 +45,8 @@ export default function MeetingListener(props: Props) {
     try {
       window.localStorage.setItem(MEETING_DRAFT_KEY, JSON.stringify({ id: meetingId.current, startedAt: startedAt.current, words, savedAt: new Date().toISOString() }));
       setSaveStatus("Transcript saved on this device.");
-    } catch { setSaveStatus("SAVE FAILED. Download the transcript before leaving."); }
+      setPreview(words.join("\n"));
+    } catch { setSaveStatus("SAVE FAILED. Download the transcript before leaving."); setPreview(words.join("\n")); }
   }
   function downloadTranscript() {
     const blob = new Blob([meetingWords.current.join("\n")], { type: "text/plain;charset=utf-8" });
@@ -79,7 +83,7 @@ export default function MeetingListener(props: Props) {
   }
 
   async function start() {
-    if (opening || active || finishing || control.current || props.unavailable) return;
+    if (opening || active || finishing || control.current || props.unavailable || !consent) return;
     setOpening(true);
     callbacks.current.onActive(true);
     setRetry(false);
@@ -105,6 +109,7 @@ export default function MeetingListener(props: Props) {
       const recordingStream = stream;
       const audioContext = context;
       let ended = false;
+      let finalSegmentPending = false;
       let disposed = false;
       let capture: MediaRecorder | null = null;
       let interval = 0;
@@ -184,7 +189,7 @@ export default function MeetingListener(props: Props) {
         if (!valid()) return;
         setRetry(blocked);
         if (blocked) sayStatus("Connection interrupted. Audio is held on this page. Tap RETRY to continue.");
-        else if (ended && !pending) { sayStatus("Meeting ended. Transcript complete."); control.current = null; setFinishing(false); }
+        else if (ended && !pending && !finalSegmentPending) { sayStatus("Meeting ended. Transcript complete."); control.current = null; setFinishing(false); callbacks.current.onActive(false); }
         else if (!ended) sayStatus(pending > 1 ? "Listening · catching up on the transcript…" : "Meeting listening is active.");
         if (!ended && !blocked && pending < MAX_PENDING && resumeRecording) { const resume = resumeRecording; resumeRecording = null; resume(); }
       });
@@ -203,12 +208,12 @@ export default function MeetingListener(props: Props) {
         segment.onerror = () => { sayStatus("Microphone stopped unexpectedly. End the meeting and start again."); stop(); };
         segment.onstop = () => {
           window.clearTimeout(boundaryTimer);
-          const hadSpeech = speechFrames >= 5;
+          finalSegmentPending = false;
           const blob = new Blob(chunks, { type: segment.mimeType || "audio/mp4" });
           // Start listening again before waiting for transcription or judgment.
           if (!ended && valid()) beginSegment();
-          if (hadSpeech && blob.size && valid()) queue.add(blob);
-          if (ended && !queue.pending && valid()) { sayStatus("Meeting ended. Transcript complete."); control.current = null; setFinishing(false); }
+          if (blob.size && valid()) queue.add(blob);
+          if (ended && !queue.pending && valid()) { sayStatus("Meeting ended. Transcript complete."); control.current = null; setFinishing(false); callbacks.current.onActive(false); }
         };
         segment.start();
         boundaryTimer = window.setTimeout(() => { if (segment.state === "recording") segment.stop(); }, SEGMENT_MS);
@@ -219,10 +224,10 @@ export default function MeetingListener(props: Props) {
         window.clearInterval(interval); window.clearTimeout(boundaryTimer);
         document.removeEventListener("visibilitychange", onVisibility);
         void wake?.release();
-        if (capture?.state === "recording") capture.stop();
+        if (capture?.state === "recording") { finalSegmentPending = true; capture.stop(); }
         recordingStream.getTracks().forEach(t => t.stop());
         source.disconnect(); void audioContext.close();
-        if (valid()) { setActive(false); setFinishing(true); callbacks.current.onActive(false); sayStatus("Finishing the last transcript segment…"); }
+        if (valid()) { setActive(false); setFinishing(true); sayStatus("Finishing the last transcript segment…"); if (!finalSegmentPending && !queue.pending) { control.current = null; setFinishing(false); callbacks.current.onActive(false); sayStatus("Meeting ended. Transcript complete."); } }
       }
       function dispose() { disposed = true; stop(); queue.cancel(); requests.abort(); }
       control.current = { stop, dispose, retry: () => { setRetry(false); queue.retry(); } };
@@ -239,6 +244,7 @@ export default function MeetingListener(props: Props) {
       window.localStorage.setItem(MEETING_DRAFT_KEY, JSON.stringify({ id: meetingId.current, startedAt: startedAt.current, words: [] }));
       meetingWords.current = [];
       setWordsReady(false);
+      setPreview("");
       setSaveStatus("New meeting · empty transcript.");
       beginSegment();
       interval = window.setInterval(() => {
@@ -267,23 +273,27 @@ export default function MeetingListener(props: Props) {
   }
 
   return <section className="meeting-listener" aria-label="Meeting listening">
-    <div><button type="button" onClick={() => active ? control.current?.stop() : void start()} disabled={opening || (!active && (props.unavailable || finishing))}>{opening ? "OPENING…" : active ? "END MEETING" : "START MEETING"}</button>
+    {!active && !opening && !finishing && <label><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /> Everyone has agreed to transcription.</label>}
+    <div><button type="button" onClick={() => active ? control.current?.stop() : void start()} disabled={opening || (!active && (props.unavailable || finishing || !consent))}>{opening ? "OPENING…" : active ? "END MEETING & SAVE" : finishing ? "SAVING…" : "START MEETING"}</button>
       {retry && <button type="button" onClick={() => control.current?.retry()}>RETRY CONNECTION</button>}
-      {!opening && !active && !finishing && wordsReady && <button type="button" onClick={downloadTranscript}>DOWNLOAD TRANSCRIPT</button>}
+      {wordsReady && <button type="button" onClick={downloadTranscript}>DOWNLOAD TRANSCRIPT</button>}
       {!opening && !active && !finishing && wordsReady && <button type="button" onClick={performAutopsy}>PERFORM AUTOPSY ↗</button>}
       {!opening && !active && !finishing && wordsReady && <button type="button" onClick={() => {
         if (!window.confirm("Delete the recovered meeting transcript from this device? Download it first.")) return;
-        meetingWords.current = []; setWordsReady(false);
+        meetingWords.current = []; setWordsReady(false); setPreview("");
         window.localStorage.removeItem(MEETING_DRAFT_KEY);
         setSaveStatus("Previous transcript cleared.");
       }}>CLEAR TRANSCRIPT</button>}</div>
     {handoffStatus && <p role="status">{handoffStatus}</p>}
     <p role="status">{status}</p>
     <p role="status">{saveStatus}</p>
+    {preview && <details open={active || finishing}><summary>LIVE / RECOVERED TRANSCRIPT</summary><pre aria-label="Meeting transcript">{preview}</pre></details>}
     <small>{active ? "KEEP THIS PAGE OPEN AND SCREEN AWAKE · SHE FLAGS ONLY WHEN USEFUL" : "Let everyone know Savannah is listening. Audio is sent for transcription; the transcript stays on this page."}</small>
     <style jsx>{`
       .meeting-listener { flex-shrink:0; padding:9px 14px; background:#eeeae1; border-top:1px solid #c9c2b9; color:#292521; }
-      .meeting-listener div { display:flex; gap:8px; }
+      .meeting-listener div { display:flex; flex-wrap:wrap; gap:8px; }
+      pre { white-space:pre-wrap; overflow:auto; max-height:160px; font:12px/1.5 Arial,sans-serif; }
+      label, summary { font:12px/1.5 Arial,sans-serif; }
       button { border:1px solid #5f584e; background:transparent; padding:9px 12px; font:700 10px Arial,sans-serif; letter-spacing:.09em; cursor:pointer; }
       button:disabled { opacity:.45; cursor:default; }
       p { font:12px/1.4 Arial,sans-serif; margin:6px 0 3px; }
