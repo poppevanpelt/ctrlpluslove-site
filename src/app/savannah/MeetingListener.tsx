@@ -13,6 +13,34 @@ type Props = { unavailable: boolean; speaking: boolean; onTranscript: (text: str
 export default function MeetingListener(props: Props) {
   const callbacks = useRef(props);
   useEffect(() => { callbacks.current = props; });
+  const sidecar = useRef<Window | null>(null);
+  const [sidecarStatus, setSidecarStatus] = useState("");
+  const latestCue = useRef("");
+  function renderSidecar() {
+    const w = sidecar.current;
+    if (!w || w.closed) return;
+    try {
+      const cue = w.document.getElementById("cue");
+      if (cue) cue.textContent = latestCue.current || "No intervention needed.";
+    } catch { sidecar.current = null; }
+  }
+  function openSidecar() {
+    if (sidecar.current && !sidecar.current.closed) { sidecar.current.focus(); return; }
+    const w = window.open("about:blank", "_blank", "popup,width=390,height=490");
+    if (!w) { setSidecarStatus("Allow pop-ups to open Sidecar."); return; }
+    sidecar.current = w;
+    const d = w.document;
+    d.title = "Savannah / Sidecar";
+    d.body.style.cssText = "background:#f4f1eb;color:#242321;font:16px/1.5 system-ui;padding:24px;margin:0";
+    const heading = d.createElement("h1"); heading.textContent = "SAVANNAH / SIDECAR"; heading.style.cssText = "font-size:13px;letter-spacing:.13em;border-bottom:1px solid #aaa;padding-bottom:18px";
+    const note = d.createElement("p"); note.textContent = "Silent cues · keep this window out of screen sharing"; note.style.fontSize = "12px";
+    const cue = d.createElement("p"); cue.id = "cue"; cue.style.cssText = "font-size:24px;overflow-wrap:anywhere;white-space:pre-wrap";
+    const dismiss = d.createElement("button"); dismiss.textContent = "Dismiss"; dismiss.onclick = () => { latestCue.current = ""; renderSidecar(); };
+    d.body.replaceChildren(heading,note,cue,dismiss);
+    renderSidecar();
+    setSidecarStatus("Sidecar opened. No additional microphone is used.");
+  }
+  useEffect(() => () => { sidecar.current?.close(); }, []);
   const [active, setActive] = useState(false);
   const [opening, setOpening] = useState(false);
   const [finishing, setFinishing] = useState(false);
@@ -85,6 +113,7 @@ export default function MeetingListener(props: Props) {
 
   async function start() {
     if (opening || active || finishing || control.current || props.unavailable || !consent) return;
+    latestCue.current = ""; renderSidecar();
     callbacks.current.onRecall(""); setRecallEnabled(false); setConsent(false);
     setOpening(true);
     callbacks.current.onActive(true);
@@ -156,7 +185,8 @@ export default function MeetingListener(props: Props) {
           analyzedLength = snapshot.length;
           if (typeof result.flag === "string" && result.flag.trim() && !flags.includes(result.flag)) {
             flags.push(result.flag); lastFlag = Date.now();
-            callbacks.current.onFlag(result.flag);
+            if (sidecar.current && !sidecar.current.closed) { latestCue.current = result.flag; renderSidecar(); }
+            else callbacks.current.onFlag(result.flag);
           }
         } catch { if (valid() && !ended) sayStatus("Still listening. Judgment connection will retry on the next segment."); }
       }
@@ -224,6 +254,7 @@ export default function MeetingListener(props: Props) {
       function stop() {
         if (ended) return;
         ended = true;
+        latestCue.current = "Meeting ended."; renderSidecar();
         window.clearInterval(interval); window.clearTimeout(boundaryTimer);
         document.removeEventListener("visibilitychange", onVisibility);
         void wake?.release();
@@ -278,6 +309,7 @@ export default function MeetingListener(props: Props) {
   return <section className="meeting-listener" aria-label="Meeting listening">
     {!active && !opening && !finishing && <label><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /> Everyone has agreed to transcription.</label>}
     <div><button type="button" onClick={() => active ? control.current?.stop() : void start()} disabled={opening || (!active && (props.unavailable || finishing || !consent))}>{opening ? "OPENING…" : active ? "END MEETING & SAVE" : finishing ? "SAVING…" : "START MEETING"}</button>
+      <button type="button" onClick={openSidecar}>OPEN SIDECAR ↗</button>
       {retry && <button type="button" onClick={() => control.current?.retry()}>RETRY CONNECTION</button>}
       {wordsReady && <button type="button" onClick={downloadTranscript}>DOWNLOAD TRANSCRIPT</button>}
       {!active && !opening && !finishing && wordsReady && <button type="button" onClick={() => { const enable = !recallEnabled; callbacks.current.onRecall(enable ? meetingWords.current.join("\n") : ""); setRecallEnabled(enable); }}>{recallEnabled ? "REMOVE MEETING CONTEXT" : "USE MEETING IN CHAT"}</button>}
@@ -289,6 +321,7 @@ export default function MeetingListener(props: Props) {
         setSaveStatus("Previous transcript cleared.");
       }}>CLEAR TRANSCRIPT</button>}</div>
     {recallEnabled && <p role="status">Recent transcript excerpt will be sent with your next chat requests. Remove context to stop.</p>}
+    {sidecarStatus && <p role="status">{sidecarStatus}</p>}
     {handoffStatus && <p role="status">{handoffStatus}</p>}
     <p role="status">{status}</p>
     <p role="status">{saveStatus}</p>
