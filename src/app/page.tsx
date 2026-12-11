@@ -11,7 +11,7 @@ import { homepageRoomPersonas } from "./room-personas-data";
 const stages = [
   { no:"01", verb:"OBSERVE.", name:"ctrl+live", line:"Your market is changing faster than your monthly research reports can tell you.", detail:"Notice what matters before it becomes obvious.", price:"Ongoing watch", href:"mailto:poppevanpelt@gmail.com?subject=Show%20me%20ctrl%2Blive", kind:"observe" },
   { no:"02", verb:"ANALYSE.", name:"Decision Stress-Test + Synthetic Audience Test", line:"You're about to approve a €250,000 initiative. Everyone agrees. Nobody has seriously challenged the underlying assumptions.", detail:"Before you commit, make the decision defend itself.", price:"From €4,500 · tests scoped separately", href:"/stress-test/", kind:"analyse" },
-  { no:"03", verb:"ACCELERATE.", name:"ctrl+2go", line:"Eight expensive people are about to spend an hour discussing something that might not require a meeting.", detail:"Find out before they enter the room. Then turn useful findings into a working prototype, instrument or system.", price:"A few days · the system stays", href:"/2go/", kind:"accelerate" },
+  { no:"03", verb:"ACCELERATE.", name:"Meeting Filter", line:"Eight expensive people are about to spend an hour discussing something that might not require a meeting.", detail:"Find out before they enter the room.", price:"Run instrument", href:"/meeting-filter/", kind:"accelerate" },
 ] as const;
 
 const instruments = [
