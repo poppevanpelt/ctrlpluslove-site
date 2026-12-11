@@ -7,6 +7,7 @@ import { MeetingQueue } from "./meeting-queue";
 // cannot reliably be decoded on their own, particularly on Safari.
 const SEGMENT_MS = 20000;
 const MAX_PENDING = 6;
+const INTERRUPTED_KEY = "savannah-meeting-interrupted-v1";
 const MEETING_DRAFT_KEY = 'savannah-meeting-transcript-v1';
 type Props = { unavailable: boolean; speaking: boolean; onTranscript: (text: string) => void; onRecall: (text: string) => void; onFlag: (text: string) => void; onActive: (active: boolean) => void };
 
@@ -42,6 +43,42 @@ export default function MeetingListener(props: Props) {
   }
   useEffect(() => () => { sidecar.current?.close(); }, []);
   const [active, setActive] = useState(false);
+  const [interrupted, setInterrupted] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [importStatus, setImportStatus] = useState("");
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(INTERRUPTED_KEY)) {
+        setInterrupted(true);
+        setStatus("Previous meeting interrupted. Recording is OFF. Recover saved words or import a Voice Memos recording.");
+      }
+    } catch { setInterrupted(true); }
+  }, []);
+  async function importRecording(file: File) {
+    if (!consent || active || opening || finishing || importing || control.current) return;
+    if (file.size > 20 * 1024 * 1024) { setImportStatus("File exceeds 20 MB. Import a shorter recording; keep the original in Voice Memos."); return; }
+    setImporting(true);
+    setImportStatus("Transcribing recording. Keep the original file until the transcript is saved.");
+    try {
+      const form = new FormData();
+      form.append("audio", file, file.name);
+      const response = await fetch("/api/savannah-transcribe", { method: "POST", body: form });
+      const result = await response.json();
+      if (!response.ok || typeof result.text !== "string" || !result.text.trim()) throw new Error(result.error || "No transcript returned.");
+      const prior = localStorage.getItem(MEETING_DRAFT_KEY);
+      if (prior) localStorage.setItem("savannah-meeting-archive-" + crypto.randomUUID(), prior);
+      const id = crypto.randomUUID();
+      const date = new Date().toISOString();
+      const words = [result.text.trim()];
+      localStorage.setItem(MEETING_DRAFT_KEY, JSON.stringify({id, startedAt: date, words, savedAt: date}));
+      meetingId.current = id; startedAt.current = date; meetingWords.current = words;
+      setPreview(words.join("\n")); setWordsReady(true); setSaveStatus("Imported transcript saved on this device.");
+      setRecallEnabled(false); callbacks.current.onRecall("");
+      setImportStatus("Imported as a separate meeting. Previous transcript archived locally.");
+      localStorage.removeItem(INTERRUPTED_KEY); setInterrupted(false);
+    } catch (e) { setImportStatus("Import failed: " + (e instanceof Error ? e.message : "unknown error") + ". Keep the original audio and retry."); }
+    finally { setImporting(false); }
+  }
   const [opening, setOpening] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [status, setStatus] = useState("She listens until you end the meeting.");
@@ -112,7 +149,7 @@ export default function MeetingListener(props: Props) {
   }
 
   async function start() {
-    if (opening || active || finishing || control.current || props.unavailable || !consent) return;
+    if (opening || active || finishing || importing || control.current || props.unavailable || !consent) return;
     latestCue.current = ""; renderSidecar();
     callbacks.current.onRecall(""); setRecallEnabled(false); setConsent(false);
     setOpening(true);
@@ -166,7 +203,12 @@ export default function MeetingListener(props: Props) {
       void keepAwake();
       const onVisibility = () => {
         if (document.hidden) sayStatus("Listening may pause while the screen is locked. Return to this page.");
-        else { sayStatus(ended ? "Meeting ended." : "Meeting listening is active."); void keepAwake(); }
+        else {
+          if (!ended && (capture?.state !== "recording" || tracks.some(track => track.readyState !== "live" || track.muted))) {
+            sayStatus("Recording interrupted. End and save, then restart with consent.");
+          } else sayStatus(ended ? "Meeting ended." : "Returned to meeting. A background recording gap may have occurred.");
+          void keepAwake();
+        }
       };
       document.addEventListener("visibilitychange", onVisibility);
       async function judge() {
@@ -221,7 +263,7 @@ export default function MeetingListener(props: Props) {
         if (!valid()) return;
         setRetry(blocked);
         if (blocked) sayStatus("Connection interrupted. Audio is held on this page. Tap RETRY to continue.");
-        else if (ended && !pending && !finalSegmentPending) { sayStatus("Meeting ended. Transcript complete."); control.current = null; setFinishing(false); callbacks.current.onActive(false); }
+        else if (ended && !pending && !finalSegmentPending) { sayStatus("Meeting ended. Transcript complete."); try { localStorage.removeItem(INTERRUPTED_KEY); } catch { /* recovery marker remains */ } control.current = null; setFinishing(false); callbacks.current.onActive(false); }
         else if (!ended) sayStatus(pending > 1 ? "Listening · catching up on the transcript…" : "Meeting listening is active.");
         if (!ended && !blocked && pending < MAX_PENDING && resumeRecording) { const resume = resumeRecording; resumeRecording = null; resume(); }
       });
@@ -245,7 +287,7 @@ export default function MeetingListener(props: Props) {
           // Start listening again before waiting for transcription or judgment.
           if (!ended && valid()) beginSegment();
           if (blob.size && valid()) queue.add(blob);
-          if (ended && !queue.pending && valid()) { sayStatus("Meeting ended. Transcript complete."); control.current = null; setFinishing(false); callbacks.current.onActive(false); }
+          if (ended && !queue.pending && valid()) { sayStatus("Meeting ended. Transcript complete."); try { localStorage.removeItem(INTERRUPTED_KEY); } catch { /* recovery marker remains */ } control.current = null; setFinishing(false); callbacks.current.onActive(false); }
         };
         segment.start();
         finalSegmentPending = true;
@@ -261,7 +303,7 @@ export default function MeetingListener(props: Props) {
         if (capture?.state === "recording") { finalSegmentPending = true; capture.stop(); }
         recordingStream.getTracks().forEach(t => t.stop());
         source.disconnect(); void audioContext.close();
-        if (valid()) { setActive(false); setFinishing(true); sayStatus("Finishing the last transcript segment…"); if (!finalSegmentPending && !queue.pending) { control.current = null; setFinishing(false); callbacks.current.onActive(false); sayStatus("Meeting ended. Transcript complete."); } }
+        if (valid()) { setActive(false); setFinishing(true); sayStatus("Finishing the last transcript segment…"); if (!finalSegmentPending && !queue.pending) { control.current = null; setFinishing(false); callbacks.current.onActive(false); sayStatus("Meeting ended. Transcript complete."); try { localStorage.removeItem(INTERRUPTED_KEY); } catch { /* recovery marker remains */ } } }
       }
       function dispose() { disposed = true; stop(); queue.cancel(); requests.abort(); }
       control.current = { stop, dispose, retry: () => { setRetry(false); queue.retry(); } };
@@ -276,6 +318,8 @@ export default function MeetingListener(props: Props) {
       meetingId.current = crypto.randomUUID();
       startedAt.current = new Date().toISOString();
       window.localStorage.setItem(MEETING_DRAFT_KEY, JSON.stringify({ id: meetingId.current, startedAt: startedAt.current, words: [] }));
+      window.localStorage.setItem(INTERRUPTED_KEY, meetingId.current);
+      setInterrupted(false);
       meetingWords.current = [];
       setWordsReady(false);
       setPreview("");
@@ -308,7 +352,7 @@ export default function MeetingListener(props: Props) {
 
   return <section className="meeting-listener" aria-label="Meeting listening">
     {!active && !opening && !finishing && <label><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /> Everyone has agreed to transcription.</label>}
-    <div><button type="button" onClick={() => active ? control.current?.stop() : void start()} disabled={opening || (!active && (props.unavailable || finishing || !consent))}>{opening ? "OPENING…" : active ? "END MEETING & SAVE" : finishing ? "SAVING…" : "START MEETING"}</button>
+    <div><button type="button" onClick={() => active ? control.current?.stop() : void start()} disabled={importing || opening || (!active && (props.unavailable || finishing || !consent))}>{opening ? "OPENING…" : active ? "END MEETING & SAVE" : finishing ? "SAVING…" : "START MEETING"}</button>
       <button type="button" onClick={openSidecar}>OPEN SIDECAR ↗</button>
       {retry && <button type="button" onClick={() => control.current?.retry()}>RETRY CONNECTION</button>}
       {wordsReady && <button type="button" onClick={downloadTranscript}>DOWNLOAD TRANSCRIPT</button>}
@@ -320,6 +364,12 @@ export default function MeetingListener(props: Props) {
         window.localStorage.removeItem(MEETING_DRAFT_KEY);
         setSaveStatus("Previous transcript cleared.");
       }}>CLEAR TRANSCRIPT</button>}</div>
+    {!active && !opening && !finishing && <div>
+      <label>IMPORT VOICE MEMOS RECORDING <input type="file" accept="audio/*,.m4a,.mp3,.wav,.webm" disabled={!consent || importing || props.unavailable} onChange={event => { const file = event.target.files?.[0]; event.target.value = ""; if (file) void importRecording(file); }} /></label>
+      <small>Safe recording mode: with everyone’s consent, record in Apple Voice Memos, save to Files, then select the audio here. Keep the original. Live cues are unavailable in this mode.</small>
+    </div>}
+    {interrupted && <p role="alert">An unfinished meeting was detected. Recording has not resumed. Saved transcript fragments remain below if available.</p>}
+    {importStatus && <p role="status">{importStatus}</p>}
     {recallEnabled && <p role="status">Recent transcript excerpt will be sent with your next chat requests. Remove context to stop.</p>}
     {sidecarStatus && <p role="status">{sidecarStatus}</p>}
     {handoffStatus && <p role="status">{handoffStatus}</p>}
