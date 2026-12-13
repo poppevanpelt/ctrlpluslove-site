@@ -34,7 +34,13 @@ export default function MeetingListener(props: Props) {
     renderSidecar();
     setSidecarStatus("Sidecar opened. No additional microphone is used.");
   }
-  useEffect(() => () => { sidecar.current?.close(); }, []);
+  useEffect(() => {
+    const receive = (e: MessageEvent) => {
+      if(e.origin===window.location.origin && e.source===sidecar.current && e.data?.type==="SAVANNAH_DISMISS"){latestCue.current="";setCueText("");}
+    };
+    window.addEventListener("message",receive);
+    return () => {window.removeEventListener("message",receive);sidecar.current?.close();};
+  }, []);
   const [active, setActive] = useState(false);
   const [opening, setOpening] = useState(false);
   const [finishing, setFinishing] = useState(false);
