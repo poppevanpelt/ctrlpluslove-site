@@ -16,6 +16,7 @@ export default function MeetingListener(props: Props) {
   const sidecar = useRef<Window | null>(null);
   const [sidecarStatus, setSidecarStatus] = useState("");
   const [review, setReview] = useState(false);
+  const [mobileCues, setMobileCues] = useState(false);
   const [cueText, setCueText] = useState("");
   const latestCue = useRef("");
   function renderSidecar() {
@@ -26,6 +27,7 @@ export default function MeetingListener(props: Props) {
     } catch { sidecar.current = null; }
   }
   function openSidecar() {
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.matchMedia("(pointer: coarse)").matches)) { setMobileCues(true); return; }
     if (sidecar.current && !sidecar.current.closed) { sidecar.current.focus(); return; }
     const w = window.open("/savannah-sidecar.html", "_blank", "popup,width=390,height=490");
     if (!w) { setSidecarStatus("Allow pop-ups to open Sidecar."); return; }
@@ -140,6 +142,8 @@ export default function MeetingListener(props: Props) {
       const recordingStream = stream;
       const audioContext = context;
       let ended = false;
+      let retryTimer = 0;
+      let retryDelay = 2000;
       let finalSegmentPending = false;
       let disposed = false;
       let capture: MediaRecorder | null = null;
@@ -166,7 +170,7 @@ export default function MeetingListener(props: Props) {
       void keepAwake();
       const onVisibility = () => {
         if (document.hidden) sayStatus("Listening may pause while the screen is locked. Return to this page.");
-        else { sayStatus(ended ? "Meeting ended." : "Meeting listening is active."); void keepAwake(); }
+        else { if (queue.paused) queue.retry(); else if (!ended) sayStatus(capture?.state === "recording" ? "Meeting listening is active." : "Microphone paused."); void keepAwake(); }
       };
       document.addEventListener("visibilitychange", onVisibility);
       async function judge() {
@@ -219,14 +223,18 @@ export default function MeetingListener(props: Props) {
       }, (pending, blocked) => {
         if (!valid()) return;
         setRetry(blocked);
-        if (blocked) sayStatus("Connection interrupted. Audio is held on this page. Tap RETRY to continue.");
+        if (blocked) {
+          sayStatus("Connection interrupted. Queued audio held in this page. Reconnecting automatically…");
+          if (!retryTimer) { retryTimer = window.setTimeout(() => { retryTimer = 0; queue.retry(); }, retryDelay); retryDelay = Math.min(retryDelay * 2, 30000); }
+        } else { window.clearTimeout(retryTimer); retryTimer = 0; retryDelay = 2000; }
+        if (blocked) return;
         else if (ended && !pending && !finalSegmentPending) { sayStatus("Meeting ended. Transcript complete."); control.current = null; setFinishing(false); callbacks.current.onActive(false); }
         else if (!ended) sayStatus(pending > 1 ? "Listening · catching up on the transcript…" : "Meeting listening is active.");
-        if (!ended && !blocked && pending < MAX_PENDING && resumeRecording) { const resume = resumeRecording; resumeRecording = null; resume(); }
+        if (!ended && pending < MAX_PENDING && resumeRecording) { const resume = resumeRecording; resumeRecording = null; resume(); }
       });
       function beginSegment() {
         if (ended || !valid()) return;
-        if (queue.paused || queue.pending >= MAX_PENDING) {
+        if (queue.pending >= MAX_PENDING) {
           resumeRecording = beginSegment;
           sayStatus("Microphone paused while the connection catches up. No queued audio discarded.");
           return;
@@ -253,6 +261,7 @@ export default function MeetingListener(props: Props) {
       function stop() {
         if (ended) return;
         ended = true;
+        setMobileCues(false);
         latestCue.current = "Meeting ended."; setCueText(""); renderSidecar();
         window.clearInterval(interval); window.clearTimeout(boundaryTimer);
         document.removeEventListener("visibilitychange", onVisibility);
@@ -262,8 +271,8 @@ export default function MeetingListener(props: Props) {
         source.disconnect(); void audioContext.close();
         if (valid()) { setActive(false); setFinishing(true); sayStatus("Finishing the last transcript segment…"); if (!finalSegmentPending && !queue.pending) { control.current = null; setFinishing(false); callbacks.current.onActive(false); sayStatus("Meeting ended. Transcript complete."); } }
       }
-      function dispose() { disposed = true; stop(); queue.cancel(); requests.abort(); }
-      control.current = { stop, dispose, retry: () => { setRetry(false); queue.retry(); } };
+      function dispose() { disposed = true; window.clearTimeout(retryTimer); stop(); queue.cancel(); requests.abort(); }
+      control.current = { stop, dispose, retry: () => { window.clearTimeout(retryTimer); retryTimer = 0; queue.retry(); } };
       recordingStream.getTracks().forEach(track => { track.onended = () => { if (!ended) { stop(); sayStatus("Microphone disconnected. Start the meeting again."); } }; });
       // Archive the previous transcript before replacing the current draft.
       // If storage fails, refuse to start rather than lose the previous meeting.
@@ -313,7 +322,8 @@ export default function MeetingListener(props: Props) {
   return <section className="meeting-listener" aria-label="Meeting listening">
     {!active && !opening && !finishing && !review && <label><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /> Everyone has agreed to transcription.</label>}
     {!review && <div className="primary-actions"><button className="primary" type="button" onClick={() => active ? control.current?.stop() : void start()} disabled={opening || (!active && (props.unavailable || finishing || !consent))}>{opening ? "Opening…" : active ? "End meeting" : finishing ? "Saving…" : "Start meeting"}</button></div>}
-    {active && <><p className="cue" aria-live="polite">{cueText || "Listening."}</p>{cueText && <button type="button" onClick={() => {setCueText(""); latestCue.current=""; renderSidecar();}}>Dismiss</button>}<button type="button" onClick={openSidecar}>Live cues ↗</button></>}
+    {active && mobileCues && <button type="button" onClick={() => setMobileCues(false)}>← Back to Savannah</button>}
+    {active && <><p className="cue" aria-live="polite">{retry ? "Reconnecting…" : cueText || "Listening."}</p>{cueText && <button type="button" onClick={() => {setCueText(""); latestCue.current=""; renderSidecar();}}>Dismiss</button>}{!mobileCues && <button type="button" onClick={openSidecar}>Live cues</button>}</>}
     {retry && <button type="button" onClick={() => control.current?.retry()}>Retry connection</button>}
     {!active && !opening && !finishing && wordsReady && !review && <button type="button" onClick={() => setReview(true)}>Review meeting</button>}
     {review && !active && !finishing && <><button type="button" className="primary" onClick={() => void copyTranscript()}>Copy transcript</button><details><summary>More meeting actions</summary><div>
