@@ -47,6 +47,7 @@ export default function SavannahPage() {
   const [showTranscript, setShowTranscript] = useState(false);
   const [listening, setListening] = useState(false);
   const [meetingActive, setMeetingActive] = useState(false);
+  const [chatOpen,setChatOpen] = useState(false);
   const meetingRecall = useRef("");
   const [showTyping, setShowTyping] = useState(true);
   const micPhase = useRef<"idle" | "opening" | "recording" | "processing">("idle");
@@ -473,7 +474,7 @@ Status: UNSENT · no delivery channel connected.`;
         <div className="savannah-desk-list">{deskItems.length===0?<p>No saved entries yet.</p>:deskItems.map(item=><article key={item.id}><small>{item.type.toUpperCase()} · {item.date}</small><p>{item.text}</p><button type="button" onClick={() => {const keep=deskItems.filter(entry=>entry.id!==item.id);try{localStorage.setItem("savannah-desk-local-v1",JSON.stringify(keep));setDeskItems(keep)}catch{setDeskNotice("Could not remove entry.")}}}>DELETE</button></article>)}</div>
       </section>}
       <style>{`\n        .savannah-portrait > .savannah-speech-mouth { display:none !important; }\n      `}</style>
-      <div className={"savannah-portrait" + (presenceAssetsReady ? " has-presence-assets" : "") + (speaking ? " is-speaking" : (listening || meetingActive) ? " is-listening" : pending ? " is-thinking" : " is-waiting")}>
+      <div className={"savannah-portrait" + (meetingActive ? " meeting-compact" : "") + (presenceAssetsReady ? " has-presence-assets" : "") + (speaking ? " is-speaking" : (listening || meetingActive) ? " is-listening" : pending ? " is-thinking" : " is-waiting")}>
         <button type="button" className="savannah-face-tap" onClick={() => void tapSavannah()} aria-label={needsPlayback ? "Hear Savannah" : meetingActive ? "Meeting listening active" : listening ? "Finish recording" : "Speak to Savannah"} />
         <img className="savannah-original-avatar" src={showArrivalPortrait ? SAVANNAH_PRESENCE_POSTER : "/savannah-presence/waiting.webp"} alt="Savannah" fetchPriority="high" />
         {presenceAssetsReady && SAVANNAH_CANONICAL_FRAMES.map(state => <img key={`${outfitAssetsReady ? outfit : "canonical"}-${state}`} src={savannahPortraitPath(outfit, state, outfitAssetsReady)} className={"savannah-state-frame" + (!showArrivalPortrait && visualPresence === state ? " is-active" : "")} alt="" aria-hidden="true" />)}
@@ -518,7 +519,7 @@ Status: UNSENT · no delivery channel connected.`;
           setMeetingActive(active);
           if (active) {
             primeSavannahAudio(); greeted.current = true; performanceRef.current?.stop();
-            setShowTranscript(true); setStarted(true);
+            setShowTranscript(false); setStarted(true);
           }
         }}
         onTranscript={text => setLines(previous => [...previous, { role: "user", text }])}
@@ -529,9 +530,10 @@ Status: UNSENT · no delivery channel connected.`;
           if (audioEnabledRef.current) void speak(text);
         }}
       />
-      <div className="savannah-mic-hint" aria-live="polite"><button type="button" className="savannah-talk-direct" onClick={() => void tapSavannah()} disabled={pending || audioBusy || (meetingActive && !needsPlayback)}>{meetingActive && !needsPlayback ? "MEETING ACTIVE" : greetingActive ? "SAVANNAH IS SAYING HELLO" : listening ? "DONE TALKING" : needsPlayback ? "HEAR SAVANNAH" : "TALK TO SAVANNAH"}</button>{(pending || speaking || listening || audioBusy || meetingActive) && <span>{meetingActive ? "LISTENING THROUGHOUT" : pending ? "THINKING…" : speaking ? "SPEAKING…" : listening ? "LISTENING…" : "CONNECTING…"}</span>}</div>
+      {!meetingActive && <button type="button" className="savannah-chat-toggle" onClick={()=>setChatOpen(v=>!v)}>{chatOpen ? "Close conversation" : "Talk to Savannah"}</button>}
+      {!meetingActive && chatOpen && <div className="savannah-mic-hint" aria-live="polite"><button type="button" className="savannah-talk-direct" onClick={() => void tapSavannah()} disabled={pending || audioBusy || (meetingActive && !needsPlayback)}>{meetingActive && !needsPlayback ? "MEETING ACTIVE" : greetingActive ? "SAVANNAH IS SAYING HELLO" : listening ? "DONE TALKING" : needsPlayback ? "HEAR SAVANNAH" : "TALK TO SAVANNAH"}</button>{(pending || speaking || listening || audioBusy || meetingActive) && <span>{meetingActive ? "LISTENING THROUGHOUT" : pending ? "THINKING…" : speaking ? "SPEAKING…" : listening ? "LISTENING…" : "CONNECTING…"}</span>}</div>}
       {!showTranscript && error && <p className="savannah-error-compact" role="alert">{error}</p>}
-      {showTyping && <form className="savannah-compose" onSubmit={send}>
+      {!meetingActive && chatOpen && showTyping && <form className="savannah-compose" onSubmit={send}>
         <label className="savannah-input-wrap">
           <span className="sr-only">Message Savannah</span>
           <input ref={input} autoComplete="off" aria-label="Message Savannah" value={draft} onChange={(event) => setDraft(event.target.value)} disabled={meetingActive} placeholder="Ask Savannah anything…" />
@@ -571,7 +573,7 @@ Status: UNSENT · no delivery channel connected.`;
         .savannah-brand span { color:#d7b49b; }
         .savannah-brand-right { display:flex; align-items:center; gap:8px; font-size:10px; font-weight:750; letter-spacing:.12em; color:#b8b6b1; }
         .savannah-dot { width:6px; height:6px; border-radius:50%; background:#9ab59c; }
-        .savannah-mic-hint { display:flex; flex-shrink:0; justify-content:center; align-items:center; gap:12px; min-height:42px; font-size:10px; letter-spacing:.15em; font-weight:750; background:#191817; color:#f5eee3; }
+        .savannah-chat-toggle { min-height:44px; background:#191817; color:#f5eee3; border:0; font:inherit; } .savannah-portrait.meeting-compact { flex:0 1 160px; } .savannah-mic-hint { display:flex; flex-shrink:0; justify-content:center; align-items:center; gap:12px; min-height:42px; font-size:10px; letter-spacing:.15em; font-weight:750; background:#191817; color:#f5eee3; }
         .savannah-mic-live::before { content:""; display:inline-block; width:6px; height:6px; margin-right:9px; border-radius:50%; background:#a7dfac; vertical-align:middle; }
         .savannah-mic-hint button { background:none; border:none; font-size:17px; color:#f5eee3; padding:8px; cursor:pointer; }
         .savannah-face-tap { position:absolute; inset:0; width:100%; height:100%; border:0; padding:0; background:transparent; z-index:4; cursor:pointer; touch-action:manipulation; }
