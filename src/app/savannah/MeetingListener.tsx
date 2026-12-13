@@ -15,28 +15,22 @@ export default function MeetingListener(props: Props) {
   useEffect(() => { callbacks.current = props; });
   const sidecar = useRef<Window | null>(null);
   const [sidecarStatus, setSidecarStatus] = useState("");
+  const [review, setReview] = useState(false);
+  const [cueText, setCueText] = useState("");
   const latestCue = useRef("");
   function renderSidecar() {
     const w = sidecar.current;
     if (!w || w.closed) return;
     try {
-      const cue = w.document.getElementById("cue");
-      if (cue) cue.textContent = latestCue.current || "No intervention needed.";
+      w.postMessage({type:"SAVANNAH_CUE",text:latestCue.current},window.location.origin);
     } catch { sidecar.current = null; }
   }
   function openSidecar() {
     if (sidecar.current && !sidecar.current.closed) { sidecar.current.focus(); return; }
-    const w = window.open("about:blank", "_blank", "popup,width=390,height=490");
+    const w = window.open("/savannah-sidecar.html", "_blank", "popup,width=390,height=490");
     if (!w) { setSidecarStatus("Allow pop-ups to open Sidecar."); return; }
     sidecar.current = w;
-    const d = w.document;
-    d.title = "Savannah / Sidecar";
-    d.body.style.cssText = "background:#f4f1eb;color:#242321;font:16px/1.5 system-ui;padding:24px;margin:0";
-    const heading = d.createElement("h1"); heading.textContent = "SAVANNAH / SIDECAR"; heading.style.cssText = "font-size:13px;letter-spacing:.13em;border-bottom:1px solid #aaa;padding-bottom:18px";
-    const note = d.createElement("p"); note.textContent = "Silent cues · keep this window out of screen sharing"; note.style.fontSize = "12px";
-    const cue = d.createElement("p"); cue.id = "cue"; cue.style.cssText = "font-size:24px;overflow-wrap:anywhere;white-space:pre-wrap";
-    const dismiss = d.createElement("button"); dismiss.textContent = "Dismiss"; dismiss.onclick = () => { latestCue.current = ""; renderSidecar(); };
-    d.body.replaceChildren(heading,note,cue,dismiss);
+    w.addEventListener("load", renderSidecar);
     renderSidecar();
     setSidecarStatus("Sidecar opened. No additional microphone is used.");
   }
@@ -77,12 +71,12 @@ export default function MeetingListener(props: Props) {
       setPreview(words.join("\n"));
     } catch { setSaveStatus("SAVE FAILED. Download the transcript before leaving."); setPreview(words.join("\n")); }
   }
-  function downloadTranscript() {
+  function downloadTranscript(format = "txt") {
     const blob = new Blob([meetingWords.current.join("\n")], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `savannah-meeting-${meetingId.current || "legacy"}.txt`;
+    link.download = `savannah-meeting-${meetingId.current || "legacy"}.${format}`;
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -113,7 +107,7 @@ export default function MeetingListener(props: Props) {
 
   async function start() {
     if (opening || active || finishing || control.current || props.unavailable || !consent) return;
-    latestCue.current = ""; renderSidecar();
+    latestCue.current = ""; setCueText(""); setReview(false); renderSidecar();
     callbacks.current.onRecall(""); setRecallEnabled(false); setConsent(false);
     setOpening(true);
     callbacks.current.onActive(true);
@@ -185,8 +179,7 @@ export default function MeetingListener(props: Props) {
           analyzedLength = snapshot.length;
           if (typeof result.flag === "string" && result.flag.trim() && !flags.includes(result.flag)) {
             flags.push(result.flag); lastFlag = Date.now();
-            if (sidecar.current && !sidecar.current.closed) { latestCue.current = result.flag; renderSidecar(); }
-            else callbacks.current.onFlag(result.flag);
+            latestCue.current = result.flag; setCueText(result.flag); renderSidecar();
           }
         } catch { if (valid() && !ended) sayStatus("Still listening. Judgment connection will retry on the next segment."); }
       }
@@ -254,7 +247,7 @@ export default function MeetingListener(props: Props) {
       function stop() {
         if (ended) return;
         ended = true;
-        latestCue.current = "Meeting ended."; renderSidecar();
+        latestCue.current = "Meeting ended."; setCueText(""); renderSidecar();
         window.clearInterval(interval); window.clearTimeout(boundaryTimer);
         document.removeEventListener("visibilitychange", onVisibility);
         void wake?.release();
@@ -306,33 +299,35 @@ export default function MeetingListener(props: Props) {
     } finally { if (mounted.current) setOpening(false); }
   }
 
+  async function copyTranscript() {
+    try { await navigator.clipboard.writeText(meetingWords.current.join("\n")); setHandoffStatus("Transcript copied."); }
+    catch { setHandoffStatus("Copy unavailable. Select the transcript below or download it."); }
+  }
+
   return <section className="meeting-listener" aria-label="Meeting listening">
-    {!active && !opening && !finishing && <label><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /> Everyone has agreed to transcription.</label>}
-    <div><button type="button" onClick={() => active ? control.current?.stop() : void start()} disabled={opening || (!active && (props.unavailable || finishing || !consent))}>{opening ? "OPENING…" : active ? "END MEETING & SAVE" : finishing ? "SAVING…" : "START MEETING"}</button>
-      <button type="button" onClick={openSidecar}>OPEN SIDECAR ↗</button>
-      {retry && <button type="button" onClick={() => control.current?.retry()}>RETRY CONNECTION</button>}
-      {wordsReady && <button type="button" onClick={downloadTranscript}>DOWNLOAD TRANSCRIPT</button>}
-      {!active && !opening && !finishing && wordsReady && <button type="button" onClick={() => { const enable = !recallEnabled; callbacks.current.onRecall(enable ? meetingWords.current.join("\n") : ""); setRecallEnabled(enable); }}>{recallEnabled ? "REMOVE MEETING CONTEXT" : "USE MEETING IN CHAT"}</button>}
-      {!opening && !active && !finishing && wordsReady && <button type="button" onClick={performAutopsy}>PERFORM AUTOPSY ↗</button>}
-      {!opening && !active && !finishing && wordsReady && <button type="button" onClick={() => {
-        if (!window.confirm("Delete the recovered meeting transcript from this device? Download it first.")) return;
-        meetingWords.current = []; setWordsReady(false); setPreview(""); callbacks.current.onRecall(""); setRecallEnabled(false);
-        window.localStorage.removeItem(MEETING_DRAFT_KEY);
-        setSaveStatus("Previous transcript cleared.");
-      }}>CLEAR TRANSCRIPT</button>}</div>
-    {recallEnabled && <p role="status">Recent transcript excerpt will be sent with your next chat requests. Remove context to stop.</p>}
-    {sidecarStatus && <p role="status">{sidecarStatus}</p>}
-    {handoffStatus && <p role="status">{handoffStatus}</p>}
-    <p role="status">{status}</p>
-    <p role="status">{saveStatus}</p>
-    {preview && <details open={active || finishing}><summary>LIVE / RECOVERED TRANSCRIPT</summary><pre aria-label="Meeting transcript">{preview}</pre></details>}
-    <small>{active ? "KEEP THIS PAGE OPEN AND SCREEN AWAKE · SHE FLAGS ONLY WHEN USEFUL" : "Let everyone know Savannah is listening. Audio is sent for transcription; the transcript stays on this page."}</small>
+    {!active && !opening && !finishing && !review && <label><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /> Everyone has agreed to transcription.</label>}
+    {!review && <div className="primary-actions"><button className="primary" type="button" onClick={() => active ? control.current?.stop() : void start()} disabled={opening || (!active && (props.unavailable || finishing || !consent))}>{opening ? "Opening…" : active ? "End meeting" : finishing ? "Saving…" : "Start meeting"}</button></div>}
+    {active && <><p className="cue" aria-live="polite">{cueText || "Listening."}</p>{cueText && <button type="button" onClick={() => {setCueText(""); latestCue.current=""; renderSidecar();}}>Dismiss</button>}<button type="button" onClick={openSidecar}>Live cues ↗</button></>}
+    {retry && <button type="button" onClick={() => control.current?.retry()}>Retry connection</button>}
+    {!active && !opening && !finishing && wordsReady && !review && <button type="button" onClick={() => setReview(true)}>Review meeting</button>}
+    {review && !active && !finishing && <><button type="button" className="primary" onClick={() => void copyTranscript()}>Copy transcript</button><details><summary>More meeting actions</summary><div>
+      <button type="button" onClick={() => downloadTranscript()}>Download TXT</button>
+      <button type="button" onClick={() => downloadTranscript("md")}>Download Markdown</button>
+      <button type="button" onClick={() => {const enable=!recallEnabled; callbacks.current.onRecall(enable ? meetingWords.current.join("\n") : ""); setRecallEnabled(enable);}}>{recallEnabled ? "Remove meeting context" : "Use meeting in chat"}</button>
+      <button type="button" onClick={performAutopsy}>Perform autopsy ↗</button>
+      </div></details><pre tabIndex={0} aria-label="Meeting transcript">{preview}</pre><button type="button" onClick={() => setReview(false)}>Back</button></>}
+    {recallEnabled && <p role="status">Meeting context enabled for chat.</p>}
+    {sidecarStatus && active && <p role="status">{sidecarStatus}</p>}
+    {handoffStatus && review && <p role="status">{handoffStatus}</p>}
+    <p role="status">{active || opening || finishing || retry ? status : wordsReady ? saveStatus : status}</p>
+    {saveStatus.startsWith("SAVE FAILED") && <p role="alert">{saveStatus}</p>}
+    <small>{active ? "Keep this page open. Recording can pause when iOS suspends the browser." : "Audio is sent for transcription with participant consent."}</small>
     <style jsx>{`
       .meeting-listener { flex-shrink:0; padding:9px 14px; background:#eeeae1; border-top:1px solid #c9c2b9; color:#292521; }
       .meeting-listener div { display:flex; flex-wrap:wrap; gap:8px; }
-      pre { white-space:pre-wrap; overflow:auto; max-height:160px; font:12px/1.5 Arial,sans-serif; }
+      pre { white-space:pre-wrap; overflow:auto; max-height:45vh; font:16px/1.5 Arial,sans-serif; user-select:text; -webkit-user-select:text; } .cue { font:600 32px/1.2 system-ui; } .primary { background:#292521; color:#f3f0e8; width:100%; } .primary-actions { margin:12px 0; }
       label, summary { font:12px/1.5 Arial,sans-serif; }
-      button { border:1px solid #5f584e; background:transparent; padding:9px 12px; font:700 10px Arial,sans-serif; letter-spacing:.09em; cursor:pointer; }
+      button { border:1px solid #5f584e; background:transparent; min-height:44px; padding:12px 16px; font:600 14px Arial,sans-serif; letter-spacing:.09em; cursor:pointer; }
       button:disabled { opacity:.45; cursor:default; }
       p { font:12px/1.4 Arial,sans-serif; margin:6px 0 3px; }
       small { display:block; font:9px/1.4 Arial,sans-serif; letter-spacing:.035em; color:#6d6559; }
