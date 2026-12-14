@@ -60,6 +60,8 @@ export default function MeetingListener(props: Props) {
   const [recoverable, setRecoverable] = useState(false);
   const [vaultReady, setVaultReady] = useState(false);
   const [audioStatus, setAudioStatus] = useState("");
+  const emergencyAudio = useRef<AudioSegment[]>([]);
+  const [backupAvailable, setBackupAvailable] = useState(false);
   const [saveStatus, setSaveStatus] = useState("Transcript not yet saved.");
   useEffect(() => {
     try {
@@ -74,7 +76,7 @@ export default function MeetingListener(props: Props) {
       setWordsReady(words.length > 0);
       setPreview(words.join("\n"));
       if (words.length) setSaveStatus("Recovered transcript from this device.");
-      void readAudio(meetingId.current).then(rows => { setRecoverable(rows.some(row => row.text === undefined)); setVaultReady(true); if (rows.length) setAudioStatus(`${rows.length} audio segments stored on this device. Recording gaps cannot be excluded.`); }).catch(() => setAudioStatus("Audio storage unavailable."));
+      void readAudio(meetingId.current).then(rows => { setRecoverable(rows.some(row => row.text === undefined)); setBackupAvailable(rows.length > 0); setVaultReady(true); if (rows.length) setAudioStatus(`${rows.length} audio segments stored on this device. Recording gaps cannot be excluded.`); }).catch(() => setAudioStatus("Audio storage unavailable."));
     } catch { setSaveStatus("Saved transcript could not be read. Do not clear browser data."); }
   }, []);
   function saveTranscript(words: string[]): boolean {
@@ -108,6 +110,21 @@ export default function MeetingListener(props: Props) {
       setAudioStatus("Recovery finished. Recording gaps cannot be excluded.");
     } catch { setAudioStatus("Recovery incomplete. Stored audio retained; retry recovery."); }
     finally { setFinishing(false); }
+  }
+  async function downloadAudioBackup() {
+    try {
+      const rows = await readAudio(meetingId.current).catch(() => [] as AudioSegment[]);
+      const unique = new Map([...rows, ...emergencyAudio.current].map(row => [row.id, row]));
+      if (!unique.size) { setAudioStatus("No completed audio segments available."); return; }
+      // Each segment is a standalone media file; do not concatenate MP4 containers.
+      const segments = [...unique.values()].sort((a,b) => a.at-b.at);
+      const row = segments.find(item => emergencyAudio.current.some(e => e.id === item.id)) || segments.find(item => item.text === undefined) || segments[0];
+      const url = URL.createObjectURL(row.audio);
+      const link = document.createElement("a");
+      link.href = url; link.download = `savannah-${row.id}.${row.audio.type.includes("webm") ? "webm" : "m4a"}`;
+      link.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setAudioStatus("Downloaded one audio segment. Other segments remain in local storage.");
+    } catch { setAudioStatus("Audio download failed. Keep this page open."); }
   }
   function downloadTranscript(format = "txt") {
     const blob = new Blob([meetingWords.current.join("\n")], { type: "text/plain;charset=utf-8" });
@@ -144,7 +161,7 @@ export default function MeetingListener(props: Props) {
   }
 
   async function start() {
-    if (opening || active || finishing || control.current || props.unavailable || !consent || recoverable || !vaultReady) return;
+    if (opening || active || finishing || control.current || props.unavailable || !consent || recoverable || !vaultReady || emergencyAudio.current.length > 0) return;
     latestCue.current = ""; setCueText(""); setReview(false); renderSidecar();
     callbacks.current.onRecall(""); setRecallEnabled(false); setConsent(false);
     setOpening(true);
@@ -184,6 +201,8 @@ export default function MeetingListener(props: Props) {
       let segmentStarted = 0;
       let pendingWrites = 0;
       let storageFailed = false;
+      let closed = false;
+      let inFlightReceipt = false;
       let judgmentRunning = false;
       let accumulated = "";
       let analyzedLength = 0;
@@ -244,7 +263,9 @@ export default function MeetingListener(props: Props) {
         if (!response.ok || typeof result.text !== "string") throw new Error(result.error || "Recording upload failed");
         if (!valid()) return;
         const text = result.text.trim();
-        await saveAudio({...row, text});
+        inFlightReceipt = true;
+        try { await saveAudio({...row, text}); } finally { inFlightReceipt = false; }
+        if (!valid() || closed) return;
         if (!text) return;
         meetingWords.current.push(text);
         if (!saveTranscript(meetingWords.current)) { storageFailed = true; setRecoverable(true); }
@@ -255,17 +276,39 @@ export default function MeetingListener(props: Props) {
         if (accumulated.length > 24000) { accumulated = accumulated.slice(-18000); analyzedLength = 0; }
         void judge();
       }, (pending, blocked) => {
-        if (!valid()) return;
+        if (!valid() || closed) return;
+        if (ended) { void finishLocally(); return; }
         setRetry(blocked);
         if (blocked) {
           sayStatus("Connection interrupted. Saved audio retained locally. Reconnecting automatically…");
           if (!retryTimer) { retryTimer = window.setTimeout(() => { retryTimer = 0; queue.retry(); }, retryDelay); retryDelay = Math.min(retryDelay * 2, 30000); }
         } else { window.clearTimeout(retryTimer); retryTimer = 0; retryDelay = 2000; }
         if (blocked) return;
-        else if (ended && !pending && !finalSegmentPending && !pendingWrites) { sayStatus(storageFailed ? "Meeting ended. Storage error; review recovery." : "Meeting ended. Stored segments processed; recording gaps not excluded."); control.current = null; setFinishing(false); callbacks.current.onActive(false); }
         else if (!ended) sayStatus(pending > 1 ? "Listening · catching up on the transcript…" : "Meeting listening is active.");
 
       });
+      async function finishLocally() {
+        if (!ended || closed || finalSegmentPending || pendingWrites || inFlightReceipt || !valid()) return;
+        closed = true;
+        window.clearTimeout(retryTimer); retryTimer = 0;
+        queue.cancel(); requests.abort();
+        setRetry(false);
+        try {
+          const rows = await readAudio(meetingId.current);
+          if (!valid()) return;
+          const pending = rows.some(row => row.text === undefined);
+          meetingWords.current = rows.flatMap(row => row.text ? [row.text] : []);
+          const saved = saveTranscript(meetingWords.current);
+          setWordsReady(meetingWords.current.length > 0);
+          setRecoverable(pending || !saved);
+          setAudioStatus(storageFailed ? "Some audio could not be stored. Keep this page open and download the emergency segment." : pending ? "Meeting ended. Audio saved on this device; transcription can resume later." : "Meeting ended. Stored segments processed; recording gaps cannot be excluded.");
+          setBackupAvailable(rows.length > 0 || emergencyAudio.current.length > 0);
+        } catch {
+          if (valid()) { setRecoverable(true); setAudioStatus("Could not verify local storage. Keep this page open."); }
+        } finally {
+          if (valid()) { control.current = null; setFinishing(false); callbacks.current.onActive(false); sayStatus("Meeting ended. Review local audio status."); }
+        }
+      }
       function beginSegment() {
         if (ended || !valid()) return;
 
@@ -284,11 +327,11 @@ export default function MeetingListener(props: Props) {
           if (blob.size) pendingWrites++;
           if (!ended && valid()) beginSegment();
           if (blob.size) {
-            try { await saveAudio(row); if (valid()) { setAudioStatus("Audio saved locally."); queue.add(row); } }
-            catch { storageFailed = true; if (valid()) { setAudioStatus("A segment could not be saved locally. Recording stopped; audio may be missing."); queue.add(row); stop(); } }
+            try { await saveAudio(row); if (valid()) { setBackupAvailable(true); setAudioStatus("Audio saved locally."); if (!ended) queue.add(row); } }
+            catch { storageFailed = true; emergencyAudio.current.push(row); if (valid()) { setBackupAvailable(true); setAudioStatus("A segment could not be saved locally. Keep this page open and download the emergency segment."); stop(); } }
             finally { pendingWrites--; }
           }
-          if (ended && !queue.pending && !pendingWrites && !finalSegmentPending && valid()) { sayStatus("Meeting ended. Transcript complete."); control.current = null; setFinishing(false); callbacks.current.onActive(false); }
+          void finishLocally();
         };
         segment.start();
         finalSegmentPending = true;
@@ -305,7 +348,7 @@ export default function MeetingListener(props: Props) {
         if (capture?.state === "recording") { finalSegmentPending = true; capture.stop(); }
         recordingStream.getTracks().forEach(t => t.stop());
         source.disconnect(); void audioContext.close();
-        if (valid()) { setActive(false); setFinishing(true); sayStatus("Finishing the last transcript segment…"); if (!finalSegmentPending && !queue.pending && !pendingWrites) { control.current = null; setFinishing(false); callbacks.current.onActive(false); sayStatus("Meeting ended. Transcript complete."); } }
+        if (valid()) { setActive(false); setFinishing(true); setRetry(false); sayStatus("Saving final audio locally…"); void finishLocally(); }
       }
       function dispose() { disposed = true; window.clearTimeout(retryTimer); stop(); queue.cancel(); requests.abort(); }
       control.current = { stop, dispose, retry: () => { window.clearTimeout(retryTimer); retryTimer = 0; queue.retry(); } };
@@ -357,10 +400,11 @@ export default function MeetingListener(props: Props) {
 
   return <section className="meeting-listener" aria-label="Meeting listening">
     {!active && !opening && !finishing && !review && <label><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /> Everyone has agreed to transcription.</label>}
-    {!review && <div className="primary-actions"><button className="primary" type="button" onClick={() => active ? control.current?.stop() : void start()} disabled={opening || (!active && (props.unavailable || finishing || !consent || recoverable || !vaultReady))}>{opening ? "Opening…" : active ? "End meeting" : finishing ? "Saving…" : "Start meeting"}</button></div>}
+    {!review && <div className="primary-actions"><button className="primary" type="button" onClick={() => active ? control.current?.stop() : void start()} disabled={opening || (!active && (props.unavailable || finishing || !consent || recoverable || !vaultReady || emergencyAudio.current.length > 0))}>{opening ? "Opening…" : active ? "End meeting" : finishing ? "Saving…" : "Start meeting"}</button></div>}
     {active && mobileCues && <button type="button" onClick={() => setMobileCues(false)}>← Back to Savannah</button>}
     {active && <><p className="cue" aria-live="polite">{retry ? "Reconnecting…" : cueText || "Listening."}</p>{cueText && <button type="button" onClick={() => {setCueText(""); latestCue.current=""; renderSidecar();}}>Dismiss</button>}{!mobileCues && <button type="button" onClick={openSidecar}>Live cues</button>}</>}
     {recoverable && !active && !finishing && <button type="button" onClick={() => void recoverAudio()} disabled={!consent}>Recover saved audio</button>}
+    {backupAvailable && !active && !finishing && <button type="button" onClick={() => void downloadAudioBackup()}>Download audio segment</button>}
     {audioStatus && <p role="status">{audioStatus}</p>}
     {retry && <button type="button" onClick={() => control.current?.retry()}>Retry connection</button>}
     {!active && !opening && !finishing && wordsReady && !review && <button type="button" onClick={() => setReview(true)}>Review meeting</button>}
