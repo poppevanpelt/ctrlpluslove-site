@@ -292,8 +292,8 @@ export default function MeetingListener(props: Props) {
         if (!valid() || closed) return;
         const text = result.text.trim();
         inFlightReceipt = true;
-        try { await saveAudio({...row, text}); } finally { inFlightReceipt = false; }
-        if (!valid() || closed) return;
+        try { await saveAudio({...row, text}); } finally { inFlightReceipt = false; if (ended) void finishLocally(); }
+        if (!valid() || closed || ended) return;
         if (!text) return;
         meetingWords.current.push(text);
         if (!saveTranscript(meetingWords.current)) { storageFailed = true; setRecoverable(true); }
@@ -331,7 +331,7 @@ export default function MeetingListener(props: Props) {
           const saved = saveTranscript(meetingWords.current);
           setWordsReady(meetingWords.current.length > 0);
           setPendingCount(rows.filter(row => row.text === undefined).length);
-          setRecoverable(pending || !saved);
+          setRecoverable(pending || !saved || emergencyAudio.current.length > 0);
           setAudioStatus(storageFailed ? "Some audio could not be stored. Keep this page open and download the emergency segment if available." : captureIncomplete ? "Meeting ended. The final recorder segment could not be verified. Earlier saved segments remain available." : pending ? "Meeting ended. Completed audio segments saved on this device; transcription can resume later." : "Meeting ended. Stored segments processed; recording gaps cannot be excluded.");
           setBackupAvailable(rows.length > 0 || emergencyAudio.current.length > 0);
         } catch {
@@ -363,7 +363,7 @@ export default function MeetingListener(props: Props) {
           if (!ended && valid()) { try { beginSegment(); } catch { diagnostic("Recorder restart failed"); stop(); } }
           if (blob.size) {
             try { await saveAudio(row); if (valid()) { setBackupAvailable(true); setStoredCount(n => n + 1); setStoredMs(n => n + elapsed); setAudioStatus("Completed audio segments committed to local storage."); if (!ended) queue.add(row); else if (closed) { setRecoverable(true); setAudioStatus("A delayed audio segment was saved locally. Recover saved audio when ready."); } } }
-            catch { storageFailed = true; diagnostic("Audio storage failed"); emergencyAudio.current.push(row); if (valid()) { setBackupAvailable(true); setAudioStatus("A segment could not be saved locally. Keep this page open and download the emergency segment."); stop(); } }
+            catch { storageFailed = true; diagnostic("Audio storage failed"); emergencyAudio.current.push(row); if (valid()) { setRecoverable(true); setBackupAvailable(true); setAudioStatus("A segment could not be saved locally. Keep this page open and download the emergency segment."); stop(); } }
             finally { pendingWrites--; }
           }
           void finishLocally();
