@@ -96,7 +96,13 @@ export default function MeetingListener(props: Props) {
     if (active || opening || finishing || !recoverable || !consent) return;
     setFinishing(true); setConsent(false);
     try {
+      // Retry committing any emergency segments before attempting transcription.
+      for (const row of [...emergencyAudio.current]) {
+        await saveAudio(row);
+        emergencyAudio.current = emergencyAudio.current.filter(item => item.id !== row.id);
+      }
       const rows = await readAudio(meetingId.current);
+      setBackupAvailable(rows.length > 0);
       for (const row of rows) {
         if (row.text !== undefined) continue;
         const form = new FormData();
