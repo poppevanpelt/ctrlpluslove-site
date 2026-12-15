@@ -10,15 +10,22 @@ export class MeetingQueue<T> {
   get pending() { return this.items.length; }
   get paused() { return this.blocked; }
   add(item: T) { if (this.cancelled) return; this.items.push(item); this.changed(this.pending, this.blocked); void this.pump(); }
-  retry() { this.blocked = false; void this.pump(); }
-  cancel() { this.cancelled = true; this.items = []; }
+  retry(): "started" | "busy" | "empty" | "cancelled" {
+    if (this.cancelled) return "cancelled";
+    if (this.running) return "busy";
+    if (!this.pending) return "empty";
+    this.blocked = false;
+    void this.pump();
+    return "started";
+  }
+  cancel() { this.cancelled = true; this.blocked = false; this.items = []; }
   private async pump() {
     if (this.running || this.blocked || this.cancelled) return;
     this.running = true;
     try {
       while (this.items.length && !this.cancelled) {
         try { await this.process(this.items[0]); }
-        catch { this.blocked = true; break; }
+        catch { if (!this.cancelled) this.blocked = true; break; }
         if (!this.cancelled) this.items.shift();
         this.changed(this.pending, this.blocked);
       }
