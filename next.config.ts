@@ -48,6 +48,9 @@ const securityHeaders = [
 ].filter((header): header is { key: string; value: string } => Boolean(header));
 
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_BUILD_SHA: (process.env.COMMIT_REF || process.env.VERCEL_GIT_COMMIT_SHA || process.env.NEXT_PUBLIC_BUILD_SHA || "unknown").slice(0, 10),
+  },
   allowedDevOrigins: ["127.0.0.1"],
   poweredByHeader: false,
   skipTrailingSlashRedirect: true,

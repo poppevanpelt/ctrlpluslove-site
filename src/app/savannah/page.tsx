@@ -433,7 +433,7 @@ Status: UNSENT · no delivery channel connected.`;
     <main id="main-content" className="savannah-shell" data-savannah-outfit={outfit}>
       <header className="savannah-topbar">
         <div className="savannah-brand">Savannah<span>.</span></div>
-        <div className="savannah-brand-right"><button type="button" className="savannah-desk-trigger" onClick={() => {if(deskAuthenticated)setDeskOpen(true);else if(deskConfigured)window.location.assign("/api/savannah/auth/login");else setDeskNotice("Google sign-in setup pending: the private Desk is locked.");}}>DESK {deskItems.length ? `(${deskItems.length})` : ""}</button><span className="savannah-dot" /> CTRL+LOVE / #4</div>
+        <div className="savannah-brand-right"><button type="button" className="savannah-desk-trigger" onClick={() => {if(deskAuthenticated)setDeskOpen(true);else if(deskConfigured)window.location.assign("/api/savannah/auth/login");else setDeskNotice("Google sign-in setup pending: the private Desk is locked.");}}>DESK {deskItems.length ? `(${deskItems.length})` : ""}</button><span className="savannah-dot" aria-hidden="true" /> CTRL+LOVE / #4</div>
       </header>
 
       {deskNotice && !deskOpen && <div role="status" className="savannah-lock-notice" onClick={()=>setDeskNotice("")}>{deskNotice}</div>}
@@ -572,7 +572,7 @@ Status: UNSENT · no delivery channel connected.`;
         .savannah-brand { font:normal 34px/1 Georgia,serif; letter-spacing:-.045em; }
         .savannah-brand span { color:#d7b49b; }
         .savannah-brand-right { display:flex; align-items:center; gap:8px; font-size:10px; font-weight:750; letter-spacing:.12em; color:#b8b6b1; }
-        .savannah-dot { width:6px; height:6px; border-radius:50%; background:#9ab59c; }
+        .savannah-dot { width:6px; height:6px; border-radius:50%; background:#aaa39a; }
         .savannah-chat-toggle { min-height:44px; background:#191817; color:#f5eee3; border:0; font:inherit; } .savannah-portrait.meeting-compact { flex:0 1 160px; } .savannah-mic-hint { display:flex; flex-shrink:0; justify-content:center; align-items:center; gap:12px; min-height:42px; font-size:10px; letter-spacing:.15em; font-weight:750; background:#191817; color:#f5eee3; }
         .savannah-mic-live::before { content:""; display:inline-block; width:6px; height:6px; margin-right:9px; border-radius:50%; background:#a7dfac; vertical-align:middle; }
         .savannah-mic-hint button { background:none; border:none; font-size:17px; color:#f5eee3; padding:8px; cursor:pointer; }
