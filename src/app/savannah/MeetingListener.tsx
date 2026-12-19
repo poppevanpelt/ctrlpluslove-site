@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { openSpeechMeter } from "./speech-meter";
 import { MeetingQueue } from "./meeting-queue";
 import { saveAudio, readAudio, checkAudioVault, type AudioSegment } from "./audio-vault";
 
@@ -225,22 +226,15 @@ export default function MeetingListener(props: Props) {
     setStatus("Opening meeting microphone…");
     const token = ++generation.current;
     let stream: MediaStream | null = null;
-    let context: AudioContext | null = null;
+    let meter: ReturnType<typeof openSpeechMeter> = null;
     try {
       if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") throw new Error("Meeting microphone is unavailable in this browser.");
       stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       if (!mounted.current || token !== generation.current) { stream.getTracks().forEach(t => t.stop()); return; }
-      context = new AudioContext();
-      await context.resume();
-      const source = context.createMediaStreamSource(stream);
-      const analyser = context.createAnalyser();
-      analyser.fftSize = 1024;
-      source.connect(analyser);
-      const samples = new Float32Array(analyser.fftSize);
+      meter = openSpeechMeter(stream);
       const mime = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm"].find(type => MediaRecorder.isTypeSupported(type));
       const tracks = stream.getAudioTracks();
       const recordingStream = stream;
-      const audioContext = context;
       let ended = false;
       let retryTimer = 0;
       let retryDelay = 2000;
@@ -376,7 +370,7 @@ export default function MeetingListener(props: Props) {
           setWordsReady(meetingWords.current.length > 0);
           setPendingCount(rows.filter(row => row.text === undefined).length);
           setRecoverable(pending || !saved);
-          setAudioStatus(storageFailed ? "Some audio could not be stored. Keep this page open and download the audio ZIP." : pending ? "Meeting ended. Audio saved on this device; transcription can resume later." : "Meeting ended. Stored segments processed; recording gaps cannot be excluded.");
+          setAudioStatus(storageFailed ? "Some audio could not be stored. Keep this page open and download the audio ZIP." : rows.length === 0 ? "No audio was saved for this meeting." : pending ? "Meeting ended. Audio saved on this device; transcription can resume later." : "Meeting ended. Stored segments processed; recording gaps cannot be excluded.");
           setBackupAvailable(rows.length > 0 || emergencyAudio.current.length > 0);
         } catch {
           if (valid()) { setRecoverable(true); setAudioStatus("Could not verify local storage. Keep this page open."); }
@@ -440,7 +434,7 @@ export default function MeetingListener(props: Props) {
         void wake?.release();
         if (capture?.state === "recording") { finalSegmentPending = true; capture.stop(); }
         recordingStream.getTracks().forEach(t => t.stop());
-        source.disconnect(); void audioContext.close();
+        meter?.close();
         if (valid()) { setActive(false); setFinishing(true); setRetry(false); sayStatus("Saving final audio locally…"); void finishLocally(); }
       }
       function dispose() { disposed = true; window.clearTimeout(finishTimer); window.clearTimeout(retryTimer); stop(); queue.cancel(); requests.abort(); }
@@ -468,11 +462,10 @@ export default function MeetingListener(props: Props) {
         tracks.forEach(track => { if (!track.enabled) track.enabled = true; });
         captureHealth();
         if (!capture || capture.state !== "recording" || callbacks.current.speaking) return;
-        analyser.getFloatTimeDomainData(samples);
-        let power = 0;
-        for (const sample of samples) power += sample * sample;
+        const level = meter?.level();
+        if (level == null) return;
         const now = performance.now();
-        if (Math.sqrt(power / samples.length) > 0.018) { speechFrames++; silenceAt = 0; }
+        if (level > 0.018) { speechFrames++; silenceAt = 0; }
         else if (speechFrames >= 5) {
           if (!silenceAt) silenceAt = now;
           if (now - silenceAt > 1800 && now - segmentStarted > 2500) capture.stop();
@@ -482,7 +475,7 @@ export default function MeetingListener(props: Props) {
       sayStatus("Meeting listening is active.");
     } catch (error) {
       control.current?.dispose(); control.current = null;
-      stream?.getTracks().forEach(t => t.stop()); void context?.close();
+      stream?.getTracks().forEach(t => t.stop()); meter?.close();
       if (mounted.current) { callbacks.current.onActive(false); setStatus(error instanceof Error ? error.message : "Could not open the meeting microphone."); }
     } finally { if (mounted.current) setOpening(false); }
   }
