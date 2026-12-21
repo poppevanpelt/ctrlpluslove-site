@@ -133,6 +133,7 @@ export function DecisionColliderInstrument({
         <h1 id="decision-collider-title">Decision Collider</h1>
         <p className={styles.decision}>Should we launch this product now?</p>
         <p className={styles.kicker}>Illustrative scenario / not a live measurement</p>
+        {!embedded && <p><Link href="/instrumentarium/decision-collider.html" className={styles.returnLink}>Inspect 360° + operating specifications ↗</Link></p>}
       </header>
 
       <section className={styles.stage} aria-live="polite">
