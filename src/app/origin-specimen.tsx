@@ -11,24 +11,39 @@ type OriginSpecimenProps = {
   title: string;
   story: string;
   sources: readonly EvidenceSource[];
+  research?: { question: string; observation: string; falsification: string };
 };
 
-export function OriginSpecimen({ specimen, title, story, sources }: OriginSpecimenProps) {
+export function OriginSpecimen({ specimen, title, story, sources, research }: OriginSpecimenProps) {
   return (
     <aside className={styles.shell} aria-label={`${title} provenance and evidence`}>
       <div className={styles.plate}>
-        <span>VON SCHMAALHAUZEN TRAPDOOR</span>
+        <span>{research ? "RESEARCH CONTEXT" : "VON SCHMAALHAUZEN TRAPDOOR"}</span>
         <strong>ORIGIN SPECIMEN {specimen}</strong>
       </div>
 
       <div className={styles.grid}>
         <section className={styles.origin}>
-          <p className={styles.label}>APOCRYPHAL PROVENANCE / NOT EVIDENCE</p>
-          <h2>{title}</h2>
-          <p>{story}</p>
-          <small>
-            Institute folklore. Included as provenance, never as proof.
-          </small>
+          {research ? (
+            <>
+              <p className={styles.label}>THE QUESTION / THE OBSERVATION</p>
+              <h2>{research.question}</h2>
+              <p>{research.observation}</p>
+              <p><strong>What would challenge the hypothesis?</strong> {research.falsification}</p>
+              <details>
+                <summary>Institute folklore (fiction, not evidence)</summary>
+                <h3>{title}</h3>
+                <p>{story}</p>
+              </details>
+            </>
+          ) : (
+            <>
+              <p className={styles.label}>APOCRYPHAL PROVENANCE / NOT EVIDENCE</p>
+              <h2>{title}</h2>
+              <p>{story}</p>
+              <small>Institute folklore. Included as provenance, never as proof.</small>
+            </>
+          )}
         </section>
 
         <section className={styles.evidence}>
