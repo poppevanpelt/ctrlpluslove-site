@@ -133,7 +133,7 @@ export default function InstrumentRoomPage() {
                 <span className={styles.pull}>PULL TO INSPECT</span>
               </summary>
               <div className={styles.drawer}>
-                <div><span>WHY IT EXISTS</span><p>{instrument.why}</p></div>
+                <div><span>WHY IT EXISTS</span><p>{instrument.why}</p>{instrument.no === "001" && <p><Link href="/instrumentarium/decision-collider.html">INSPECT 360° + OPERATING SPECIFICATIONS ↗</Link></p>}</div>
                 {instrument.href ? <Link href={instrument.href}>{instrument.action ?? "OPEN"} ↗</Link> : <span className={styles.noDoor}>NO PUBLIC DOOR YET</span>}
               </div>
             </details>
