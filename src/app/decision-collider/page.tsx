@@ -7,6 +7,11 @@ export default function DecisionCollider() {
       <DecisionColliderInstrument />
       <OriginSpecimen
         specimen="001"
+        research={{
+          question: "Can intelligent people agree while working from incompatible assumptions?",
+          observation: "Apparent agreement can conceal different definitions, evidence and consequences. The six-stage demonstrator makes competing viewpoints visible in a fictional launch decision.",
+          falsification: "Compare structured dissent with an ordinary discussion on matched decisions. If it does not improve the detection of hidden assumptions or evidence gaps, revisit the protocol.",
+        }}
         title="The Harvard Bicycle Incident, 1987"
         story="Institute folklore holds that Prof. Dr. H. von Schmaalhauzen was cycling past Harvard when he heard five professors agree on lunch while each appeared to mean a different restaurant. He stopped, drew six chambers on the back of a parking ticket, and wrote: first collide the definitions. The ticket has never been found."
         sources={[

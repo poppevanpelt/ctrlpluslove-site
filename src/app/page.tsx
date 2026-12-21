@@ -11,86 +11,97 @@ import { homepageRoomPersonas } from "./room-personas-data";
 const stages = [
   { no:"01", verb:"OBSERVE.", name:"ctrl+live", line:"Your market is changing faster than your monthly research reports can tell you.", detail:"Notice what matters before it becomes obvious.", price:"Ongoing watch", href:"mailto:poppevanpelt@gmail.com?subject=Show%20me%20ctrl%2Blive", kind:"observe" },
   { no:"02", verb:"ANALYSE.", name:"Decision Stress-Test + Synthetic Audience Test", line:"You're about to approve a €250,000 initiative. Everyone agrees. Nobody has seriously challenged the underlying assumptions.", detail:"Before you commit, make the decision defend itself.", price:"From €4,500 · tests scoped separately", href:"/stress-test/", kind:"analyse" },
-  { no:"03", verb:"ACCELERATE.", name:"ctrl+2go", line:"Eight expensive people are about to spend an hour discussing something that might not require a meeting.", detail:"Find out before they enter the room. Then turn useful findings into a working prototype, instrument or system.", price:"A few days · the system stays", href:"/2go/", kind:"accelerate" },
+  { no:"03", verb:"ACCELERATE.", name:"ctrl+2go", line:"An important decision has been made, but the next useful step remains unclear.", detail:"Turn the decision into a small, testable next move — a working prototype, instrument or system.", price:"A few days · the system stays", href:"/2go/", kind:"accelerate" },
 ] as const;
 
-const instruments = [
-  ["01","Decision Accelerator","Puts better judgment into motion.","collider","/decision-accelerator/","RUN INSTRUMENT"],
-  ["02","Meeting Filter","Test whether a meeting deserves to exist before anyone enters the room.","meeting","/meeting-filter/","RUN FILTER"],
-  ["03","Decision Memory","Keep the evidence, assumptions and reversals that created a decision.","opposition","/decision-memory/","OPEN MEMORY"],
-  ["04","Prompt Shoppe","Find the real judgment hidden inside the instruction before tuning the prompt.","signal","/prompt-shoppe/","OPEN SHOPPE"],
-  ["05","PURGE","Remove what can disappear without damaging the thing that matters.","nothing","/purge/","START PURGE"],
-  ["06","Brand Survival","See how much can disappear before the brand stops being itself.","transplant","/brand-survival/","RUN INSTRUMENT"],
-  ["07","Decision Collider","Collide assumptions before people collide.","collider","/decision-collider/","RUN COLLIDER"],
-  ["08","AI-Y-fier","See what happens when clear language gets inflated into AI jargon.","signal","/ai-y-fier/","RUN AI-Y-FIER"],
-  ["09","ctrl+SWAT","Detect. Judge. Build. Dispatch before the moment disappears.","meeting","/swat/","ENTER SWAT"],
-  ["10","ctrl+FIZZ","Carbonated judgment for meetings that have gone flat.","opposition","/fizz/","OPEN BOTTLE"],
-  ["11","ctrl+CHASE","Keep a question moving until it produces evidence or earns its death.","nothing","/chase/","START CHASE"],
-  ["12","Radar","Watch signals, pressure and movement before the market names them.","signal","/radar/","OPEN RADAR"],
-  ["13","Table of Indecisive Elements","Explore the forces shaping a human decision.","signal","/table-of-indecisive-elements/","EXPLORE TABLE"],
-  ["14","ctrl+DOSE","Makes the difference between useful enthusiasm and overload visible.","signal","/dose/","EXPLORE DOSE"],
-] as const;
-
-const instrumentFamilies: Record<string, "observe" | "analyse" | "accelerate"> = {
-  "01":"accelerate", "02":"analyse", "03":"observe", "04":"analyse",
-  "05":"accelerate", "06":"analyse", "07":"analyse", "08":"analyse",
-  "09":"accelerate", "10":"accelerate", "11":"observe", "12":"observe", "13":"analyse", "14":"observe",
+type FeaturedInstrument = {
+  name: string;
+  question: string;
+  method: string;
+  limit: string;
+  state: string;
+  family: "observe" | "analyse";
+  href: string;
+  action: string;
+  image?: string;
+  imageAlt?: string;
+  readout?: readonly string[];
+  inspectHref?: string;
 };
 
-const instrumentImages: Record<string, string> = {
-  "05": "/purge-1964.webp",
-  "08": "/ai-y-fier-1964.webp",
-  "09": "/swat-1964.webp",
-  "10": "/fizz-1964.webp",
-  "11": "/chase-1964.webp",
-  "01": "/decision-engine.webp",
-  "02": "/judgment-analyser-017.webp",
-  "03": "/experimental-decision-analyzer.webp",
-  "04": "/shoppe/poppes-prompt-shoppe.webp",
-  "06": "/judgment-analyser-042.webp",
-  "07": "/decision-collider.webp",
-  "12": "/pattern-detector.webp",
-  "13": "/table-of-indecisive-elements.webp",
-};
-
-const missingInstrumentArt: Record<string, {label:string; motif:string}> = {
-  "01": { label:"DECISION / ACCELERATOR", motif:"accelerator" },
-  "02": { label:"MEETING / FILTER", motif:"meeting" },
-  "03": { label:"DECISION / MEMORY", motif:"memory" },
-  "05": { label:"PURGE / REMOVE", motif:"purge" },
-  "06": { label:"BRAND / SURVIVAL", motif:"survival" },
-  "07": { label:"DECISION / COLLIDER", motif:"collider" },
-  "08": { label:"AI-Y / FIER", motif:"inflation" },
-  "09": { label:"CTRL / SWAT", motif:"swat" },
-  "10": { label:"CTRL / FIZZ", motif:"fizz" },
-  "11": { label:"CTRL / CHASE", motif:"chase" },
-  "12": { label:"LIVE / RADAR", motif:"radar" },
-  "14": { label:"CTRL / DOSE", motif:"radar" },
-};
-
-function InstrumentArtwork({ no }: { no: string }) {
-  const art = missingInstrumentArt[no];
-  if (!art) return null;
-  return (
-    <div className={`${styles.artwork} ${styles[`art_${art.motif}`]}`}>
-      <span className={styles.artworkIndex}>ctrl+love / CL–{no}</span><span className={styles.instrumentFastener} aria-hidden="true" /><span className={styles.instrumentPilot} aria-hidden="true" />
-      <svg className={styles.artworkDiagram} viewBox="0 0 480 260" aria-hidden="true">
-        {no === "01" && <><circle cx="120" cy="130" r="61" fill="none" stroke="currentColor" strokeWidth="3"/><circle cx="120" cy="130" r="23" fill="#171717"/><path d="M191 130H357" stroke="currentColor" strokeWidth="10" strokeLinecap="square"/><path d="M316 86L365 130 316 174" stroke="currentColor" strokeWidth="10" fill="none"/><circle cx="411" cy="130" r="27" fill="#171717"/></>}
-        {no === "02" && <><path d="M55 55H425M55 128H425M55 201H425M112 24V236M240 24V236M368 24V236" stroke="currentColor" strokeWidth="1.5" opacity=".3"/><circle cx="240" cy="128" r="67" fill="#151515"/><path d="M205 127l24 24 46-51" stroke="#f4ead8" strokeWidth="10" strokeLinecap="square" fill="none"/><path d="M63 43h96" stroke="currentColor" strokeWidth="5"/></>}
-        {no === "03" && <><path d="M65 208H415" stroke="currentColor" strokeWidth="2"/><path d="M86 180L160 128 230 163 300 69 395 91" stroke="currentColor" strokeWidth="6" fill="none"/>{[[86,180],[160,128],[230,163],[300,69],[395,91]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r={i===3?23:13} fill={i===3?"#f3efe5":"#171717"}/><circle cx={x} cy={y} r="5" fill={i===3?"#171717":"#f3efe5"}/></g>)}</>}
-        {no === "05" && <><rect x="110" y="43" width="260" height="180" stroke="currentColor" strokeWidth="3" fill="none"/><path d="M140 78H340M140 116H340M140 154H340M140 192H340" stroke="currentColor" strokeWidth="7" opacity=".26"/><path d="M84 232L396 22" stroke="#171717" strokeWidth="24"/><path d="M86 232L395 22" stroke="#fbf4e8" strokeWidth="2"/></>}
-        {no === "06" && <><circle cx="240" cy="131" r="94" stroke="currentColor" strokeWidth="2" fill="none"/><circle cx="240" cy="131" r="64" stroke="currentColor" strokeWidth="4" fill="none"/><circle cx="240" cy="131" r="35" fill="#171717"/><path d="M240 17V245M126 131H354" stroke="currentColor" strokeWidth="1.8"/><path d="M120 56L360 204" stroke="currentColor" strokeWidth="8" opacity=".3"/></>}
-        {no === "07" && <><circle cx="135" cy="130" r="67" stroke="currentColor" strokeWidth="4" fill="none"/><circle cx="345" cy="130" r="67" stroke="currentColor" strokeWidth="4" fill="none"/><path d="M180 130H300M208 105L245 130 208 155M272 105L235 130 272 155" stroke="currentColor" strokeWidth="9" fill="none"/><circle cx="240" cy="130" r="24" fill="#171717"/><path d="M135 42V65M345 195V218" stroke="currentColor" strokeWidth="4"/></>}
-        {no === "08" && <><rect x="52" y="93" width="104" height="74" stroke="currentColor" strokeWidth="4" fill="none"/><path d="M77 118H129M77 141H111" stroke="currentColor" strokeWidth="6"/><path d="M169 130H257M227 100L258 130 227 160" stroke="currentColor" strokeWidth="8" fill="none"/><circle cx="350" cy="130" r="86" stroke="currentColor" strokeWidth="3" fill="none"/><circle cx="350" cy="130" r="55" stroke="currentColor" strokeWidth="3" fill="none"/><path d="M317 129L341 153 387 106" stroke="currentColor" strokeWidth="8" fill="none"/></>}
-        {no === "09" && <><path d="M54 200H426" stroke="currentColor" strokeWidth="2"/><rect x="74" y="72" width="75" height="112" fill="#171717"/><rect x="160" y="48" width="75" height="136" fill="#171717" opacity=".72"/><rect x="246" y="95" width="75" height="89" fill="#171717" opacity=".46"/><path d="M335 169L393 65" stroke="currentColor" strokeWidth="12" strokeLinecap="square"/><path d="M367 65H396V94" stroke="currentColor" strokeWidth="9" fill="none"/></>}
-        {no === "10" && <><path d="M170 214L214 51H273L314 214Z" stroke="currentColor" strokeWidth="4" fill="none"/><path d="M187 155Q242 139 297 155L314 214H170Z" fill="#171717" opacity=".8"/>{[[155,56,10],[287,44,17],[334,98,9],[234,17,8],[356,35,5],[114,118,6]].map(([x,y,r],i)=><circle key={i} cx={x} cy={y} r={r} fill="none" stroke="currentColor" strokeWidth="3"/>)}</>}
-        {no === "11" && <><path d="M60 190C130 190 122 68 202 68S283 205 350 205 404 110 418 64" stroke="currentColor" strokeWidth="9" fill="none" strokeLinecap="round"/><circle cx="60" cy="190" r="18" fill="#171717"/><circle cx="418" cy="64" r="21" fill="#171717"/><path d="M375 37L419 64 390 106" stroke="#f9f3e5" strokeWidth="5" fill="none"/></>}
-        {(no === "12" || no === "14") && <><circle cx="240" cy="130" r="112" stroke="currentColor" strokeWidth="2" fill="none"/><circle cx="240" cy="130" r="77" stroke="currentColor" strokeWidth="2" opacity=".7" fill="none"/><circle cx="240" cy="130" r="42" stroke="currentColor" strokeWidth="2" opacity=".5" fill="none"/><path d="M240 18V242M128 130H352" stroke="currentColor" strokeWidth="2"/><path d="M240 130L323 53A112 112 0 0 1 351 115Z" fill="#171717" opacity=".85"/><circle cx="318" cy="97" r="9" fill="#f9f3e5"/></>}
-      </svg>
-      <span className={styles.artworkLabel}>{art.label}</span><span className={styles.instrumentPlate}>INSTRUMENT DIVISION · {no}</span>
-    </div>
-  );
-}
+const featuredInstruments: readonly FeaturedInstrument[] = [
+  {
+    name: "ctrl+click",
+    question: "When do separate signals become a coherent human experience?",
+    method: "Mark the moments you feel music click. Compare your timestamps with audio-derived candidates.",
+    limit: "Subjective observations and signal heuristics, not an emotion detector.",
+    state: "OBSERVATION PROTOTYPE",
+    family: "observe",
+    href: "/click-o-meter/",
+    action: "TRY THE EXPERIMENT",
+    readout: ["PULSE", "SPECTRAL CHANGE", "ENERGY LIFT", "HUMAN MARKS"],
+  },
+  {
+    name: "The Friction Machine",
+    question: "At what point does a human being abandon an intention?",
+    method: "Log customer encounters, active minutes and remaining intention on a self-reported scale.",
+    limit: "A field observation, not a population-wide measure or employee score.",
+    state: "FIELD TEST",
+    family: "observe",
+    href: "/friction-machine.html",
+    action: "RUN A FIELD TEST",
+    readout: ["STARTING INTENTION", "ENCOUNTER", "TIME SPENT", "REMAINING INTENTION"],
+  },
+  {
+    name: "Decision Collider",
+    question: "Can intelligent people agree while working from incompatible assumptions?",
+    method: "Follow six stages of structured collision: five perspectives and the missing seat.",
+    limit: "Illustrative scenario, not a live prediction. Judgment stays human.",
+    state: "WORKING DEMONSTRATOR",
+    family: "analyse",
+    href: "/decision-collider/",
+    action: "RUN THE DEMONSTRATOR",
+    image: "/decision-collider.webp",
+    imageAlt: "Concept render of the cream metal Decision Collider",
+    inspectHref: "/instrumentarium/decision-collider.html",
+  },
+  {
+    name: "Brand Survival",
+    question: "How much can we remove before recognition disappears?",
+    method: "Compare recognition across successive cue-removal stages and a control condition.",
+    limit: "Batch 001 records recognition observations; no validated survival threshold yet.",
+    state: "RESEARCH PROTOTYPE",
+    family: "analyse",
+    href: "/brand-survival/",
+    action: "EXPLORE THE PROTOCOL",
+    image: "/judgment-analyser-042.webp",
+    imageAlt: "Brand Survival instrument concept render",
+  },
+  {
+    name: "The Empty Seat",
+    question: "Whose absence is shaping our judgment?",
+    method: "Identify missing constituencies and record what evidence or consultation could change the decision.",
+    limit: "Human-led inquiry, not a prediction of absent people's views.",
+    state: "HUMAN-LED PROTOTYPE",
+    family: "analyse",
+    href: "/empty-seat.html",
+    action: "RUN THE PROTOCOL",
+    image: "/cabinet/assets/objects/opposition-seat.webp",
+    imageAlt: "Empty orange chair at an instrument-room table",
+  },
+  {
+    name: "Elemental Scanner",
+    question: "What happens to conviction and doubt when AI enters the decision?",
+    method: "Explore how trust, uncertainty and conviction might interact in AI-assisted judgment.",
+    limit: "Research in development. The related model uses illustrative relationships, not fitted psychological data.",
+    state: "RESEARCH IN DEVELOPMENT",
+    family: "observe",
+    href: "/table-of-indecisive-elements/",
+    action: "EXPLORE THE RELATED MODEL",
+    image: "/table-of-indecisive-elements.webp",
+    imageAlt: "Concept illustration of the related Table of Indecisive Elements",
+  },
+];
 
 export default function Home() {
   return (
@@ -163,26 +174,45 @@ export default function Home() {
       </section>
 
       <section className={styles.section} id="instruments">
-        <div className={styles.kicker}>Pressure, not prompts.</div>
+        <div className={styles.kicker}>Instruments for human judgment</div>
         <h2>Man-made machines.</h2>
-        <p className={styles.instrumentInvite}>Born from human observations. Built to explore them. Contains traces of real life.</p><div className={styles.instrumentQuickstart}><a href="/stress-test/" data-family="analyse"><span>01 / BEFORE YOU COMMIT</span><strong>Everyone agrees on a €250,000 initiative.</strong><p>Challenge the assumptions before committing resources.</p></a><a href="/radar/" data-family="observe"><span>02 / BEFORE IT BECOMES OBVIOUS</span><strong>Your market is changing faster than your reports.</strong><p>Explore emerging signals and decide which deserve attention.</p></a><a href="/meeting-filter/" data-family="accelerate"><span>03 / BEFORE THE MEETING</span><strong>Eight people are about to spend an hour in a room.</strong><p>Test whether the meeting needs to happen at all.</p></a></div>
-        <div className={styles.instruments}>
-          {instruments.filter(([no]) => ["01", "02", "03", "04", "05", "06", "07", "12", "13"].includes(no)).map(([no,name,line,kind,href,action]) => (
-            <a className={styles.instrument} href={href} key={no} data-family={instrumentFamilies[no]} aria-label={`${action}: ${name}`}>
-              <div className={`${styles.instrumentVisual} ${styles[kind]} ${instrumentImages[no] && no !== "04" ? styles.photographicInstrument : ""}`} aria-hidden="true">
-                {instrumentImages[no] ? <img src={instrumentImages[no]} alt="" loading="lazy" /> : <InstrumentArtwork no={no} />}
+        <p className={styles.instrumentInvite}>Every instrument begins with something we notice about human behaviour. Some become working tools. Others begin as questions we have not yet answered.</p>
+        <div className={styles.featuredResearch}>
+          {featuredInstruments.map((instrument) => (
+            <article key={instrument.name} className={styles.researchInstrument} data-family={instrument.family}>
+              <div className={styles.researchVisual}>
+                {instrument.image ? (
+                  <img src={instrument.image} alt={instrument.imageAlt || ""} loading="lazy" />
+                ) : (
+                  <div className={styles.researchReadout} aria-hidden="true">
+                    <div className={styles.readoutHeader}><span>{instrument.name}</span><span>OPERATING INPUTS</span></div>
+                    {instrument.readout?.map((channel) => (
+                      <div className={styles.readoutRow} key={channel}><span>{channel}</span><i /></div>
+                    ))}
+                  </div>
+                )}
               </div>
-              <div className={styles.instrumentCopy}>
-                <span className={styles.num}>{no} / {instrumentFamilies[no]}</span>
-                <h3>{name}</h3>
-                <p>{line}</p>
-                <strong>{action} ↗</strong>
+              <div className={styles.researchCopy}>
+                <span className={styles.researchState}>{instrument.state}</span>
+                <h3>{instrument.name}</h3>
+                <p className={styles.researchQuestion}>{instrument.question}</p>
+                <dl className={styles.researchSpecs}>
+                  <div><dt>METHOD</dt><dd>{instrument.method}</dd></div>
+                  <div><dt>LIMIT</dt><dd>{instrument.limit}</dd></div>
+                </dl>
+                <div className={styles.researchActions}>
+                  <a href={instrument.href}>{instrument.action} ↗</a>
+                  {instrument.inspectHref && <a className={styles.researchSecondary} href={instrument.inspectHref}>INSPECT 360° + SPECS ↗</a>}
+                </div>
               </div>
-            </a>
+            </article>
           ))}
         </div>
-        <div className={styles.instrumentInvite}><p><strong>The Empty Seat.</strong> Ever left a meeting wondering whose perspective was missing? We did. So we started exploring it. <a href="/instruments/">Explore the Missing Seat prototype ↗</a></p><p><strong>The Click-o-Meter.</strong> That inexplicable moment when everything comes together. We wanted to understand it. <a href="/click-o-meter/">Try the instrument ↗</a></p><p><strong>The Silence Machine.</strong> Ever felt that one more opinion would make things worse? So did we. Sometimes the most useful contribution is none at all.</p></div>
-        <a className={styles.cabinetLink} href="/instruments/">Explore the full instrument list</a>
+        <div className={styles.researchPrinciple}>
+          <strong>Curiosity is not evidence.</strong>
+          <p>We distinguish observations, hypotheses, related research and tested findings. An instrument must be able to tell us what would change our minds.</p>
+        </div>
+        <a className={styles.cabinetLink} href="/instruments/">Explore the full instrument room ↗</a>
       </section>
 
       <section className={styles.section} id="difference">
