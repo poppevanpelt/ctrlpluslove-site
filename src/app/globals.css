@@ -16110,3 +16110,11 @@ vapi-widget {
   .savannah-home-launcher img { width:38px !important; height:38px !important; }
   .savannah-home-launcher-label,.savannah-home-launcher-arrow { display:none; }
 }
+
+
+/* Use the main site typeface for Savannah's UI without touching its interaction code. */
+.savannah-shell,
+.savannah-shell :is(.savannah-brand,.savannah-intro p,.savannah-hint,.savannah-pending,.savannah-inbox-heading,.savannah-inbox-heading small,.savannah-inbox-preview,.savannah-inbox-preview small,.savannah-inbox-studio label,.savannah-inbox-studio input:not([type=checkbox]),.savannah-inbox-studio textarea,.savannah-desk,.savannah-desk textarea) {
+  font-family: var(--ctrl-font-sans) !important;
+}
+.savannah-shell .savannah-brand { font-weight: 800 !important; }
