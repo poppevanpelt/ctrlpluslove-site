@@ -156,14 +156,14 @@ export default function Home() {
             <p className={styles.caseNote}>Prototype examples; intended outputs, not measured production results.</p>
             <a className={styles.cabinetLink} href="https://holyfools.nl/" target="_blank" rel="noopener noreferrer">Visit Holy Fools ↗</a>
           </article>
-          <article className={styles.caseHero}>
+          <article className={`${styles.caseHero} ${styles.fitzCase}`}>
             <div className={styles.caseCopy}>
               <span className={styles.num}>FITZROY / COLLABORATION</span>
               <h3>An object became an invitation.</h3>
               <p>Fitzroy’s Mischa used the steel-ball language to invite ctrl+love into a collaboration.</p>
             </div>
             <div className={styles.fitzVisual}>
-              <video className={styles.fitzVideo} muted playsInline controls preload="none">
+              <video className={styles.fitzVideo} aria-label="Fitzroy steel-ball collaboration film" muted playsInline controls preload="metadata">
                 <source src="/home/fitzroy-steel-ball-clean.mp4" type="video/mp4" />
               </video>
             </div>

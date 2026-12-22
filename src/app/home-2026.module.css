@@ -578,3 +578,11 @@
 .reduction .holyTool p:last-child{margin-bottom:0}
 @media(max-width:850px){.reduction .holyShowcase{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.reduction .differenceComparison{grid-template-columns:minmax(0,1fr)}.reduction .differenceComparison>div+div{border-left:0;border-top:1px solid var(--ink)}}
+
+/* Give Fitzroy's film the space; keep the short case copy vertically centred. */
+.reduction .caseHero.fitzCase{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:stretch}
+.reduction .fitzCase .caseCopy{justify-content:center;min-width:0}
+.reduction .fitzCase .caseCopy h3{font-size:clamp(25px,3vw,44px);line-height:1.04}
+.reduction .fitzCase .fitzVisual{width:100%;min-width:0;max-height:none;aspect-ratio:16/9;align-self:center}
+.reduction .fitzCase .fitzVideo{width:100%;height:100%;object-fit:contain;display:block}
+@media(max-width:850px){.reduction .caseHero.fitzCase{grid-template-columns:minmax(0,1fr)}.reduction .fitzCase .fitzVisual{border-left:0;border-top:1px solid var(--ink);height:auto;max-height:none}}
