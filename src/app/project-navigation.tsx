@@ -21,6 +21,8 @@ export function ProjectNavigation() {
 
   if (
     pathname === "/" ||
+    pathname === "/savannah-3" ||
+    pathname === "/savannah-3/" ||
     pathname === "/savannah-test" ||
     pathname === "/savannah-test/" ||
     pathname === "/bridgefund-ted" ||

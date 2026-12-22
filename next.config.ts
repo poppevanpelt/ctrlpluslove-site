@@ -93,6 +93,10 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        source: "/savannah-3/:path*",
+        headers: securityHeaders.map((header) => header.key === "Content-Security-Policy" ? { ...header, value: header.value.replace("frame-src 'self' https://daily.co https://*.daily.co", "frame-src 'self' https://daily.co https://*.daily.co https://savannah-meeting-companion.lovable.app") } : header),
+      },
+      {
         source: "/",
         headers: [
           { key: "Cache-Control", value: "no-store, max-age=0, must-revalidate" },

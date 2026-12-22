@@ -76,6 +76,7 @@ function describeError(error: unknown) {
 
 export function SavannahWidget() {
   const pathname = usePathname();
+  if (pathname === "/savannah-3" || pathname === "/savannah-3/") return null;
   if (HOLY_FOOLS_SAVANNAH_PAUSED && isHolyFoolsPath(pathname)) {
     return pathname.startsWith("/savannah-room/") ? null : <SavannahPaused />;
   }
