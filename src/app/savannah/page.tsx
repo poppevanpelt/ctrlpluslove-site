@@ -543,14 +543,14 @@ Status: UNSENT · no delivery channel connected.`;
       <style jsx>{`
         .savannah-lock-notice { position:absolute; top:74px; left:10px; right:10px; z-index:30; padding:13px; background:#26221e; color:#fff; text-align:center; font-size:12px; cursor:pointer; }
         .savannah-inbox-studio { max-width:720px; border-top:2px solid #1a1917; margin-top:32px; padding:22px 0; }
-        .savannah-inbox-heading { display:flex; align-items:baseline; justify-content:space-between; font:24px Georgia,serif; }
-        .savannah-inbox-heading small { font:10px Arial,sans-serif; letter-spacing:.12em; color:#777; }
-        .savannah-inbox-preview { margin:17px 0; background:#1d1c1a; color:#f3eddf; padding:18px; white-space:pre-wrap; font:16px/1.45 Georgia,serif; }\n        .savannah-inbox-preview small { font:10px Arial,sans-serif; color:#bcb3a6; letter-spacing:.1em; }\n        .savannah-inbox-studio label { display:block; margin:15px 0; font:10px Arial,sans-serif; letter-spacing:.08em; font-weight:700; }
-        .savannah-inbox-studio input:not([type=checkbox]), .savannah-inbox-studio textarea { display:block; box-sizing:border-box; width:100%; margin-top:6px; padding:12px; border:1px solid #aca59a; background:#fffcf6; color:#191817; font:15px Arial,sans-serif; }
+        .savannah-inbox-heading { display:flex; align-items:baseline; justify-content:space-between; font:24px var(--ctrl-font-sans); }
+        .savannah-inbox-heading small { font:10px var(--ctrl-font-sans); letter-spacing:.12em; color:#777; }
+        .savannah-inbox-preview { margin:17px 0; background:#1d1c1a; color:#f3eddf; padding:18px; white-space:pre-wrap; font:16px/1.45 var(--ctrl-font-sans); }\n        .savannah-inbox-preview small { font:10px var(--ctrl-font-sans); color:#bcb3a6; letter-spacing:.1em; }\n        .savannah-inbox-studio label { display:block; margin:15px 0; font:10px var(--ctrl-font-sans); letter-spacing:.08em; font-weight:700; }
+        .savannah-inbox-studio input:not([type=checkbox]), .savannah-inbox-studio textarea { display:block; box-sizing:border-box; width:100%; margin-top:6px; padding:12px; border:1px solid #aca59a; background:#fffcf6; color:#191817; font:15px var(--ctrl-font-sans); }
         .savannah-inbox-studio .savannah-inbox-consent { display:flex; align-items:center; gap:9px; line-height:1.35; }
         .savannah-inbox-footnote { color:#666057; font-size:12px; }
         .savannah-desk-trigger { background:transparent; border:1px solid #706b63; color:#eee8dc; font:inherit; font-size:10px; padding:8px 10px; cursor:pointer; }
-        .savannah-desk { position:absolute; z-index:40; inset:0; overflow:auto; background:#f1ede4; color:#181715; padding:calc(18px + env(safe-area-inset-top)) clamp(18px,5vw,50px) 28px; font:14px/1.45 Arial,sans-serif; }
+        .savannah-desk { position:absolute; z-index:40; inset:0; overflow:auto; background:#f1ede4; color:#181715; padding:calc(18px + env(safe-area-inset-top)) clamp(18px,5vw,50px) 28px; font:14px/1.45 var(--ctrl-font-sans); }
         .savannah-desk-top { display:flex; justify-content:space-between; gap:12px; align-items:center; font-size:20px; letter-spacing:-.03em; }
         .savannah-desk-top button,.savannah-desk-actions button,.savannah-desk-save,.savannah-desk-list button { background:#191817; color:#fffaf1; border:0; padding:11px 13px; cursor:pointer; font-size:10px; letter-spacing:.07em; }
         .savannah-desk-disclaimer { max-width:660px; padding:12px 0; border-bottom:1px solid #bcb6aa; color:#635e55; }
@@ -558,7 +558,7 @@ Status: UNSENT · no delivery channel connected.`;
         .savannah-desk-actions button:disabled { opacity:.45; cursor:default; }
         .savannah-desk-label { display:block; font-size:11px; letter-spacing:.09em; margin-bottom:8px; }
         .savannah-desk-label select { display:block; margin-top:7px; padding:10px; max-width:100%; }
-        .savannah-desk textarea { display:block; box-sizing:border-box; width:100%; max-width:720px; padding:12px; border:1px solid #a8a198; background:#fffdfa; color:#181715; font:15px/1.5 Arial,sans-serif; margin-bottom:10px; }
+        .savannah-desk textarea { display:block; box-sizing:border-box; width:100%; max-width:720px; padding:12px; border:1px solid #a8a198; background:#fffdfa; color:#181715; font:15px/1.5 var(--ctrl-font-sans); margin-bottom:10px; }
         .savannah-desk-save:disabled { opacity:.5; }
         .savannah-desk-notice { font-size:12px; color:#5a5349; }
         .savannah-desk-list { max-width:720px; margin-top:20px; }
@@ -567,9 +567,9 @@ Status: UNSENT · no delivery channel connected.`;
         .savannah-desk-list p { white-space:pre-wrap; overflow-wrap:anywhere; }
                 .savannah-talk-direct { display:flex; align-items:center; justify-content:center; min-height:46px; border:0; background:#191919; color:#f7f0e7; padding:0 16px; font-size:12px; font-weight:750; letter-spacing:.075em; cursor:pointer; }
         .savannah-talk-direct:disabled { opacity:.5; }
-        .savannah-shell { position:fixed; inset:0; z-index:2147483000; display:flex; flex-direction:column; overflow:hidden; background:#eeeae1; color:#161616; font-family:Arial,Helvetica,sans-serif; }
+        .savannah-shell { position:fixed; inset:0; z-index:2147483000; display:flex; flex-direction:column; overflow:hidden; background:#eeeae1; color:#161616; font-family: var(--ctrl-font-sans); }
         .savannah-topbar { padding:max(env(safe-area-inset-top),18px) 22px 14px; display:flex; flex-shrink:0; align-items:center; justify-content:space-between; background:#171717; color:#f1eee6; }
-        .savannah-brand { font:normal 34px/1 Georgia,serif; letter-spacing:-.045em; }
+        .savannah-brand { font:800 34px/1 var(--ctrl-font-sans); letter-spacing:-.045em; }
         .savannah-brand span { color:#d7b49b; }
         .savannah-brand-right { display:flex; align-items:center; gap:8px; font-size:10px; font-weight:750; letter-spacing:.12em; color:#b8b6b1; }
         .savannah-dot { width:6px; height:6px; border-radius:50%; background:#9ab59c; }
@@ -623,13 +623,13 @@ Status: UNSENT · no delivery channel connected.`;
         .savannah-intro.is-ready { opacity:1; transform:translateY(0); }
         @media (prefers-reduced-motion:reduce) { .savannah-portrait img, .savannah-portrait.is-thinking img, .savannah-portrait.is-listening img, .savannah-portrait.is-speaking img { animation:none !important; } }
         .savannah-eyebrow { font-size:10px; font-weight:700; letter-spacing:.18em; opacity:.74; }
-        .savannah-intro p { font:italic 30px/1.2 Georgia,serif; margin:7px 0 0; }
+        .savannah-intro p { font:italic 30px/1.2 var(--ctrl-font-sans); margin:7px 0 0; }
         .savannah-controls { display:flex; flex-shrink:0; min-height:48px; background:#222; color:#f6f0e8; border-bottom:1px solid #55514b; }
         .savannah-listen { display:flex; align-items:center; gap:9px; flex:1; min-width:0; text-align:left; padding:8px 16px; border:0; background:none; color:inherit; font-size:11px; font-weight:800; letter-spacing:.12em; cursor:pointer; }
         .savannah-play { font-size:23px; min-width:20px; font-weight:400; }
         .savannah-sound { padding:12px 15px; flex-shrink:0; border:0; border-left:1px solid #484640; background:#222; color:#c8c1b5; font-size:9px; font-weight:800; letter-spacing:.08em; cursor:pointer; }
         .savannah-thread { flex:0 1 32svh; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:7px 22px 16px; }
-        .savannah-hint { margin:18px 0 12px; font:italic 16px Georgia,serif; color:#746f68; }
+        .savannah-hint { margin:18px 0 12px; font:italic 16px var(--ctrl-font-sans); color:#746f68; }
         .savannah-starters { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:6px; }
         .savannah-starters button { border:1px solid #aaa297; background:#f9f6ef; color:#292521; border-radius:999px; padding:10px 12px; font-size:12px; cursor:pointer; text-align:left; }
         .savannah-starters button:hover,.savannah-starters button:focus-visible { background:#e1d9cd; }
@@ -638,7 +638,7 @@ Status: UNSENT · no delivery channel connected.`;
         .savannah-line-label { font-size:10px; font-weight:800; letter-spacing:.16em; color:#817970; }
         .savannah-line p { font-size:19px; line-height:1.42; margin:10px 0 0; }
         .savannah-user p { font-weight:700; }
-        .savannah-pending { font:italic 16px Georgia,serif; color:#807b74; }
+        .savannah-pending { font:italic 16px var(--ctrl-font-sans); color:#807b74; }
         .savannah-error { display:flex; flex-direction:column; gap:10px; padding:14px 0; color:#963f34; font-size:14px; }
         .savannah-error button { align-self:start; padding:8px 0; border:0; background:none; color:inherit; font-size:10px; font-weight:700; letter-spacing:.1em; }
         .savannah-compose { display:flex; gap:8px; flex-shrink:0; padding:7px 12px calc(8px + env(safe-area-inset-bottom)); border-top:1px solid #c9c2b9; background:#eeeae1; }

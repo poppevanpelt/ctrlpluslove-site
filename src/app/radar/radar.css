@@ -653,7 +653,7 @@
     inset .5rem .5rem 1rem rgba(255,255,255,.78),
     0 .65rem 1.4rem rgba(35,29,24,.16);
   color: #25211d;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: 2rem;
 }
 

@@ -1,4 +1,5 @@
 :root {
+  --ctrl-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color-scheme: light;
   --paper: #fafaf8;
   --paper-soft: #f2f1ed;
@@ -29,8 +30,7 @@
   --leading-secondary: 1.5;
   background: var(--paper);
   color: var(--ink);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  font-family: var(--ctrl-font-sans);
 }
 
 :root[data-theme="night"] {
@@ -9338,7 +9338,7 @@ h3 {
   background: var(--shop-cream);
   color: #0a0a0a;
   padding: 1.4rem 2.2rem 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--ctrl-font-sans);
 }
 
 .museum-store-header {
@@ -9497,7 +9497,7 @@ h3 {
 
 .museum-product-title h1 {
   max-width: 80%;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: clamp(1.35rem, 1.9vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -9683,7 +9683,7 @@ h3 {
 }
 
 .museum-drawer-heading h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: 2rem;
   letter-spacing: -0.04em;
 }
@@ -9738,7 +9738,7 @@ h3 {
 }
 
 .museum-cart-item strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: 1rem;
 }
 
@@ -12648,9 +12648,9 @@ h3 {
 .decision-collider-closing-section h2 {
   max-width: 14ch;
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: clamp(2.8rem, 7vw, 7rem);
-  font-weight: 400;
+  font-weight: 750;
   letter-spacing: -0.035em;
   line-height: 0.96;
   text-wrap: balance;
@@ -15313,9 +15313,9 @@ vapi-widget {
 
 .meeting-filter-heading h2 {
   max-width: 14ch;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: clamp(3.3rem, 7vw, 7rem);
-  font-weight: 400;
+  font-weight: 750;
   letter-spacing: -.055em;
   line-height: .88;
   text-wrap: balance;
@@ -15382,9 +15382,9 @@ vapi-widget {
   background: transparent;
   color: var(--ink);
   padding: clamp(1.25rem, 2.5vw, 1.9rem) 0;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: clamp(1.45rem, 2.6vw, 2.4rem);
-  font-weight: 400;
+  font-weight: 750;
   line-height: 1.06;
 }
 
@@ -15420,7 +15420,7 @@ vapi-widget {
   background: transparent;
   color: var(--ink);
   padding: .55rem .7rem;
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--ctrl-font-sans);
   font-size: .62rem;
   font-weight: 820;
   letter-spacing: .08em;
@@ -15509,9 +15509,9 @@ vapi-widget {
 }
 
 .meeting-filter-card h3 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: clamp(1.25rem, 2vw, 1.7rem);
-  font-weight: 400;
+  font-weight: 750;
   line-height: 1.05;
 }
 
@@ -15529,7 +15529,7 @@ vapi-widget {
 }
 
 .meeting-filter-close p {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: clamp(1.15rem, 1.8vw, 1.5rem);
   font-weight: 400;
 }
@@ -15618,9 +15618,9 @@ vapi-widget {
 .stress-hero h1 {
   justify-self: start;
   max-width: 9.6ch;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: clamp(4.1rem, 7.5vw, 8rem);
-  font-weight: 400;
+  font-weight: 750;
   letter-spacing: -.06em;
   line-height: .84;
   text-wrap: balance;
@@ -15633,9 +15633,9 @@ vapi-widget {
 .stress-hero-line {
   max-width: 12ch;
   margin-top: .9rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: clamp(1.8rem, 3.1vw, 3.2rem);
-  font-weight: 400;
+  font-weight: 750;
   letter-spacing: -.035em;
   line-height: 1;
 }
@@ -15756,9 +15756,9 @@ vapi-widget {
   max-width: 10ch;
   margin: 0 0 .6rem;
   color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: clamp(2.1rem, 3.5vw, 3.25rem);
-  font-weight: 400;
+  font-weight: 750;
   letter-spacing: -.045em;
   line-height: .94;
 }
@@ -15876,9 +15876,9 @@ vapi-widget {
 
 .artifact-registry-hero h1 {
   max-width: 11ch;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: clamp(4rem, 8vw, 8rem);
-  font-weight: 400;
+  font-weight: 750;
   letter-spacing: -.055em;
   line-height: .9;
 }
@@ -15994,9 +15994,9 @@ vapi-widget {
 }
 
 .artifact-drawer-label strong {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: 1.2rem;
-  font-weight: 400;
+  font-weight: 750;
   line-height: 1.05;
 }
 
@@ -16013,7 +16013,7 @@ vapi-widget {
   max-width: 17rem;
   margin: 0;
   color: #5d554d;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--ctrl-font-sans);
   font-size: 1rem;
   line-height: 1.35;
   text-align: center;
