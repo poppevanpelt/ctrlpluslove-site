@@ -1,4 +1,5 @@
 import styles from "./home-2026.module.css";
+import MechanicsOfJudgment from "./mechanics-of-judgment";
 import SavannahIntro from "./SavannahIntro";
 import HeroMnemonic from "./HeroMnemonic";
 import SavannahExplainer from "./SavannahExplainer";
@@ -181,6 +182,7 @@ export default function Home() {
             </a>
           ))}
         </div>
+        <MechanicsOfJudgment />
         <div className={styles.instrumentInvite}><p><strong>The Empty Seat.</strong> Ever left a meeting wondering whose perspective was missing? We did. So we started exploring it. <a href="/instruments/">Explore the Missing Seat prototype ↗</a></p><p><strong>The Click-o-Meter.</strong> That inexplicable moment when everything comes together. We wanted to understand it. <a href="/click-o-meter/">Try the instrument ↗</a></p><p><strong>The Silence Machine.</strong> Ever felt that one more opinion would make things worse? So did we. Sometimes the most useful contribution is none at all.</p></div>
         <a className={styles.cabinetLink} href="/instruments/">Explore the full instrument list</a>
       </section>
