@@ -18,7 +18,7 @@ export default function RoomPage() {
     <section className={styles.section} aria-label="Persona faculty">
       <div className={styles.peoplePortraits}>{featured.map(person => <Link className={styles.peoplePortrait} key={person.id} href={`/room/${person.id}/`}><img src={getRoomPersonaPortraitSrc(person)} alt={person.name} loading="lazy" /><div><strong>{person.name}</strong><span>{person.role}</span></div></Link>)}</div>
       <details>
-        <summary>Explore all {rest.length} other perspectives</summary>
+        <summary>Explore more perspectives</summary>
         <ul className={styles.directory}>{rest.map(person => <li key={person.id}><Link href={`/room/${person.id}/`}><strong>{person.name}</strong><small>{person.role}</small></Link></li>)}</ul>
       </details>
       <Link className={styles.cabinetLink} href="/decision-collider/">See how perspectives work together ↗</Link>

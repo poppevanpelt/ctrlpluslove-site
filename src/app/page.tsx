@@ -88,12 +88,23 @@ export default function Home() {
 
       <section className={styles.section} id="difference">
         <h2>Same intelligence. Different machine.</h2>
-        <p className={styles.sectionLead}>A generic AI gives you an answer. We bring different perspectives, evidence and alternatives together, so you can make a better decision.</p>
+        <p className={styles.sectionLead}>The difference is not more intelligence. It’s how we organise the thinking around a real decision.</p>
+        <div className={styles.differenceComparison}>
+          <div>
+            <h3>A question to AI.</h3>
+            <p>A good answer, often shaped by the way you asked the question. You still have to decide which assumptions to challenge, what is missing and when you’ve seen enough.</p>
+          </div>
+          <div>
+            <h3>A question to ctrl+love.</h3>
+            <p>We assemble perspectives with different instincts, give them the relevant context and use an instrument to put the idea to work. We look for the strongest case for it as well as against it, separate evidence from assumption and explore better alternatives.</p>
+          </div>
+        </div>
+        <p className={styles.differenceClose}>What holds up? What could become stronger? What remains uncertain? The judgment stays yours.</p>
       </section>
 
       <section className={styles.section} id="people">
         <h2>Meet the Room.</h2>
-        <p className={styles.sectionLead}>65+ synthetic perspectives shaped by Poppe’s 30 years in advertising: characters, instincts and ways of seeing he met in real rooms. Each contributes a different point of view. Human judgment stays in charge.</p>
+        <p className={styles.sectionLead}>A cast of synthetic perspectives shaped by Poppe’s 30 years in advertising: characters, instincts and ways of seeing he met in real rooms. We assemble the right perspectives for the question, not the biggest room.</p>
         <div className={styles.peoplePortraits} id="room">
           {people.map(person => (
             <a className={styles.peoplePortrait} key={person.id} href={`/room/${person.id}/`}>
@@ -102,7 +113,7 @@ export default function Home() {
             </a>
           ))}
         </div>
-        <a className={styles.cabinetLink} href="/room/">Meet the full faculty ↗</a>
+        <a className={styles.cabinetLink} href="/room/">Meet more of the faculty ↗</a>
       </section>
 
       <section className={styles.section} id="cases">
@@ -124,21 +135,26 @@ export default function Home() {
           <article className={styles.caseSmall} style={{background:"#ef9e86"}}>
             <span className={styles.num}>HOLY FOOLS / CREATIVE TECHNOLOGY</span>
             <h3>Tools for making campaigns.</h3>
-            <p>We developed a toolkit with Holy Fools. Holy Tools is their AI and VFX studio, a spin-off of Holy Fools.</p>
-            <div className={styles.holyShowcase} aria-label="Two Holy Fools instrument prototypes">
+            <p>For production company Holy Fools, we developed instruments for the decisions that shape a film long before it is made. Holy Tools is their AI and VFX spin-off.</p>
+            <div className={styles.holyShowcase} aria-label="Holy Fools instrument prototypes">
               <div className={styles.holyTool} style={{background:"#ef9e86"}}>
                 <h4>Director Search</h4>
-                <p>Input: a brief or script.</p>
-                <p>Output format: a shortlist based on point of view, craft and a reason each director belongs.</p>
+                <p><strong>Find the person you didn’t know you were looking for.</strong></p>
+                <p>Turn the brief into creative criteria: point of view, visual language, narrative instinct and craft. Look beyond familiar reels and category experience to find unexpected directors, with a reason why each could make this particular film better.</p>
+              </div>
+              <div className={styles.holyTool} style={{background:"#c6d6bd"}}>
+                <h4>Live Action / AI Analyzer</h4>
+                <p><strong>What actually needs to be shot?</strong></p>
+                <p>Consider a script or treatment scene by scene: what benefits from a real performance, location or camera, and what could be generated or combined with AI? Compare live-action, AI and hybrid production routes to identify substantial cost-saving opportunities while protecting the creative idea.</p>
               </div>
               <div className={styles.holyTool} style={{background:"#e4d6a4"}}>
                 <h4>Holy Dripper</h4>
-                <p>Input: a shoot or observation.</p>
-                <p>Output format: conversation starters, editorial angles and small things worth sharing.</p>
+                <p><strong>One interesting thing in. A month of useful trouble out.</strong></p>
+                <p>Turn a shoot or observation into conversation starters, editorial angles and small things worth sharing.</p>
               </div>
             </div>
-            <p className={styles.caseNote}>Prototype output formats, not live results.</p>
-            <a className={styles.cabinetLink} href="https://holyfools.nl/holy-tools/" target="_blank" rel="noopener noreferrer">Visit Holy Tools ↗</a>
+            <p className={styles.caseNote}>Prototype examples; intended outputs, not measured production results.</p>
+            <a className={styles.cabinetLink} href="https://holyfools.nl/" target="_blank" rel="noopener noreferrer">Visit Holy Fools ↗</a>
           </article>
           <article className={styles.caseHero}>
             <div className={styles.caseCopy}>

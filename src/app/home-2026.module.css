@@ -565,3 +565,16 @@
   .reduction .holyShowcase{grid-template-columns:1fr}
   .reduction .contactPerson img{width:64px;height:64px}
 }
+
+/* A compact comparison, with the same visual language as the reduction homepage. */
+.reduction .differenceComparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ink);margin:18px 0 16px}
+.reduction .differenceComparison>div{padding:clamp(18px,2.7vw,34px);min-width:0}
+.reduction .differenceComparison>div+div{border-left:1px solid var(--ink);background:#dce1ce}
+.reduction .differenceComparison h3{margin:0 0 12px;font-size:clamp(24px,3vw,40px);line-height:1.04;letter-spacing:-.04em}
+.reduction .differenceComparison p{margin:0;max-width:60ch;font-size:clamp(16px,1.45vw,19px);line-height:1.45}
+.reduction .differenceClose{margin:0;max-width:75ch;font-size:clamp(17px,1.7vw,22px);font-weight:750;line-height:1.35}
+.reduction .holyShowcase{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reduction .holyTool p{font-size:15px;line-height:1.45;margin:0 0 10px}
+.reduction .holyTool p:last-child{margin-bottom:0}
+@media(max-width:850px){.reduction .holyShowcase{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){.reduction .differenceComparison{grid-template-columns:minmax(0,1fr)}.reduction .differenceComparison>div+div{border-left:0;border-top:1px solid var(--ink)}}
