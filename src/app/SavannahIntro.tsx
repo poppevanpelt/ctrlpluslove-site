@@ -26,6 +26,7 @@ export default function SavannahIntro() {
   const [handoff, setHandoff] = useState(false);
   const [fallbackVideo, setFallbackVideo] = useState(false);
   const [manualPlay, setManualPlay] = useState(false);
+  const manualPlayRef = useRef(false);
   const [headlineStyle, setHeadlineStyle] = useState<CSSProperties>();
   const videoRef = useRef<HTMLVideoElement>(null);
   const navGhostRef = useRef<HTMLDivElement>(null);
@@ -92,24 +93,25 @@ export default function SavannahIntro() {
     // The entrance film is a required beat. Reduced-motion preferences may
     // remove transitions in CSS, but must not silently bypass the film.
     // Never strand a visitor behind the black film layer if media cannot load.
-    // If browser policy blocks muted playback, reveal the homepage automatically.
+    // In-app browsers may block autoplay. Keep the entrance available with
+    // a poster and explicit play action rather than silently dropping the film.
     // The approved title is an intro beat, not a network-loading indicator.
     const titleTimer = window.setTimeout(() => {
       titleDone.current = true;
       tryPlay();
     }, TITLE_HOLD_MS);
     const exitOffer = window.setTimeout(() => {
-      if (!readyRef.current && !completed.current) {
+      if (!readyRef.current && !completed.current && !manualPlayRef.current) {
         finish();
       }
     }, TITLE_HOLD_MS + 6500);
     const loading = window.setTimeout(() => {
-      if (!readyRef.current && !completed.current) {
+      if (!readyRef.current && !completed.current && !manualPlayRef.current) {
         finish();
       }
     }, LOAD_TIMEOUT_MS);
     const watchdog = window.setTimeout(() => {
-      if (!completed.current && lastProgress.current < EXIT_AT) {
+      if (!completed.current && !manualPlayRef.current && lastProgress.current < EXIT_AT) {
         finish();
       }
     }, PLAY_TIMEOUT_MS);
@@ -177,8 +179,15 @@ export default function SavannahIntro() {
     const video = videoRef.current;
     if (!video || completed.current || !titleDone.current) return;
     video.muted = true;
-    void video.play().then(() => setManualPlay(false)).catch(() => {
-      if (!completed.current) setManualPlay(true);
+    void video.play().then(() => {
+      manualPlayRef.current = false;
+      setManualPlay(false);
+    }).catch((error: unknown) => {
+      if (completed.current) return;
+      // AbortError may occur during a source change; retry on canplay.
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      manualPlayRef.current = true;
+      setManualPlay(true);
     });
   };
   const onMetadata = () => {
@@ -229,10 +238,11 @@ export default function SavannahIntro() {
       stage === "twoD" ? styles.savannahScene2d : "",
       stage === "clunk" ? styles.savannahSceneClunk : "",
       handoff ? styles.savannahHandoff : "",
-    ].join(" ")} aria-label="Enter ctrl+love" data-deploy="savannah-canonical-title-v4" data-stage={stage}>
+    ].join(" ")} aria-label="Enter ctrl+love" data-savannah-entrance="true" data-deploy="savannah-canonical-title-v4-restored" data-stage={stage}>
       <div className={styles.savannahFilm} aria-hidden="true">
         <video key={fallbackVideo ? "wide" : "responsive"} ref={videoRef} className={styles.savannahIntroVideo}
           muted playsInline preload="auto" poster="/savannah-intro/entrance-poster-v4.jpg"
+          style={manualPlay && !ready ? { opacity: 1 } : undefined}
           onLoadedMetadata={onMetadata} onLoadedData={tryPlay} onCanPlay={tryPlay} onSeeked={tryPlay} onPlaying={onProgress}
           onTimeUpdate={onProgress} onWaiting={onWaiting} onStalled={onWaiting}
           onEnded={finish} onError={() => {
@@ -248,11 +258,15 @@ export default function SavannahIntro() {
       </div>
 
 
-      <button type="button" onClick={manualPlay && !ready ? tryPlay : finish} aria-label={manualPlay && !ready ? "Play intro" : "Skip intro"}
-        style={{position:"absolute",right:20,bottom:24,zIndex:8,padding:"12px 0",background:"transparent",color:"#f3f1eb",border:0,font:"inherit",fontSize:12,textDecoration:"underline",textUnderlineOffset:4,cursor:"pointer"}}>
-        {manualPlay && !ready ? "Play intro ↗" : "Skip intro ↗"}
+      <button type="button" onClick={finish} aria-label="Come inside"
+        style={{position:"absolute",right:20,bottom:"max(24px, env(safe-area-inset-bottom))",zIndex:8,padding:"12px 16px",background:"#0d0d0c",color:"#f3f1eb",border:"1px solid #f3f1eb",font:"inherit",fontSize:14,cursor:"pointer"}}>
+        Come inside ↗
       </button>
-      {!ready && <div style={{position:"absolute",inset:0,zIndex:2,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:10,color:"#f3f1eb",textAlign:"center",pointerEvents:"none"}}><div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:16,padding:"0 6vw"}}><div style={{fontSize:"clamp(30px,6.8vw,82px)",fontWeight:900,letterSpacing:"-.065em",lineHeight:.9,maxWidth:1100}}>Savannah, <span style={{display:"block",marginTop:8,fontSize:".58em",letterSpacing:"-.035em"}}>ctrl+love employee{"\u00a0"}#4</span></div><div style={{fontSize:"clamp(14px,2vw,22px)",fontWeight:500,letterSpacing:".08em",textTransform:"uppercase"}}>COME IN.</div></div></div>}
+      {manualPlay && !ready && <button type="button" onClick={tryPlay}
+        style={{position:"absolute",left:"50%",top:"64%",transform:"translate(-50%, -50%)",zIndex:8,padding:"12px 16px",background:"#0d0d0c",color:"#f3f1eb",border:"1px solid #f3f1eb",font:"inherit",fontSize:14,cursor:"pointer"}}>
+        Play film ▶
+      </button>}
+      {!ready && <div style={{position:"absolute",inset:0,zIndex:2,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:10,color:"#f3f1eb",textAlign:"center",pointerEvents:"none"}}><div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:16,padding:"0 6vw"}}><div style={{fontSize:"clamp(30px,6.8vw,82px)",fontWeight:900,letterSpacing:"-.065em",lineHeight:.9,maxWidth:1100}}>Savannah, <span style={{display:"block",marginTop:8,fontSize:".58em",letterSpacing:"-.035em"}}>ctrl+love employee{"\u00a0"}#4</span></div></div></div>}
       <div ref={navGhostRef} className={styles.savannahNavGhost} aria-hidden="true" />
       <h2 ref={headlineGhostRef} className={styles.savannahHeadlineGhost} style={headlineStyle} aria-hidden="true" />
     </section>

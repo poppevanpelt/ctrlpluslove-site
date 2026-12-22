@@ -31,9 +31,25 @@ export default function HeroMnemonic() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (sessionStorage.getItem("ctrl-love-six-words-seen")) return;
-    const id = window.setTimeout(() => { setPlayed(true); setStage(0); sessionStorage.setItem("ctrl-love-six-words-seen", "1"); }, 1800);
-    return () => clearTimeout(id);
+    try { if (sessionStorage.getItem("ctrl-love-six-words-seen")) return; } catch { /* storage may be restricted in in-app browsers */ }
+    let id: number | undefined;
+    const start = () => {
+      if (id !== undefined) return;
+      id = window.setTimeout(() => {
+        setPlayed(true);
+        setStage(0);
+        try { sessionStorage.setItem("ctrl-love-six-words-seen", "1"); } catch { /* not required for playback */ }
+      }, 1800);
+    };
+    if (document.querySelector('[data-savannah-entrance]')) {
+      window.addEventListener("savannah-intro-complete", start, { once: true });
+    } else {
+      start();
+    }
+    return () => {
+      if (id !== undefined) window.clearTimeout(id);
+      window.removeEventListener("savannah-intro-complete", start);
+    };
   }, []);
   useEffect(() => {
     if (stage < 0) return;

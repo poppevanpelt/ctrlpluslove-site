@@ -1,4 +1,5 @@
 import styles from "./home-2026.module.css";
+import SavannahIntro from "./SavannahIntro";
 import MechanicsOfJudgment from "./mechanics-of-judgment";
 import HeroMnemonic from "./HeroMnemonic";
 import { homepageRoomPersonas, getRoomPersonaPortraitSrc } from "./room-personas-data";
@@ -26,6 +27,7 @@ const people = homepageRoomPersonas.filter(person => !!getRoomPersonaPortraitSrc
 export default function Home() {
   return (
     <main className={`${styles.page} ${styles.reduction}`} id="main-content">
+      <SavannahIntro />
       <nav className={styles.nav} aria-label="Main navigation">
         <a className={styles.logo} href="/">ctrl+love</a>
         <div className={styles.navlinks}>
