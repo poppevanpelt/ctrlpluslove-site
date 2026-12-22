@@ -199,7 +199,7 @@ export const ambassadors: Ambassador[] = [
     image: "/ambassadors/portraits/010-flip-portrait-live-20260712.jpeg",
     linkedin: "https://www.linkedin.com/in/flip-birdseye-ba4b49421/",
     roomHref: "/#room",
-    public: true,
+    public: false,
   },
 ];
 
@@ -217,7 +217,7 @@ export const ambassadorMetrics = [
     "Countries",
     String(new Set(confirmedAmbassadors.map((ambassador) => ambassador.country)).size),
   ],
-  ["Cities", "10"],
+  ["Cities", String(new Set(confirmedAmbassadors.map(ambassador => ambassador.city)).size)],
   [
     "Founders",
     String(

@@ -827,7 +827,7 @@ body,
 }
 
 :root[data-office-intervention="stolen-key"] body::after {
-  content: "FLIP BORROWED THE E KEY";
+  content: "ONE KEY WAS HELD BACK";
   display: grid;
   opacity: 1;
   place-items: center;

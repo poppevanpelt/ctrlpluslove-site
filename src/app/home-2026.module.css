@@ -461,3 +461,107 @@
  .instrumentVisual.photographicInstrument:after{background:linear-gradient(115deg,transparent 35%,#ffffff38 49%,transparent 63%);background-size:250% 100%;animation:instrumentLightSweep 6s ease-in-out infinite}
 }
 @media(prefers-reduced-motion:reduce){.finalBall,.page .instrumentVisual img,.instrumentVisual.photographicInstrument:after{animation:none!important}}
+
+
+/* Reduction edition: less scroll, same material language. */
+.reduction .nav{height:auto;min-height:64px;gap:12px;flex-wrap:wrap;padding-block:12px}
+.reduction .navlinks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11px;align-items:center}
+.reduction .navlinks a{padding:3px 0}
+.reduction .hero{min-height:0;padding-block:clamp(42px,6vw,90px);gap:clamp(24px,4vw,48px)}
+.reduction .heroCopyRight{padding:20px;max-width:530px;font-size:clamp(18px,2.1vw,27px);line-height:1.2}
+.reduction .heroCopyRight p{margin:0 0 12px}
+.reduction .heroTry{margin-top:16px;padding-top:12px}
+.reduction .heroTry span{margin:0}
+.reduction .section{padding-block:clamp(30px,4vw,60px);scroll-margin-top:106px}
+.reduction .section h2{font-size:clamp(32px,5.5vw,70px);line-height:1;letter-spacing:-.05em;margin:0 0 22px;overflow-wrap:break-word}
+.reduction .sectionLead{font-size:clamp(16px,1.7vw,22px);line-height:1.45;max-width:70ch;margin:0 0 20px}
+.reduction .stage{min-height:0;padding:20px;gap:10px}
+.reduction .stageVerb{font-size:clamp(28px,3vw,46px);margin:0;line-height:1}
+.reduction .stageProduct{margin:0;font-size:17px}
+.reduction .stage p{font-size:16px;line-height:1.4;margin:0;max-width:44ch;font-weight:500}
+.reduction .stagePrice{padding-top:12px;margin-top:auto;font-size:12px;text-align:left}
+.reduction .linkLine{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:18px;font-size:14px;line-height:1.45}
+.reduction .linkLine a{text-decoration:underline;text-underline-offset:4px;font-weight:650}
+.reduction .instruments{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reduction .instrumentVisual.photographicInstrument{height:auto;aspect-ratio:16/10;min-height:0;background:#e9e2d3}
+.reduction .instrumentVisual.photographicInstrument img{width:100%;height:100%;object-fit:contain;animation:none;filter:none}
+.reduction .instrumentVisual.photographicInstrument:after{content:none;animation:none}
+.reduction .instrument[data-family] .instrumentCopy{padding:16px;gap:6px}
+.reduction .instrumentCopy strong{padding-top:9px;font-size:13px}
+.reduction .instrumentCopy h3{font-size:clamp(19px,2vw,26px)}
+.reduction .cabinetLink{margin-top:16px;padding:13px 15px;line-height:1.35}
+.reduction .peoplePortraits{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:8px}
+.reduction .peoplePortrait img{aspect-ratio:1;object-fit:contain;filter:none}
+.reduction .peoplePortrait>div{padding:9px;min-height:0}
+.reduction .peoplePortrait strong{font-size:14px}
+.reduction .peoplePortrait div span{font-size:12px}
+.reduction .clientList{display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none;padding:0;margin:0 0 20px;font-size:16px;font-weight:700}
+.reduction .clientList a{text-decoration:underline;text-underline-offset:3px}
+.reduction .cases{gap:10px}
+.reduction .caseHero{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:stretch}
+.reduction .caseCopy,.reduction .caseSmall{padding:clamp(20px,3vw,32px);min-height:0}
+.reduction .caseSmall{border:1px solid var(--ink)}
+.reduction .caseCopy h3,.reduction .caseSmall h3{font-size:clamp(26px,3.8vw,48px);line-height:1.02;margin:10px 0 8px;overflow-wrap:break-word}
+.reduction .caseCopy p,.reduction .caseSmall p{margin:0 0 8px;font-size:16px;line-height:1.45;max-width:68ch}
+.reduction .comforaVisual{min-height:0;aspect-ratio:4/3;max-height:300px}
+.reduction .fitzVisual{margin:0;border:0;border-left:1px solid var(--ink);height:auto;aspect-ratio:16/9;align-self:stretch}
+.reduction .holyShowcase{margin:12px 0 8px;gap:8px}
+.reduction .holyTool h4{margin:0 0 10px;text-transform:none;font-size:19px}
+.reduction .holyTool p{font-size:14px;margin:0 0 6px}
+.reduction .caseNote{font-size:12px!important;font-weight:600}
+.reduction .coverageList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid var(--ink);background:var(--ink)}
+.reduction .coverageList a{display:flex;flex-direction:column;gap:9px;padding:18px;background:var(--paper)}
+.reduction .coverageList a:hover{background:#e5e4dc}
+.reduction .coverageList span{font-size:12px;font-weight:700}
+.reduction .coverageList strong{font-size:clamp(17px,2vw,22px);line-height:1.25}
+.reduction .contactPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.reduction .contactPerson{display:flex;align-items:center;gap:14px;min-width:0;background:var(--paper);border:1px solid var(--ink);padding:16px}
+.reduction .contactPerson img{width:76px;height:76px;object-fit:cover;flex-shrink:0}
+.reduction .contactPerson strong,.reduction .contactPerson small{display:block;line-height:1.3}
+.reduction .contactPerson strong{font-size:19px}
+.reduction .contactPerson small{font-size:13px;margin-top:5px}
+.reduction .contactPerson:hover{background:#e5e4dc}
+.reduction .footer{padding-block:20px}
+.reduction .directory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:18px 0}
+.reduction .directory a{display:block;border:1px solid var(--line);padding:12px;background:var(--paper);min-width:0;overflow-wrap:break-word}
+.reduction .directory a strong,.reduction .directory a small{display:block;line-height:1.3}
+.reduction .directory a small{font-size:12px;margin-top:6px}
+.reduction .directory a:hover{background:#e5e4dc}
+.reduction summary{cursor:pointer;font-weight:700;padding:10px 0}
+.reduction .subpageHeader{max-width:var(--max);padding:clamp(28px,4vw,60px) var(--pad) 24px;margin:auto}
+.reduction .subpageHeader h1{font-size:clamp(38px,6vw,86px);font-weight:900;line-height:1;letter-spacing:-.055em;margin:0 0 18px;text-transform:uppercase;overflow-wrap:break-word}
+.reduction .subpageHeader p{max-width:72ch;font-size:18px;line-height:1.45}
+.reduction .pressBio{display:flex;gap:18px;align-items:flex-start;max-width:760px}
+.reduction .pressBio img{width:110px;aspect-ratio:1;object-fit:cover}
+.reduction .pressBio p{font-size:16px;line-height:1.5;margin:0 0 10px}
+@media(max-width:850px){
+  .reduction .navlinks{gap:6px 12px;font-size:10px}
+  .reduction .hero{grid-template-columns:1fr}
+  .reduction .stages,.reduction .instruments,.reduction .coverageList{grid-template-columns:1fr}
+  .reduction .instrument{display:grid;grid-template-columns:minmax(110px,.9fr) minmax(0,1.1fr);align-items:stretch}
+  .reduction .instrumentVisual.photographicInstrument{aspect-ratio:auto;min-height:130px;border-bottom:0;border-right:1px solid var(--line)}
+  .reduction .instrumentVisual.photographicInstrument img{height:100%;width:100%;object-fit:contain}
+  .reduction .instrumentCopy{min-width:0}
+  .reduction .peoplePortraits{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .reduction .directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reduction .caseHero{grid-template-columns:1fr}
+  .reduction .comforaVisual{max-height:220px;border-left:0;border-top:1px solid var(--ink)}
+  .reduction .fitzVisual{max-height:220px;border-left:0;border-top:1px solid var(--ink)}
+  .reduction .contactPair{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .reduction .nav{position:relative;padding-block:10px;gap:6px}
+  .reduction .navlinks{width:100%;gap:4px 11px;font-size:10px;letter-spacing:.025em}
+  .reduction .navlinks a{min-height:24px;padding:4px 0}
+  .reduction .hero{padding-block:24px;gap:18px}
+  .reduction .hero h1{font-size:clamp(29px,7.4vw,37px);letter-spacing:-.045em;line-height:1}
+  .reduction .section{scroll-margin-top:16px}
+  .reduction .section h2{font-size:clamp(30px,8.5vw,41px)}
+  .reduction .stage{padding:16px;gap:8px}
+  .reduction .heroCopyRight{padding:15px}
+  .reduction .instrument[data-family] .instrumentCopy{padding:12px}
+  .reduction .instrumentCopy h3{font-size:18px}
+  .reduction .instrumentCopy p{font-size:14px}
+  .reduction .holyShowcase{grid-template-columns:1fr}
+  .reduction .contactPerson img{width:64px;height:64px}
+}

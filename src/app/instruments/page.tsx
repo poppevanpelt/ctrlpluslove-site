@@ -52,6 +52,8 @@ const instruments: readonly Instrument[] = [
   { no: "028", name: "REPUTATION PARALLAX", state: "PROTOTYPE", family: "TEST", line: "One statement. Seven audiences. Seven realities.", why: "Surfaces alternative stakeholder readings and five reputation tests before publication.", href: "/reputation-parallax.html", action: "RUN PARALLAX" },
   { no: "029", name: "THE COUNTERVOICE", state: "PROTOTYPE", family: "TEST", line: "Challenge your favourite strategy.", why: "A human-led protocol for credible dissent and falsification.", href: "/countervoice.html", action: "RUN COUNTERVOICE" },
   { no: "030", name: "THE FRICTION MACHINE", state: "FIELD TEST", family: "SEE", line: "Where corporate intention meets human experience.", why: "Records customer effort and remaining intention.", href: "/friction-machine.html", action: "RUN FIELD TEST" },
+  { no: "031", name: "ctrl+click", state: "PROTOTYPE", family: "TEST", line: "Explore the moment of synchronisation.", why: "A rhythm experiment about the moments when things come together.", href: "/click-o-meter.html", action: "TRY CTRL+CLICK" },
+  { no: "032", name: "THE SILENCE MACHINE", state: "IN DEVELOPMENT", family: "TEST", line: "Sometimes the most useful contribution is none at all.", why: "Explores when another opinion adds value and when deliberate silence is better." },
 ];
 
 const specimenPhotos: Record<string, string> = {
@@ -88,7 +90,7 @@ export default function InstrumentRoomPage() {
         <div className={styles.arrivalCopy}>
           <p className={styles.kicker}>APPLIED INTELLIGENCE / PHYSICAL EVIDENCE</p>
           <h1 id="instrument-room-title">THE<br />INSTRUMENT<br />ROOM</h1>
-          <p className={styles.lead}>An unreasonable number of ways to make reality harder to avoid.</p>
+          <p className={styles.lead}>Working instruments, prototypes and field tests designed to support human judgment.</p>
         </div>
         <div className={styles.doorway} aria-hidden="true">
           <div className={styles.roomPlate}><span>ROOM</span><strong>001</strong><small>HUMAN JUDGMENT LAB</small></div>
@@ -112,7 +114,7 @@ export default function InstrumentRoomPage() {
       </section>
 
       <section className={styles.floor} aria-label="ctrl+love instrument collection">
-        <div className={styles.wallLabel}><span>INSTRUMENTS</span><small>RUN THEM. PRESS THEM. DISAGREE WITH THEM.</small></div>
+        <div className={styles.wallLabel}><span>INSTRUMENTS</span><small>Choose an instrument to see what it does.</small></div>
         <div className={styles.specimenWall}>
           {instruments.filter((item) => item.family !== "ARTIFACT").map((instrument) => (
             <details className={styles.specimen} key={instrument.no}>
@@ -130,7 +132,7 @@ export default function InstrumentRoomPage() {
                 </div>}
                 <h2>{instrument.name}</h2>
                 <p>{instrument.line}</p>
-                <span className={styles.pull}>PULL TO INSPECT</span>
+                <span className={styles.pull}>Inspect instrument</span>
               </summary>
               <div className={styles.drawer}>
                 <div><span>WHY IT EXISTS</span><p>{instrument.why}</p></div>
