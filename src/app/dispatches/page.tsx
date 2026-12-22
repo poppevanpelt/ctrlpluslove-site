@@ -50,14 +50,14 @@ const dispatches = [
 ];
 
 export const metadata = {
-  title: "Dispatches — ctrl+love",
+  title: "Notes — ctrl+love",
   description:
-    "Ideas tested in public. Dispatches from ctrl+love on cultural memory, AI, human judgment, creative work and the questions still worth asking.",
+    "Ideas tested in public. Notes from ctrl+love on cultural memory, AI, human judgment, creative work and the questions still worth asking.",
   alternates: { canonical: "https://ctrlpluslove.com/dispatches/" },
   openGraph: {
-    title: "Dispatches — ctrl+love",
+    title: "Notes — ctrl+love",
     description:
-      "Ideas tested in public. Dispatches from ctrl+love on cultural memory, AI, human judgment, creative work and the questions still worth asking.",
+      "Ideas tested in public. Notes from ctrl+love on cultural memory, AI, human judgment, creative work and the questions still worth asking.",
     url: "https://ctrlpluslove.com/dispatches/",
     siteName: "ctrl+love",
     type: "website",
@@ -69,21 +69,19 @@ export default function DispatchesPage() {
     <main className={styles.page} id="main-content">
       <header className={styles.topline}>
         <Link href="/" className={styles.wordmark}>ctrl+love</Link>
-        <span>FIELD NOTES / 001—005</span>
+        <span>FIELD NOTES</span>
       </header>
 
       <section className={styles.intro}>
         <p className={styles.eyebrow}>Ideas tested in public</p>
-        <h1>Dispatches<span>.</span></h1>
+        <h1>Notes<span>.</span></h1>
         <p className={styles.introCopy}>
-          LinkedIn is where an idea meets the world. This is where the ideas get
-          room to connect, develop, and occasionally prove themselves wrong.
+          Ideas from ctrl+love, explored in public.
         </p>
         <div className={styles.rule} />
-        <p className={styles.smallNote}>Not a content treadmill. A working record.</p>
       </section>
 
-      <section className={styles.list} aria-label="Dispatches">
+      <section className={styles.list} aria-label="Notes">
         {dispatches.map((item) => (
           <article key={item.number} className={`${styles.entry} ${styles[item.className]}`}>
             <div className={styles.entryMeta}>
@@ -96,8 +94,7 @@ export default function DispatchesPage() {
                 <p className={styles.dek}>{item.dek}</p>
               </div>
               <div className={styles.entryAside}>
-                <p>{item.body}</p>
-                <span className={styles.status}>{item.note}</span>
+                <details className={styles.readMore}><summary>Read the note</summary><p>{item.body}</p><p className={styles.noteLabel}>{item.note}</p></details>
               </div>
             </div>
           </article>

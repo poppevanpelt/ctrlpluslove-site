@@ -117,3 +117,11 @@
     border-bottom: 1px solid color-mix(in srgb, currentColor 24%, transparent);
   }
 }
+
+.evidenceHeading {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 3.2vw, 40px);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}

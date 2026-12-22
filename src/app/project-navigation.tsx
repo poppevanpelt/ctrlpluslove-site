@@ -4,16 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const projectLinks = [
-  { href: "/dispatches/", label: "Dispatches" },
-  { href: "/instruments/", label: "Instrument Cabinet" },
-  { href: "/decision-collider/", label: "Decision Collider" },
-  { href: "/meeting-filter/", label: "Meeting Filter" },
-  { href: "/ai-y-fier/", label: "AI-Y-fier" },
-  { href: "/radar/", label: "Radar" },
-  { href: "/museum/", label: "Museum" },
-  { href: "/inside-ctrl-love/", label: "Inside" },
-  { href: "/pricing/", label: "Pricing" },
-  { href: "mailto:hello@ctrlpluslove.com", label: "Admission" },
+  { href: "/#work", label: "What we do" },
+  { href: "/instruments/", label: "Instruments" },
+  { href: "/room/", label: "People" },
+  { href: "/dispatches/", label: "Notes" },
+  { href: "/#contact", label: "Talk" },
 ];
 
 export function ProjectNavigation() {
@@ -21,6 +16,7 @@ export function ProjectNavigation() {
 
   if (
     pathname === "/" ||
+    ["/press", "/dispatches", "/decision-accelerator", "/purge", "/brand-survival"].includes(pathname.replace(/\/$/, "")) ||
     pathname === "/savannah-test" ||
     pathname === "/savannah-test/" ||
     pathname === "/bridgefund-ted" ||

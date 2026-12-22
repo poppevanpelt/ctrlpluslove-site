@@ -1,4 +1,4 @@
-.panel{color:#171713;background:#f6f1e7;border:1px solid currentColor;padding:clamp(24px,4vw,48px);margin:28px 0;font-family:Arial,sans-serif}
+.panel{color:#171713;background:#f6f1e7;border:1px solid currentColor;padding:clamp(24px,4vw,48px);margin:28px 0;font-family: var(--ctrl-font-sans)}
 .panel h2{font-size:clamp(28px,4vw,48px);line-height:1.05;letter-spacing:-.04em;margin:8px 0 20px}
 .panel p{font-size:18px;line-height:1.5;max-width:780px}
 .label{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
@@ -15,7 +15,7 @@
 .field{display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:700;margin-bottom:24px;break-inside:avoid}
 .field small{font-size:14px;line-height:1.4;font-weight:400}
 .field textarea,.field input{font:inherit;font-weight:400;padding:12px;border:1px solid #787870;background:#fffdf8;color:#171713;width:100%;box-sizing:border-box}
-.receipt{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 Arial,sans-serif}
+.receipt{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 var(--ctrl-font-sans)}
 .details{max-width:1100px;margin:28px auto;padding:0 24px}
 .status{border-left:4px solid #b54b20;padding-left:16px;font-size:16px;line-height:1.5}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.actions{flex-direction:column}.action{width:100%;box-sizing:border-box}.page{padding:32px 18px}}

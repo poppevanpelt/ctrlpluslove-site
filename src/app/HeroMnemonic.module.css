@@ -13,3 +13,9 @@
 .ball{transition:left 700ms cubic-bezier(.22,.75,.22,1),opacity 200ms ease}
 @keyframes precisionReveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.secret,.secretLine,.secretEnd{animation:none}.ball{transition:none}}
+
+/* Keep the hidden HUMAN mnemonic, without adding a screen of instructions. */
+.rail{height:15px;margin-top:8px}
+.explain{min-height:34px}
+.secretTrigger{padding-top:8px}
+@media(max-width:650px){.rail{margin-top:5px;height:12px}.explain{min-height:40px}}

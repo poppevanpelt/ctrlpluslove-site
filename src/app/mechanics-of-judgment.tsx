@@ -1,9 +1,9 @@
 import styles from "./mechanics-of-judgment.module.css";
 
 const films = [
-  { title: "Decision Collider™", principle: "Opposing forces", file: "decision-collider" },
-  { title: "Friction Machine™", principle: "Resistance", file: "friction-machine" },
-  { title: "ctrl+click", principle: "Synchronisation", file: "ctrl-click" },
+  { title: "Decision Collider™", principle: "Opposing forces", file: "decision-collider", href: "/decision-collider/" },
+  { title: "Friction Machine™", principle: "Resistance", file: "friction-machine", href: "/friction-machine.html" },
+  { title: "ctrl+click", principle: "Synchronisation", file: "ctrl-click", href: "/click-o-meter.html" },
 ] as const;
 
 export default function MechanicsOfJudgment() {
@@ -14,7 +14,7 @@ export default function MechanicsOfJudgment() {
         <p>Three cinematic interpretations of the principles behind our instruments.</p>
       </header>
       <div className={styles.films}>
-        {films.map(({ title, principle, file }) => (
+        {films.map(({ title, principle, file, href }) => (
           <figure className={styles.film} key={file}>
             <video
               className={styles.video}
@@ -30,6 +30,7 @@ export default function MechanicsOfJudgment() {
             <figcaption className={styles.caption}>
               <strong>{title}</strong>
               <span>{principle}</span>
+              <a className={styles.filmLink} href={href}>Try the instrument ↗</a>
             </figcaption>
           </figure>
         ))}

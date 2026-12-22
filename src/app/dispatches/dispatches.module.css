@@ -3,7 +3,7 @@
   background: #f2efe7;
   color: #171714;
   padding: 28px clamp(22px, 6vw, 92px) 56px;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--ctrl-font-sans);
 }
 .topline {
   display: flex;
@@ -101,3 +101,17 @@
   .entryMeta span:last-child { display: none; }
   .footer { align-items: start; flex-direction: column; }
 }
+
+/* Reduction edition */
+.page{background:#eeece5;color:#20221f;font-family:var(--ctrl-font-sans)}
+.intro{padding:clamp(28px,5vw,68px) 0 24px}
+.intro h1{font-size:clamp(48px,8vw,104px);line-height:1;letter-spacing:-.055em}
+.introCopy{margin:12px 0 16px;font-size:18px}
+.entry{padding:20px 0 24px}
+.entryBody{padding:18px 0 0;gap:18px}
+.entry h2,.lead h2{font-size:clamp(27px,4vw,48px);line-height:1.04;letter-spacing:-.04em;overflow-wrap:break-word}
+.dek{font-size:clamp(16px,2vw,20px);line-height:1.4;margin-top:12px}
+.readMore summary{cursor:pointer;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.readMore p{margin:12px 0 0;max-width:65ch}
+.noteLabel{font-size:12px!important;font-weight:650;color:#5a5a55}
+@media(max-width:700px){.entryBody{grid-template-columns:1fr;gap:14px}.intro{padding-top:28px;padding-bottom:22px}.entryMeta{font-size:10px}}
