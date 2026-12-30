@@ -26,8 +26,8 @@ export function createPageMetadata({
   path,
   title,
   description,
-  image = "/ctrl-love-logo-gradient-master.png",
-  imageAlt = "ctrl+love",
+  image = "/ctrl-love-social-preview-v1.png",
+  imageAlt = "ctrl+love — Instruments for human judgment.",
   type = "website",
   robots,
 }: {
