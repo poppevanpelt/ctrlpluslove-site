@@ -82,6 +82,22 @@ export default function DispatchesPage() {
       </section>
 
       <section className={styles.list} aria-label="Notes">
+        <article className={`${styles.entry} ${styles.lead}`}>
+          <div className={styles.entryMeta}>
+            <span>CTRL+PLUS LOVE LETTERS / 005 / 31.12.26</span>
+            <span>CTRL+LOVE FIELD NOTES</span>
+          </div>
+          <div className={styles.entryBody}>
+            <div>
+              <h2>The algorithms have reached an agreement. You’re getting a Squishmeister.</h2>
+              <p className={styles.dek}>The future of persuasion may not require a persuaded human.</p>
+            </div>
+            <div className={styles.entryAside}>
+              <Link href="/dispatches/love-letters-005/" className={styles.readMore}>Read the illustrated love letter ↗</Link>
+              <p><a href="mailto:poppevanpelt@gmail.com?subject=Subscribe%20to%20ctrl%2Bplus%20love%20letters&body=Hi%20Poppe%2C%0A%0AI%27d%20like%20to%20receive%20future%20ctrl%2Bplus%20love%20letters.">Receive future love letters ↗</a></p>
+            </div>
+          </div>
+        </article>
         {dispatches.map((item) => (
           <article key={item.number} className={`${styles.entry} ${styles[item.className]}`}>
             <div className={styles.entryMeta}>

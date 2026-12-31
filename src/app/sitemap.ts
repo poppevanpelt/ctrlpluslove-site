@@ -12,8 +12,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
+      url: absoluteUrl("/dispatches/love-letters-005/"),
+      lastModified: new Date("2026-12-31"),
+      changeFrequency: "yearly" as const,
+      priority: 0.72,
+    },
+    {
       url: absoluteUrl("/dispatches/"),
-      lastModified: new Date("2026-11-07"),
+      lastModified: new Date("2026-12-31"),
       changeFrequency: "weekly" as const,
       priority: 0.82,
     },
